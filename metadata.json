@@ -1,0 +1,8 @@
+{
+  "name": "Court Diary Pro",
+  "description": "Advocate Case Date Management System for tracking cases, hearings, stages, client notifications, and generating daily cause lists.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

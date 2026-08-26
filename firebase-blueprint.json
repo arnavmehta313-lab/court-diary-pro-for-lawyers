@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile data stored on successful authentication",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Case": {
+      "title": "Court Case",
+      "description": "A legal case assigned to an advocate",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "caseNumber": { "type": "string" },
+        "year": { "type": "integer" },
+        "courtName": { "type": "string" },
+        "courtType": { "type": "string" },
+        "category": { "type": "string" },
+        "clients": { "type": "array" },
+        "advocateNotes": { "type": "string" },
+        "status": { "type": "string" },
+        "previousDate": { "type": "string" },
+        "nextDate": { "type": "string" },
+        "stage": { "type": "string" },
+        "remarks": { "type": "string" },
+        "internalNotes": { "type": "string" },
+        "hearingHistory": { "type": "array" },
+        "documents": { "type": "array" }
+      },
+      "required": ["id", "title", "caseNumber", "year", "courtName", "status"]
+    },
+    "CommLog": {
+      "title": "Communication Log",
+      "description": "A record of client communication dispatch logs",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "channel": { "type": "string" },
+        "recipientName": { "type": "string" },
+        "recipientContact": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "timestamp", "channel", "recipientName", "message", "status"]
+    },
+    "NotificationSettings": {
+      "title": "Notification Settings",
+      "description": "User notification channels and frequency settings",
+      "type": "object",
+      "properties": {
+        "reminderDays": { "type": "object" },
+        "enabledChannels": { "type": "object" },
+        "advocateName": { "type": "string" },
+        "advocateEmail": { "type": "string" },
+        "advocateMobile": { "type": "string" }
+      },
+      "required": ["reminderDays", "enabledChannels", "advocateName", "advocateEmail"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User account document"
+    },
+    "/users/{userId}/cases/{caseId}": {
+      "schema": "Case",
+      "description": "User-owned law cases"
+    },
+    "/users/{userId}/logs/{logId}": {
+      "schema": "CommLog",
+      "description": "Logs of notification communications sent to clients"
+    },
+    "/users/{userId}/settings/notification": {
+      "schema": "NotificationSettings",
+      "description": "Advocate personal settings and notifications configuration"
+    }
+  }
+}
