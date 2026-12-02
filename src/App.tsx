@@ -10,7 +10,7 @@ import {
 // Firebase core & config imports
 import { auth, db, handleFirestoreError, OperationType } from './lib/firebase';
 import { User as FirebaseUser, signOut, deleteUser } from 'firebase/auth';
-import { doc, setDoc, onSnapshot, collection, deleteDoc, getDocs, serverTimestamp, query, orderBy } from 'firebase/firestore';
+import { doc, setDoc, onSnapshot, collection, deleteDoc, getDocs, serverTimestamp, query, orderBy, writeBatch } from 'firebase/firestore';
 
 // Gating authentication container
 import AuthGate from './components/AuthGate';
@@ -30,6 +30,10 @@ import SettingsView from './components/SettingsView';
 import PrivacyPolicyView from './components/PrivacyPolicyView';
 import PageSkeleton from './components/PageSkeleton';
 import FloatingAIChat from './components/FloatingAIChat';
+import BackupView from './components/BackupView';
+import QuickSearch from './components/QuickSearch';
+import { useDesktopReminders } from './lib/useDesktopReminders';
+import { desktop, isDesktopApp } from './lib/desktop';
 
 const CaseDetailModal = lazy(() => import('./components/CaseDetailModal'));
 
@@ -119,6 +123,34 @@ export default function App() {
   const [selectedCase, setSelectedCase] = useState<Case | null>(null);
 
   const [caseError, setCaseError] = useState<string | null>(null);
+
+  // Ctrl+K quick search palette
+  const [searchOpen, setSearchOpen] = useState(false);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((o) => !o);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  // Windows hearing reminders (morning: today's board, evening: tomorrow's board)
+  useDesktopReminders(cases, !!currentUser, (date) => {
+    setSelectedDiaryDate(date);
+    handleNavigateTab('daily-diary');
+  });
+
+  // Tray menu shortcuts from the desktop shell
+  useEffect(() => {
+    if (!desktop) return;
+    return desktop.onNavigate((tab) => {
+      if (tab === 'search') setSearchOpen(true);
+      else handleNavigateTab(tab);
+    });
+  });
 
   // General-purpose toast state
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' | 'info' } | null>(null);
@@ -435,6 +467,35 @@ export default function App() {
     }
   };
 
+  // Restore cases from a JSON backup: upserts by case ID, never deletes existing cases.
+  const handleRestoreCases = async (incoming: Case[]): Promise<number> => {
+    if (!currentUser) return 0;
+    const userId = currentUser.uid;
+    const casesCollRef = collection(db, 'users', userId, 'cases');
+    let written = 0;
+    for (let i = 0; i < incoming.length; i += 400) {
+      const batch = writeBatch(db);
+      for (const raw of incoming.slice(i, i + 400)) {
+        const id = raw.id && typeof raw.id === 'string' ? raw.id : 'case-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+        const { createdAt, ...rest } = raw as any;
+        batch.set(doc(casesCollRef, id), {
+          ...rest,
+          id,
+          clients: Array.isArray(raw.clients) ? raw.clients : [],
+          hearingHistory: Array.isArray(raw.hearingHistory) ? raw.hearingHistory : [],
+          documents: Array.isArray(raw.documents) ? raw.documents : [],
+          status: raw.status || 'Active',
+          userId,
+          createdAt: serverTimestamp(),
+        });
+        written++;
+      }
+      await batch.commit();
+    }
+    setToast({ message: `Restored ${written} case(s) from backup`, type: 'success' });
+    return written;
+  };
+
   const handleLogCommunication = async (
     channel: 'SMS' | 'WhatsApp' | 'Email',
     recipientName: string,
@@ -746,7 +807,8 @@ export default function App() {
           currentUser={currentUser}
           userDisplayName={userDisplayName}
           onLogOut={handleLogOut}
-          onInstallApp={handleInstallApp}
+          onInstallApp={isDesktopApp ? undefined : handleInstallApp}
+          onOpenSearch={() => setSearchOpen(true)}
         />
 
         {/* Main Core UI Page Container */}
@@ -898,10 +960,19 @@ export default function App() {
                     onResetDatabase={handleResetDatabase}
                     onDeleteAccount={handleDeleteAccount}
                     setActiveTab={handleNavigateTab}
-                    onInstallApp={handleInstallApp}
+                    onInstallApp={isDesktopApp ? undefined : handleInstallApp}
                     simulatedSlowNav={simulatedSlowNav}
                     onToggleSimulatedSlowNav={setSimulatedSlowNav}
                     onTestSlowNav={() => handleNavigateTab('daily-diary', true)}
+                  />
+                )}
+
+                {activeTab === 'backup' && (
+                  <BackupView
+                    cases={cases}
+                    logs={logs}
+                    settings={settings}
+                    onRestoreCases={handleRestoreCases}
                   />
                 )}
 
@@ -921,6 +992,15 @@ export default function App() {
           cases={cases} 
           selectedCase={selectedCase} 
           userDisplayName={userDisplayName} 
+        />
+
+        {/* Ctrl+K quick search */}
+        <QuickSearch
+          open={searchOpen}
+          onClose={() => setSearchOpen(false)}
+          cases={cases}
+          onSelectCase={setSelectedCase}
+          onNavigate={(tab) => handleNavigateTab(tab)}
         />
 
         {/* Overlaid Detailed Dossier Modal */}

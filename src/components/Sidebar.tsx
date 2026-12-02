@@ -14,7 +14,9 @@ import {
   Scale,
   LogOut,
   Smartphone,
-  Sparkles
+  Sparkles,
+  DatabaseBackup,
+  Search
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -26,6 +28,7 @@ interface SidebarProps {
   userDisplayName: string;
   onLogOut?: () => void;
   onInstallApp?: () => void;
+  onOpenSearch?: () => void;
 }
 
 export default function Sidebar({ 
@@ -36,7 +39,8 @@ export default function Sidebar({
   currentUser, 
   userDisplayName, 
   onLogOut,
-  onInstallApp
+  onInstallApp,
+  onOpenSearch
 }: SidebarProps) {
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -48,6 +52,7 @@ export default function Sidebar({
     { id: 'upcoming', label: 'Upcoming Hearings', icon: CalendarDays },
     { id: 'notifications', label: 'Notifications', icon: Bell },
     { id: 'reports', label: 'Reports', icon: FileText },
+    { id: 'backup', label: 'Backup & Export', icon: DatabaseBackup },
     { id: 'settings', label: 'Settings & AI', icon: Settings },
   ];
 
@@ -100,6 +105,21 @@ export default function Sidebar({
             <X size={20} />
           </button>
         </div>
+
+        {/* Quick search (Ctrl+K) */}
+        {onOpenSearch && (
+          <div className="px-3.5 pt-4 shrink-0">
+            <button
+              onClick={() => { onOpenSearch(); setIsOpen(false); }}
+              id="sidebar-quick-search-btn"
+              className="w-full flex items-center gap-2.5 rounded-xl border border-slate-700/80 bg-slate-800/60 px-3.5 py-2.5 text-xs text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer transition-colors"
+            >
+              <Search size={15} className="shrink-0" />
+              <span className="flex-1 text-left">Search cases…</span>
+              <kbd className="rounded border border-slate-600 px-1.5 py-0.5 font-mono text-[9px]">Ctrl K</kbd>
+            </button>
+          </div>
+        )}
 
         {/* Navigation Items */}
         <nav className="flex-1 space-y-1 px-3.5 py-4 overflow-y-auto" id="sidebar-navigation-panel">

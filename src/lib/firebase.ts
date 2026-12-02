@@ -1,22 +1,37 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
+import {
+  getFirestore,
+  initializeFirestore,
+  persistentLocalCache,
+  persistentMultipleTabManager,
+  Firestore,
+} from 'firebase/firestore';
 import { getFunctions } from 'firebase/functions';
+import { getFirebaseConfig } from './firebaseConfig';
 
-const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID,
-  firestoreDatabaseId: import.meta.env.VITE_FIREBASE_FIRESTORE_DATABASE_ID || '(default)',
-};
+// main.tsx only loads this module once a valid config exists (env or in-app setup).
+const firebaseConfig = getFirebaseConfig()!;
+const databaseId = firebaseConfig.firestoreDatabaseId || '(default)';
 
 const app = initializeApp(firebaseConfig);
 
-// Initialize Firestore with the database ID mapping
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId || '(default)');
+// Firestore with an on-disk offline cache: cases stay readable and editable without
+// internet (e.g. inside a court hall) and sync automatically once back online.
+function createFirestore(): Firestore {
+  try {
+    return initializeFirestore(
+      app,
+      { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) },
+      databaseId
+    );
+  } catch (err) {
+    console.warn('Offline cache unavailable, falling back to memory cache:', err);
+    return getFirestore(app, databaseId);
+  }
+}
+
+export const db = createFirestore();
 export const auth = getAuth(app);
 export const functionsClient = getFunctions(app, 'us-central1');
 

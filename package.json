@@ -1,34 +1,79 @@
 {
-  "name": "react-example",
+  "name": "court-diary-pro",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "desktop": "vite build && electron .",
+    "dist:win": "vite build && electron-builder --win nsis portable --x64",
+    "dist:win:linux": "vite build && electron-builder --win portable --x64 && bash build/make-installer.sh"
   },
-  "dependencies": {
+  "devDependencies": {
     "@google/genai": "^2.17.1",
     "@tailwindcss/vite": "^4.1.14",
+    "@types/node": "^22.14.0",
     "@vitejs/plugin-react": "^5.0.4",
+    "autoprefixer": "^10.4.21",
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
     "firebase": "^12.14.0",
+    "firebase-admin": "^14.0.0",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
     "react-markdown": "^10.1.0",
     "recharts": "^3.8.1",
-    "vite": "^6.2.3"
-  },
-  "devDependencies": {
-    "@types/node": "^22.14.0",
-    "autoprefixer": "^10.4.21",
-    "firebase-admin": "^14.0.0",
+    "resedit": "^2.0.3",
     "tailwindcss": "^4.1.14",
     "typescript": "~5.8.2",
     "vite": "^6.2.3"
+  },
+  "productName": "Court Diary Pro",
+  "description": "Court Diary Pro - case and hearing date manager for Indian advocates",
+  "author": "Adv. Punit Mehta",
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "in.punitmehta.courtdiarypro",
+    "productName": "Court Diary Pro",
+    "copyright": "Copyright (c) 2026 Adv. Punit Mehta",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "build/icon.ico",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "${productName}-${version}-${arch}-${target}.${ext}",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Court Diary Pro",
+      "artifactName": "Court-Diary-Pro-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Court-Diary-Pro-Portable-${version}.${ext}"
+    },
+    "afterPack": "electron/afterPack.cjs"
   }
 }

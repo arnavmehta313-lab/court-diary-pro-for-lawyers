@@ -1,10 +1,26 @@
-import {StrictMode} from 'react';
+import {StrictMode, lazy, Suspense} from 'react';
 import {createRoot} from 'react-dom/client';
-import App from './App.tsx';
 import './index.css';
+import { getFirebaseConfig } from './lib/firebaseConfig';
+import FirebaseSetupScreen from './components/FirebaseSetupScreen';
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+// App (and therefore Firebase) is only loaded once a Firebase config is available.
+const App = lazy(() => import('./App.tsx'));
+
+const root = createRoot(document.getElementById('root')!);
+
+if (!getFirebaseConfig()) {
+  root.render(
+    <StrictMode>
+      <FirebaseSetupScreen />
+    </StrictMode>,
+  );
+} else {
+  root.render(
+    <StrictMode>
+      <Suspense fallback={<div className="min-h-screen bg-slate-950" />}>
+        <App />
+      </Suspense>
+    </StrictMode>,
+  );
+}
