@@ -175,7 +175,7 @@ export default function EcourtsSyncModal({ cases, onlyCaseId, onUpdateCase, onCl
             ) : (
               <>
                 <button onClick={onClose} className="rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-100 cursor-pointer">{done ? 'Close' : 'Cancel'}</button>
-                <button onClick={start} disabled={queue.length === 0} className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 hover:bg-[#5C9E7B] px-4 py-2 text-xs font-bold disabled:opacity-40 cursor-pointer" id="ecourts-sync-start">
+                <button onClick={start} disabled={queue.length === 0} className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 px-4 py-2 text-xs font-bold disabled:opacity-40 cursor-pointer" id="ecourts-sync-start">
                   <RefreshCw size={13} /> {done ? 'Run again' : 'Start'}
                 </button>
               </>

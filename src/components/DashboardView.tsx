@@ -308,25 +308,25 @@ export default function DashboardView({
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               Advocate Workspace · {new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
             </p>
-            <h2 className="mt-3 font-display text-3xl sm:text-[44px] font-bold leading-[1.02] tracking-[-0.04em] text-white">
+            <h2 className="mt-3 font-display text-3xl sm:text-[44px] font-bold leading-[1.02] tracking-[-0.04em] text-slate-950">
               {(() => { const h = new Date().getHours(); return h < 12 ? 'Good morning,' : h < 17 ? 'Good afternoon,' : 'Good evening,'; })()}
               <br />
-              <span className="font-accent text-[38px] sm:text-[52px] font-normal text-[#E0C07A]">
+              <span className="font-accent text-[38px] sm:text-[52px] font-normal text-amber-700">
                 {userDisplayName.includes('@') || /^adv\.?\s/i.test(userDisplayName) ? userDisplayName : `Adv. ${userDisplayName}`}
               </span>
             </h2>
-            <p className="mt-4 text-sm text-[#A39D91]">
-              <span className="font-semibold text-white">{listedToday}</span> {listedToday === 1 ? 'matter' : 'matters'} on today's board
-              <span className="mx-2 text-[#55514A]">/</span>
-              <span className="font-semibold text-white">{listedTomorrow}</span> tomorrow
-              {overdueCount > 0 && (<><span className="mx-2 text-[#55514A]">/</span><span className="font-semibold text-rose-400">{overdueCount}</span> awaiting a next date</>)}
+            <p className="mt-4 text-sm text-slate-500">
+              <span className="font-semibold text-slate-950">{listedToday}</span> {listedToday === 1 ? 'matter' : 'matters'} on today's board
+              <span className="mx-2 text-slate-350">/</span>
+              <span className="font-semibold text-slate-950">{listedTomorrow}</span> tomorrow
+              {overdueCount > 0 && (<><span className="mx-2 text-slate-350">/</span><span className="font-semibold text-rose-400">{overdueCount}</span> awaiting a next date</>)}
             </p>
           </div>
           <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 w-full">
             <button
               id="quick-add-case-btn"
               onClick={() => setCurrentTab('add-case')}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#F3F0EA] hover:bg-white text-[#171613] px-4 py-2.5 text-xs font-bold transition-colors cursor-pointer min-h-[40px]"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 text-slate-50 px-4 py-2.5 text-xs font-bold transition-colors cursor-pointer min-h-[40px]"
             >
               <Plus size={15} />
               <span>Add Case</span>
@@ -337,7 +337,7 @@ export default function DashboardView({
                 setSelectedDiaryDate(TODAY);
                 setCurrentTab('daily-diary');
               }}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-blue-600 hover:bg-[#5C9E7B] text-white px-4 py-2.5 text-xs font-bold transition-all cursor-pointer min-h-[40px]"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white px-4 py-2.5 text-xs font-bold transition-all cursor-pointer min-h-[40px]"
             >
               <BookOpen size={15} />
               <span>Today's Diary</span>
@@ -348,7 +348,7 @@ export default function DashboardView({
               className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-transparent hover:bg-slate-100 text-slate-800 px-4 py-2.5 text-xs font-semibold transition-colors cursor-pointer min-h-[40px]"
               title="Fetch the latest next dates from the official eCourts website"
             >
-              <RefreshCw size={15} className="text-[#D9B45A]" />
+              <RefreshCw size={15} className="text-amber-500" />
               <span>Update from eCourts</span>
             </button>
             <button
@@ -356,7 +356,7 @@ export default function DashboardView({
               onClick={() => setCurrentTab('upcoming')}
               className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-transparent hover:bg-slate-100 text-slate-800 px-4 py-2.5 text-xs font-semibold transition-colors cursor-pointer min-h-[40px]"
             >
-              <Calendar size={15} className="text-[#82B699]" />
+              <Calendar size={15} className="text-blue-500" />
               <span className="truncate">Upcoming</span>
             </button>
             <button
@@ -364,7 +364,7 @@ export default function DashboardView({
               onClick={() => setCurrentTab('notifications')}
               className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-transparent hover:bg-slate-100 text-slate-800 px-4 py-2.5 text-xs font-semibold transition-colors cursor-pointer min-h-[40px]"
             >
-              <Bell size={15} className="text-[#D9B45A]" />
+              <Bell size={15} className="text-amber-500" />
               <span>Reminders</span>
             </button>
           </div>

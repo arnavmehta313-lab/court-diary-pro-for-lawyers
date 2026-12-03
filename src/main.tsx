@@ -3,6 +3,9 @@ import {createRoot} from 'react-dom/client';
 import './index.css';
 import { getFirebaseConfig } from './lib/firebaseConfig';
 import FirebaseSetupScreen from './components/FirebaseSetupScreen';
+import { applyTheme } from './lib/theme';
+
+applyTheme(); // before first paint, so the chosen theme shows immediately
 
 // App (and therefore Firebase) is only loaded once a Firebase config is available.
 const App = lazy(() => import('./App.tsx'));

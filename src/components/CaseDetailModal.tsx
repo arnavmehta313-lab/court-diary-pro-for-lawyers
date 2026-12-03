@@ -1554,7 +1554,7 @@ export default function CaseDetailModal({
                   <button
                     type="submit"
                     id="save-metadata-doc-btn"
-                    className="px-6 py-2 bg-blue-600 hover:bg-[#5C9E7B] text-white text-xs font-bold rounded-lg shadow-md flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="px-6 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-lg shadow-md flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <Plus size={14} />
                     <span>Upload & Backup to Firebase</span>

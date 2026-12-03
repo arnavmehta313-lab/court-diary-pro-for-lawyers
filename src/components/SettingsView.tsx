@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { NotificationSettings } from '../types';
 import GroqKeyCard from './GroqKeyCard';
+import AppearanceCard from './AppearanceCard';
 
 interface SettingsViewProps {
   settings: NotificationSettings;
@@ -265,6 +266,9 @@ export default function SettingsView({
 
         {/* Right: Reset Data, seed triggers, help/manual */}
         <div className="md:col-span-5 space-y-6">
+          {/* Colour theme */}
+          <AppearanceCard />
+
           {/* AI assistant — Groq key */}
           <GroqKeyCard />
 

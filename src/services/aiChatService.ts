@@ -14,15 +14,15 @@ export interface AIModelOption {
 // Groq key: put it in .env.local as VITE_GROQ_API_KEY=gsk_... (baked in at build time),
 // or paste it in the app under Settings & AI -> Groq API key (saved on this computer).
 export const DEFAULT_GROQ_API_KEY: string = ((import.meta as any).env?.VITE_GROQ_API_KEY || '').trim();
-export const DEFAULT_GROQ_MODEL = 'llama-3.3-70b-versatile';
+export const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-120b';
 export const DEFAULT_GEMINI_API_KEY = '';
 
 export const SUPPORTED_MODELS: AIModelOption[] = [
   // Groq (Ultra fast & direct browser CORS compatible)
-  { id: 'llama-3.3-70b-versatile', name: 'Llama 3.3 70B (Groq)', provider: 'groq', description: 'Recommended • best for drafting and legal questions', isRecommended: true },
-  { id: 'openai/gpt-oss-120b', name: 'GPT-OSS 120B (Groq)', provider: 'groq', description: 'Strongest reasoning on Groq; a little slower' },
-  { id: 'openai/gpt-oss-20b', name: 'GPT-OSS 20B (Groq)', provider: 'groq', description: 'Balanced speed and quality' },
-  { id: 'llama-3.1-8b-instant', name: 'Llama 3.1 8B (Groq)', provider: 'groq', description: 'Fastest; fine for short replies and messages' },
+  { id: 'openai/gpt-oss-120b', name: 'GPT-OSS 120B (Groq)', provider: 'groq', description: 'Recommended • best for drafting and legal questions', isRecommended: true },
+  { id: 'openai/gpt-oss-20b', name: 'GPT-OSS 20B (Groq)', provider: 'groq', description: 'Faster; good for short replies and client messages' },
+  { id: 'llama-3.3-70b-versatile', name: 'Llama 3.3 70B (Groq)', provider: 'groq', description: 'Only if your Groq account has access' },
+  { id: 'llama-3.1-8b-instant', name: 'Llama 3.1 8B (Groq)', provider: 'groq', description: 'Only if your Groq account has access' },
 
   // Gemini (Google AI Studio)
   { id: 'gemini-2.5-flash', name: 'Gemini 2.5 Flash', provider: 'gemini', description: 'Fast, reliable & intelligent for Indian legal drafting', isRecommended: true },
@@ -163,7 +163,9 @@ export function loadAISettings(): AISettings {
         'llama3-70b-8192',
         'deepseek-r1-distill-llama-70b',
         'mixtral-8x7b-32768',
-        'gemma2-9b-it'
+        'gemma2-9b-it',
+        'llama-3.1-8b-instant',      // old default
+        'llama-3.3-70b-versatile'    // previous default
       ];
       if (!activeModel || (activeProvider === 'groq' && decommissionedOrRestricted.includes(activeModel))) {
         activeModel = DEFAULT_GROQ_MODEL;
@@ -552,9 +554,9 @@ async function callGroqAPI(
 
   // Actively supported Groq production models (2025/2026)
   const fallbackModels = [
-    'llama-3.3-70b-versatile',
     'openai/gpt-oss-120b',
     'openai/gpt-oss-20b',
+    'llama-3.3-70b-versatile',
     'llama-3.1-8b-instant'
   ];
 
@@ -573,6 +575,8 @@ async function callGroqAPI(
             !id.includes('whisper') && 
             !id.includes('guard') && 
             !id.includes('orpheus') && 
+            !id.includes('allam') && 
+            !id.includes('safeguard') && 
             !id.includes('tts') && 
             !id.includes('llama3-8b') && 
             !id.includes('llama3-70b')
@@ -583,10 +587,11 @@ async function callGroqAPI(
     console.warn('[Groq AI] Could not dynamically fetch model list, using standard fallback list');
   }
 
+  // Preferred models first, then whatever else this key can see.
   const candidateModels = [
     requestedModel,
+    ...fallbackModels.filter((m) => dynamicModels.length === 0 || dynamicModels.includes(m)),
     ...dynamicModels,
-    ...fallbackModels
   ].filter(Boolean);
 
   // Filter out known decommissioned model IDs
@@ -598,7 +603,7 @@ async function callGroqAPI(
 
   const uniqueModels = Array.from(new Set(filteredCandidates));
   if (uniqueModels.length === 0) {
-    uniqueModels.push('llama-3.1-8b-instant');
+    uniqueModels.push(DEFAULT_GROQ_MODEL);
   }
 
   let lastError: any = null;
@@ -631,6 +636,8 @@ async function callGroqAPI(
         errMsg.includes('does not exist') ||
         errMsg.includes('do not have access') ||
         errMsg.includes('model_not_found') ||
+        errMsg.includes('403') ||
+        errMsg.includes('permission') ||
         errMsg.includes('429') ||
         errMsg.includes('rate_limit') ||
         errMsg.includes('too many requests');

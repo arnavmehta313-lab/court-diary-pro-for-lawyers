@@ -326,9 +326,9 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
           className={`relative p-3.5 sm:p-4 rounded-full shadow-xl transition-all duration-300 flex items-center justify-center cursor-pointer border ${
             isOpen
               ? 'bg-surface text-slate-700 border-slate-300 hover:bg-slate-50'
-              : 'bg-amber-500 text-slate-950 border-amber-300 ring-4 ring-amber-500/20 hover:shadow-amber-500/30'
+              : 'bg-amber-500 text-slate-950 border-amber-400 hover:bg-amber-400'
           }`}
-          title="Open AI Legal Assistant (Powered by Groq Llama 3.3 70B & Gemini)"
+          title="Open AI Legal Assistant (Groq)"
           aria-label="Open AI Legal Assistant"
         >
           {isOpen ? (
@@ -359,9 +359,9 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
             className="fixed bottom-20 right-3 sm:right-6 z-50 w-[calc(100vw-24px)] sm:w-[480px] h-[660px] max-h-[85vh] bg-surface text-slate-900 rounded-2xl shadow-2xl border border-slate-200/90 flex flex-col overflow-hidden backdrop-blur-xl"
           >
             {/* Header (Light Executive Style) */}
-            <div className="px-4 py-3.5 bg-amber-50/80 border-b border-slate-200 flex items-center justify-between shrink-0">
+            <div className="px-4 py-3.5 bg-surface border-b border-slate-200 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center text-slate-950 font-bold shadow-xs">
+                <div className="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center font-bold">
                   <Bot size={18} />
                 </div>
                 <div>
@@ -425,7 +425,7 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
 
             {/* Settings Overlay Drawer (Light Theme) */}
             {showSettings ? (
-              <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50/70 text-slate-800 text-xs">
+              <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-canvas text-slate-800 text-xs">
                 <div className="flex items-center justify-between pb-2 border-b border-slate-200">
                   <div className="flex items-center gap-1.5 text-amber-700 font-bold text-sm">
                     <Key size={16} />
@@ -651,7 +651,7 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
               </div>
             ) : (
               /* Chat Conversation Messages Area (Light Clean Background) */
-              <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50/60 text-slate-800 text-xs">
+              <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-canvas text-slate-800 text-xs">
                 {/* When chat is empty, show welcome & quick prompts */}
                 {messages.length === 0 && (
                   <div className="space-y-4 py-2">
@@ -724,14 +724,14 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
                       <div
                         className={`group relative max-w-[90%] rounded-2xl px-4 py-3 text-xs leading-relaxed shadow-sm ${
                           isUser
-                            ? 'bg-amber-500 text-slate-950 rounded-br-xs font-medium'
+                            ? 'bg-amber-50 text-slate-900 border border-amber-200 rounded-br-xs'
                             : 'bg-surface text-slate-800 border border-slate-200 rounded-bl-xs'
                         }`}
                       >
                         {isUser ? (
                           <div className="whitespace-pre-wrap">{msg.content}</div>
                         ) : (
-                          <div className="prose prose-slate prose-xs max-w-none space-y-2 leading-relaxed text-slate-800">
+                          <div className="prose prose-xs max-w-none space-y-2 leading-relaxed text-slate-800">
                             <ReactMarkdown
                               components={{
                                 p: ({ children }) => <p className="mb-2 last:mb-0 leading-relaxed">{children}</p>,
@@ -801,7 +801,7 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
 
             {/* Case Attachment & Focus Bar */}
             {!showSettings && cases.length > 0 && (
-              <div className="px-3.5 py-2 bg-slate-100/90 border-t border-slate-200 flex items-center justify-between gap-2 text-xs">
+              <div className="px-3.5 py-2 bg-surface border-t border-slate-200 flex items-center justify-between gap-2 text-xs">
                 <div className="flex items-center gap-1.5 text-slate-600 truncate flex-1">
                   <Paperclip size={13} className="text-amber-600 shrink-0" />
                   <span className="text-[10.5px] text-slate-500 shrink-0">Case Context:</span>

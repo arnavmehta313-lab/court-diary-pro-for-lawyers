@@ -16,8 +16,11 @@ import {
   Smartphone,
   Sparkles,
   DatabaseBackup,
-  Search
+  Search,
+  Palette
 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { THEMES, getTheme, nextTheme, setTheme } from '../lib/theme';
 
 interface SidebarProps {
   activeTab: string;
@@ -61,6 +64,13 @@ export default function Sidebar({
       { id: 'settings', label: 'Settings & AI', icon: Settings },
     ]},
   ];
+
+  const [themeName, setThemeName] = useState(() => THEMES.find((x) => x.id === getTheme())!.name);
+  useEffect(() => {
+    const on = (e: Event) => setThemeName(THEMES.find((x) => x.id === (e as CustomEvent).detail)!.name);
+    window.addEventListener('cdp-theme-changed', on);
+    return () => window.removeEventListener('cdp-theme-changed', on);
+  }, []);
 
   const userEmail = currentUser?.email || 'advocate@example.com';
   const userInitials = userDisplayName
@@ -204,7 +214,14 @@ export default function Sidebar({
             )}
           </div>
           <div className="mt-2.5 flex items-center justify-between border-t border-white/[0.06] pt-2 text-[10px] text-[#6B665D]">
-            <span>DPDPA 2023 compliant</span>
+            <button
+              onClick={() => { const t = nextTheme(getTheme()); setTheme(t); setThemeName(THEMES.find((x) => x.id === t)!.name); }}
+              className="inline-flex items-center gap-1 hover:text-[#D9B45A] cursor-pointer font-semibold transition-colors"
+              title="Switch colour theme"
+              id="sidebar-theme-btn"
+            >
+              <Palette size={11} /> {themeName}
+            </button>
             <button
               onClick={() => {
                 setActiveTab('privacy');
