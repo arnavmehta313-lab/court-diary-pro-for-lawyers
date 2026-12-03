@@ -90,7 +90,7 @@ export default function SettingsView({
         {/* Left: Chamber Profile metadata */}
         <div className="md:col-span-7 space-y-6">
           {/* Chamber profile form */}
-          <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-6 space-y-4">
+          <div className="bg-surface rounded-xl border border-slate-100 shadow-sm p-6 space-y-4">
             <h3 className="font-sans font-bold text-slate-900 text-sm flex items-center gap-1.5 border-b pb-3 border-slate-100">
               <User size={16} className="text-amber-500" />
               <span>Chamber Counselor Credentials</span>
@@ -139,7 +139,7 @@ export default function SettingsView({
               <button
                 type="submit"
                 id="save-chamber-btn"
-                className="bg-slate-900 hover:bg-slate-800 text-slate-50 text-xs font-bold py-2 px-4 rounded-lg shadow"
+                className="bg-ink-900 hover:bg-ink-800 text-slate-50 text-xs font-bold py-2 px-4 rounded-lg shadow"
               >
                 Persist Credentials
               </button>
@@ -147,7 +147,7 @@ export default function SettingsView({
           </div>
 
           {/* Chamber SMTP Reminders Integration */}
-          <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-6 space-y-4">
+          <div className="bg-surface rounded-xl border border-slate-100 shadow-sm p-6 space-y-4">
             <h3 className="font-sans font-bold text-slate-900 text-sm flex items-center gap-1.5 border-b pb-3 border-slate-100">
               <Mail size={16} className="text-amber-500" />
               <span>Chamber SMTP Reminders Integration</span>
@@ -184,7 +184,7 @@ export default function SettingsView({
                   }}
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
+                <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
               </label>
             </div>
 
@@ -229,7 +229,7 @@ export default function SettingsView({
               <label className="block text-[10px] text-slate-500 font-bold uppercase tracking-wider">
                 Firebase Cloud Function Execution Logs
               </label>
-              <div className="bg-slate-950 rounded-lg p-3.5 font-mono text-[10px] text-slate-300 space-y-1 border border-slate-800 shadow-inner">
+              <div className="bg-ink-950 rounded-lg p-3.5 font-mono text-[10px] text-slate-300 space-y-1 border border-ink-800 shadow-inner">
                 <p className="text-slate-500">
                   [2026-06-25 08:00:00] <span className="text-blue-400">info</span>: Cloud Function "sendDailyHearingsReminders" triggered by pubsub cron (0 8 * * *).
                 </p>
@@ -265,8 +265,8 @@ export default function SettingsView({
         {/* Right: Reset Data, seed triggers, help/manual */}
         <div className="md:col-span-5 space-y-6">
           {/* AI Legal Assistant & Multi-Model Chat Integration */}
-          <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 text-white rounded-xl border border-slate-800 shadow-md p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div className="bg-gradient-to-br from-ink-900 via-ink-900 to-ink-950 text-white rounded-xl border border-ink-800 shadow-md p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-ink-800 pb-3">
               <h3 className="font-sans font-bold text-slate-100 text-sm flex items-center gap-2">
                 <div className="w-6 h-6 rounded-md bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center">
                   <Bot size={14} />
@@ -282,7 +282,7 @@ export default function SettingsView({
               Chat with any AI model using your custom API Key (Google Gemini, OpenAI GPT-4o, Anthropic Claude, Groq Llama 3.3, DeepSeek, or OpenRouter). Click the floating icon at the bottom-right of your screen anytime to start drafting petitions, analyzing sections, and preparing client updates.
             </p>
 
-            <div className="p-3 bg-slate-800/80 rounded-lg border border-slate-700/70 space-y-2">
+            <div className="p-3 bg-ink-800/80 rounded-lg border border-ink-700/70 space-y-2">
               <div className="flex items-center justify-between text-xs">
                 <span className="text-slate-400">Supported Providers:</span>
                 <span className="font-semibold text-amber-400 font-mono text-[11px]">Gemini • OpenAI • Claude • Groq</span>
@@ -313,7 +313,7 @@ export default function SettingsView({
           </div>
 
           {/* reset database seeding panel */}
-          <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-6 space-y-4">
+          <div className="bg-surface rounded-xl border border-slate-100 shadow-sm p-6 space-y-4">
             <h3 className="font-sans font-bold text-slate-900 text-sm flex items-center gap-1.5 border-b pb-3 border-slate-100">
               <Database size={16} className="text-amber-500" />
               <span>Database Operations</span>
@@ -337,7 +337,7 @@ export default function SettingsView({
           </div>
 
           {/* helpful manual tips */}
-          <div className="bg-slate-900 text-slate-100 rounded-xl p-6 space-y-4">
+          <div className="bg-ink-900 text-slate-100 rounded-xl p-6 space-y-4">
             <h4 className="font-bold text-xs uppercase text-amber-400 tracking-wide">Developer Evaluation manual</h4>
             
             <ul className="space-y-2.5 text-[11px] text-slate-400 leading-relaxed list-disc list-inside">
@@ -354,7 +354,7 @@ export default function SettingsView({
           </div>
 
           {/* Page Navigation & Skeletal Transition (>2s wait time) */}
-          <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-6 space-y-4">
+          <div className="bg-surface rounded-xl border border-slate-100 shadow-sm p-6 space-y-4">
             <h3 className="font-sans font-bold text-slate-900 text-sm flex items-center gap-1.5 border-b pb-3 border-slate-100">
               <RefreshCw size={16} className="text-amber-500" />
               <span>Page Navigation & Skeletal Screen</span>
@@ -375,7 +375,7 @@ export default function SettingsView({
                   onChange={(e) => onToggleSimulatedSlowNav && onToggleSimulatedSlowNav(e.target.checked)}
                   className="sr-only peer"
                 />
-                <div className="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-500"></div>
+                <div className="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-500"></div>
               </label>
             </div>
 
@@ -383,7 +383,7 @@ export default function SettingsView({
               <button
                 onClick={onTestSlowNav}
                 id="test-skeletal-screen-btn"
-                className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-100 font-bold text-xs cursor-pointer transition-colors shadow-xs"
+                className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-ink-900 hover:bg-ink-800 text-slate-100 font-bold text-xs cursor-pointer transition-colors shadow-xs"
               >
                 <RefreshCw size={14} className="text-amber-400" />
                 <span>Test Skeletal Screen Now (&gt;2s Wait)</span>
@@ -392,14 +392,14 @@ export default function SettingsView({
           </div>
 
           {/* App Branding & Link Share Preview */}
-          <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-6 space-y-4">
+          <div className="bg-surface rounded-xl border border-slate-100 shadow-sm p-6 space-y-4">
             <h3 className="font-sans font-bold text-slate-900 text-sm flex items-center gap-1.5 border-b pb-3 border-slate-100">
               <Smartphone size={16} className="text-blue-500" />
               <span>App Logo & Link Sharing Preview</span>
             </h3>
             
             <div className="space-y-3">
-              <div className="flex items-center gap-3 p-3 bg-slate-900 rounded-lg text-white">
+              <div className="flex items-center gap-3 p-3 bg-ink-900 rounded-lg text-white">
                 <img 
                   src="/app-logo.jpg" 
                   alt="Court Diary Pro App Logo" 
@@ -441,7 +441,7 @@ export default function SettingsView({
           </div>
 
           {/* Compliance & Legal Panel */}
-          <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-6 space-y-4">
+          <div className="bg-surface rounded-xl border border-slate-100 shadow-sm p-6 space-y-4">
             <h3 className="font-sans font-bold text-slate-900 text-sm flex items-center gap-1.5 border-b pb-3 border-slate-100">
               <ShieldCheck size={16} className="text-amber-500" />
               <span>Chamber Compliance</span>
@@ -459,7 +459,7 @@ export default function SettingsView({
           </div>
 
           {/* Danger Zone: Permanent Erasure */}
-          <div className="bg-white rounded-xl border border-red-100 shadow-sm p-6 space-y-4">
+          <div className="bg-surface rounded-xl border border-red-100 shadow-sm p-6 space-y-4">
             <h3 className="font-sans font-bold text-red-600 text-sm flex items-center gap-1.5 border-b pb-3 border-slate-100">
               <Trash2 size={16} className="text-red-500" />
               <span>Danger Zone</span>
@@ -472,7 +472,7 @@ export default function SettingsView({
                 setDeleteInput('');
                 setShowDeleteConfirm(true);
               }}
-              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-xs cursor-pointer transition-colors shadow-sm"
+              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-red-600 hover:bg-rose-500 text-white font-bold text-xs cursor-pointer transition-colors shadow-sm"
               id="trigger-account-deletion-btn"
             >
               <Trash2 size={14} />
@@ -485,8 +485,8 @@ export default function SettingsView({
 
       {/* Custom Confirmation Modal: Re-seed Database */}
       {showResetConfirm && (
-        <div className="fixed inset-0 bg-slate-950/45 backdrop-blur-sm flex items-center justify-center z-50 p-4 transition-all animate-fade-in" id="re-seed-confirm-modal">
-          <div className="bg-white rounded-xl shadow-xl max-w-sm w-full border border-slate-100 overflow-hidden transform transition-all">
+        <div className="fixed inset-0 bg-ink-950/45 backdrop-blur-sm flex items-center justify-center z-50 p-4 transition-all animate-fade-in" id="re-seed-confirm-modal">
+          <div className="bg-surface rounded-xl shadow-xl max-w-sm w-full border border-slate-100 overflow-hidden transform transition-all">
             <div className="p-6 space-y-4">
               <div className="flex items-center gap-2.5 text-rose-600">
                 <div className="bg-rose-50 p-2 rounded-full">
@@ -521,7 +521,7 @@ export default function SettingsView({
                       (window as any).showAppToast('Database re-seeded successfully', 'success');
                     }
                   }}
-                  className="px-4 py-1.5 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg cursor-pointer transition-all shadow-sm"
+                  className="px-4 py-1.5 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-500 rounded-lg cursor-pointer transition-all shadow-sm"
                 >
                   Re-seed Database
                 </button>
@@ -533,8 +533,8 @@ export default function SettingsView({
 
       {/* DPDPA 2023 Section 12 Account Deletion Confirmation Modal */}
       {showDeleteConfirm && (
-        <div className="fixed inset-0 bg-slate-950/45 backdrop-blur-sm flex items-center justify-center z-50 p-4 transition-all animate-fade-in" id="delete-account-confirm-modal">
-          <div className="bg-white rounded-xl shadow-xl max-w-sm w-full border border-red-100 overflow-hidden transform transition-all">
+        <div className="fixed inset-0 bg-ink-950/45 backdrop-blur-sm flex items-center justify-center z-50 p-4 transition-all animate-fade-in" id="delete-account-confirm-modal">
+          <div className="bg-surface rounded-xl shadow-xl max-w-sm w-full border border-red-100 overflow-hidden transform transition-all">
             <div className="p-6 space-y-4">
               <div className="flex items-center gap-2.5 text-red-650">
                 <div className="bg-red-50 p-2 rounded-full">
@@ -592,7 +592,7 @@ export default function SettingsView({
                       setShowDeleteConfirm(false);
                     }
                   }}
-                  className="px-4 py-1.5 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 disabled:bg-red-300 disabled:cursor-not-allowed rounded-lg cursor-pointer transition-all shadow-sm flex items-center gap-1"
+                  className="px-4 py-1.5 text-xs font-semibold text-white bg-red-600 hover:bg-rose-500 disabled:bg-red-300 disabled:cursor-not-allowed rounded-lg cursor-pointer transition-all shadow-sm flex items-center gap-1"
                   id="confirm-erasure-btn"
                 >
                   {isDeleting ? (

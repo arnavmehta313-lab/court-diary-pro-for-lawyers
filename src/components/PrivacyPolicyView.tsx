@@ -11,7 +11,7 @@ export default function PrivacyPolicyView({ setCurrentTab }: PrivacyPolicyViewPr
   return (
     <div className="space-y-6 max-w-4xl mx-auto" id="privacy-policy-view-root">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-surface p-6 rounded-xl border border-slate-100 shadow-sm">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-100">
             <Shield size={13} />
@@ -26,7 +26,7 @@ export default function PrivacyPolicyView({ setCurrentTab }: PrivacyPolicyViewPr
         </div>
         <button
           onClick={() => setCurrentTab('dashboard')}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors cursor-pointer self-start sm:self-center"
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-slate-200 bg-surface hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors cursor-pointer self-start sm:self-center"
         >
           <ArrowLeft size={14} />
           <span>Back to Dashboard</span>
@@ -34,7 +34,7 @@ export default function PrivacyPolicyView({ setCurrentTab }: PrivacyPolicyViewPr
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-slate-200 bg-white px-6 pt-3 rounded-t-xl border-x border-t border-slate-100" id="compliance-tabs">
+      <div className="flex border-b border-slate-200 bg-surface px-6 pt-3 rounded-t-xl border-x border-t border-slate-100" id="compliance-tabs">
         <button
           onClick={() => setSubTab('policy')}
           className={`pb-3 text-xs font-bold uppercase tracking-wider transition-colors border-b-2 mr-6 ${
@@ -58,7 +58,7 @@ export default function PrivacyPolicyView({ setCurrentTab }: PrivacyPolicyViewPr
       </div>
 
       {/* Main Content Area */}
-      <div className="bg-white p-6 sm:p-8 rounded-b-xl border-x border-b border-slate-100 shadow-sm space-y-6">
+      <div className="bg-surface p-6 sm:p-8 rounded-b-xl border-x border-b border-slate-100 shadow-sm space-y-6">
         {subTab === 'policy' ? (
           <div className="space-y-6 text-sm text-slate-600 leading-relaxed font-sans">
             <div className="border-l-4 border-amber-500 bg-amber-50/50 p-4 rounded-r-lg">

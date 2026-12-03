@@ -2,7 +2,7 @@
 // Serves the built web app from http://localhost:<port> so Firebase Auth (which trusts
 // "localhost" by default) and the Firestore offline cache work exactly as on the web.
 
-const { app, BrowserWindow, Tray, Menu, shell, ipcMain, dialog, nativeImage, Notification } = require('electron');
+const { app, BrowserWindow, Tray, Menu, shell, ipcMain, dialog, nativeImage, Notification, nativeTheme } = require('electron');
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -62,7 +62,7 @@ function createWindow() {
     minHeight: 650,
     title: 'Court Diary Pro',
     icon: ICON,
-    backgroundColor: '#0F172A',
+    backgroundColor: '#08080B',
     autoHideMenuBar: true,
     show: false,
     webPreferences: {
@@ -175,6 +175,7 @@ if (!app.requestSingleInstanceLock()) {
 
   app.whenReady().then(async () => {
     app.setAppUserModelId(APP_ID); // required for Windows toast notifications
+    nativeTheme.themeSource = 'dark'; // dark Windows title bar to match the app
     Menu.setApplicationMenu(null);
     registerIpc();
     try {

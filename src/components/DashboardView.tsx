@@ -276,7 +276,7 @@ export default function DashboardView({
   }));
 
   // Colors for charts
-  const COLORS = ['#f59e0b', '#3b82f6', '#10b981', '#ec4899', '#8b5cf6', '#ef4444', '#14b8a6', '#6366f1', '#6b7280'];
+  const COLORS = ['#A78BFA', '#E9B44C', '#34D399', '#F472B6', '#60A5FA', '#FB7185', '#2DD4BF', '#818CF8', '#9A9AAD'];
 
   // Handlers for interactive stat clicks
   const handleStatClick = (type: string) => {
@@ -299,52 +299,67 @@ export default function DashboardView({
 
   return (
     <div className="space-y-4 sm:space-y-6 lg:space-y-8" id="dashboard-view-root">
-      {/* Top Welcome Panel */}
-      <div className="flex flex-col gap-3.5 md:flex-row md:items-center md:justify-between bg-white rounded-xl border border-slate-100 p-4 sm:p-6 shadow-xs">
-        <div>
-          <h2 className="font-sans text-lg sm:text-2xl font-bold text-slate-950 tracking-tight">
-            Advocate Workspace
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
-            Welcome back, <span className="font-semibold text-slate-700">{userDisplayName.includes('@') ? userDisplayName : `Adv. ${userDisplayName}`}</span>. Active calendar for <span className="font-medium text-amber-700 bg-amber-50/80 px-2 py-0.5 rounded inline-block mt-0.5 sm:mt-0 font-mono text-[11px] sm:text-xs">{new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}</span>.
-          </p>
-        </div>
-        <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 w-full md:w-auto shrink-0">
-          <button
-            id="quick-add-case-btn"
-            onClick={() => setCurrentTab('add-case')}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-50 px-3 py-2.5 sm:py-2 text-xs font-semibold shadow-xs transition-all cursor-pointer min-h-[40px]"
-          >
-            <Plus size={15} />
-            <span>Add Case</span>
-          </button>
-          <button
-            id="quick-today-diary-btn"
-            onClick={() => {
-              setSelectedDiaryDate(TODAY);
-              setCurrentTab('daily-diary');
-            }}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white px-3 py-2.5 sm:py-2 text-xs font-semibold shadow-xs transition-all cursor-pointer min-h-[40px]"
-          >
-            <BookOpen size={15} className="text-amber-400" />
-            <span className="text-white font-semibold">Court Diary</span>
-          </button>
-          <button
-            id="quick-upcoming-btn"
-            onClick={() => setCurrentTab('upcoming')}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 px-3 py-2.5 sm:py-2 text-xs font-semibold shadow-xs transition-all cursor-pointer min-h-[40px]"
-          >
-            <Calendar size={15} className="text-blue-500" />
-            <span className="truncate">Upcoming</span>
-          </button>
-          <button
-            id="quick-notify-btn"
-            onClick={() => setCurrentTab('notifications')}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 px-3 py-2.5 sm:py-2 text-xs font-semibold shadow-xs transition-all cursor-pointer min-h-[40px]"
-          >
-            <Bell size={15} className="text-rose-500" />
-            <span>Reminders</span>
-          </button>
+      {/* Top Welcome Panel — cinematic hero */}
+      <div className="relative overflow-hidden rounded-3xl border border-white/[0.07] bg-gradient-to-br from-[#16112A] via-[#0F0F14] to-[#0B0B0F] px-5 py-6 sm:px-8 sm:py-8">
+        <div className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-[#8B5CF6]/30 blur-[90px]" />
+        <div className="pointer-events-none absolute -bottom-40 left-1/3 h-72 w-72 rounded-full bg-[#E9B44C]/10 blur-[90px]" />
+        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="micro-label flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_2px_rgba(52,211,153,0.6)]" />
+              Advocate Workspace · {new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+            </p>
+            <h2 className="mt-3 font-display text-3xl sm:text-[44px] font-bold leading-[1.02] tracking-[-0.04em] text-white">
+              {(() => { const h = new Date().getHours(); return h < 12 ? 'Good morning,' : h < 17 ? 'Good afternoon,' : 'Good evening,'; })()}
+              <br />
+              <span className="font-accent text-[38px] sm:text-[54px] font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#E9D5FF] via-[#C4B5FD] to-[#E9B44C]">
+                {userDisplayName.includes('@') || /^adv\.?\s/i.test(userDisplayName) ? userDisplayName : `Adv. ${userDisplayName}`}
+              </span>
+            </h2>
+            <p className="mt-4 text-sm text-[#9A9AAD]">
+              <span className="font-semibold text-white">{listedToday}</span> {listedToday === 1 ? 'matter' : 'matters'} on today's board
+              <span className="mx-2 text-[#3B3B47]">/</span>
+              <span className="font-semibold text-white">{listedTomorrow}</span> tomorrow
+              {overdueCount > 0 && (<><span className="mx-2 text-[#3B3B47]">/</span><span className="font-semibold text-rose-400">{overdueCount}</span> awaiting a next date</>)}
+            </p>
+          </div>
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 w-full lg:w-auto shrink-0">
+            <button
+              id="quick-add-case-btn"
+              onClick={() => setCurrentTab('add-case')}
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white hover:bg-[#EDE9FE] text-[#0B0B0F] px-4 py-2.5 text-xs font-bold transition-all cursor-pointer min-h-[40px] shadow-[0_8px_30px_-8px_rgba(255,255,255,0.35)]"
+            >
+              <Plus size={15} />
+              <span>Add Case</span>
+            </button>
+            <button
+              id="quick-today-diary-btn"
+              onClick={() => {
+                setSelectedDiaryDate(TODAY);
+                setCurrentTab('daily-diary');
+              }}
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-blue-600 hover:bg-[#7C3AED] text-white px-4 py-2.5 text-xs font-bold transition-all cursor-pointer min-h-[40px]"
+            >
+              <BookOpen size={15} />
+              <span>Today's Diary</span>
+            </button>
+            <button
+              id="quick-upcoming-btn"
+              onClick={() => setCurrentTab('upcoming')}
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] text-slate-800 px-4 py-2.5 text-xs font-semibold transition-all cursor-pointer min-h-[40px] backdrop-blur"
+            >
+              <Calendar size={15} className="text-[#C4B5FD]" />
+              <span className="truncate">Upcoming</span>
+            </button>
+            <button
+              id="quick-notify-btn"
+              onClick={() => setCurrentTab('notifications')}
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] text-slate-800 px-4 py-2.5 text-xs font-semibold transition-all cursor-pointer min-h-[40px] backdrop-blur"
+            >
+              <Bell size={15} className="text-[#E9B44C]" />
+              <span>Reminders</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -444,7 +459,7 @@ export default function DashboardView({
       {/* Charts Grid - Section 4.1 */}
       <div className="grid gap-4 sm:gap-6 md:grid-cols-12">
         {/* Cases by Court (Bar Chart) */}
-        <div className="md:col-span-6 bg-white p-4 sm:p-6 rounded-xl border border-slate-100 shadow-xs flex flex-col min-h-[380px]">
+        <div className="md:col-span-6 bg-surface p-4 sm:p-6 rounded-xl border border-slate-100 shadow-xs flex flex-col min-h-[380px]">
           <div className="flex items-center justify-between mb-3">
             <div>
               <h3 className="font-sans font-bold text-slate-900 text-sm sm:text-base">Cases by Court Type</h3>
@@ -467,8 +482,8 @@ export default function DashboardView({
                     <XAxis 
                       dataKey="name" 
                       tick={{ fontSize: 11, fill: '#1e293b', fontWeight: 600 }} 
-                      axisLine={{ stroke: '#cbd5e1' }} 
-                      tickLine={{ stroke: '#94a3b8' }} 
+                      axisLine={{ stroke: '#2D2D37' }} 
+                      tickLine={{ stroke: '#3B3B47' }} 
                       interval={0} 
                       angle={-25}
                       textAnchor="end"
@@ -514,7 +529,7 @@ export default function DashboardView({
                     style={{ backgroundColor: COLORS[idx % COLORS.length] }} 
                   />
                   <span className="text-xs font-semibold text-slate-800">{item.name}</span>
-                  <span className="text-[11px] font-mono font-bold px-1.5 py-0.2 rounded-md bg-white border border-slate-200 text-slate-900 shadow-2xs">
+                  <span className="text-[11px] font-mono font-bold px-1.5 py-0.2 rounded-md bg-surface border border-slate-200 text-slate-900 shadow-2xs">
                     {item.value}
                   </span>
                 </button>
@@ -524,7 +539,7 @@ export default function DashboardView({
         </div>
 
         {/* Cases by Category (Pie Chart) */}
-        <div className="md:col-span-6 bg-white p-4 sm:p-6 rounded-xl border border-slate-100 shadow-xs flex flex-col min-h-[380px]">
+        <div className="md:col-span-6 bg-surface p-4 sm:p-6 rounded-xl border border-slate-100 shadow-xs flex flex-col min-h-[380px]">
           <div className="flex items-center justify-between mb-3">
             <div>
               <h3 className="font-sans font-bold text-slate-900 text-sm sm:text-base">Cases by Category</h3>
@@ -575,7 +590,7 @@ export default function DashboardView({
         </div>
 
         {/* Monthly Hearings Statistics (Area Chart) */}
-        <div className="md:col-span-12 bg-white p-4 sm:p-6 rounded-xl border border-slate-100 shadow-xs flex flex-col min-h-[300px]">
+        <div className="md:col-span-12 bg-surface p-4 sm:p-6 rounded-xl border border-slate-100 shadow-xs flex flex-col min-h-[300px]">
           <div className="flex items-center justify-between mb-3 sm:mb-4">
             <div>
               <h3 className="font-sans font-bold text-slate-900 text-sm sm:text-base">Monthly Hearings Pattern (2026)</h3>
@@ -596,7 +611,7 @@ export default function DashboardView({
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-                  <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#1e293b', fontWeight: 600 }} axisLine={{ stroke: '#cbd5e1' }} tickLine={{ stroke: '#94a3b8' }} interval={0} />
+                  <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#1e293b', fontWeight: 600 }} axisLine={{ stroke: '#2D2D37' }} tickLine={{ stroke: '#3B3B47' }} interval={0} />
                   <YAxis tick={{ fontSize: 11, fill: '#334155', fontWeight: 600 }} axisLine={false} tickLine={false} allowDecimals={false} />
                   <Tooltip contentStyle={{ borderRadius: 10, border: '1px solid #cbd5e1', fontFamily: 'inherit' }} />
                   <Area type="monotone" dataKey="Hearings" stroke="#2563eb" strokeWidth={2.5} fillOpacity={1} fill="url(#colorHearings)" />
@@ -638,7 +653,7 @@ export default function DashboardView({
       <div className="grid gap-6 lg:grid-cols-3 md:grid-cols-2 grid-cols-1">
         
         {/* Column 1: Urgent Matters Listed Today */}
-        <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm flex flex-col">
+        <div className="bg-surface p-6 rounded-xl border border-slate-100 shadow-sm flex flex-col">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
             <h3 className="font-sans font-bold text-slate-900 text-sm flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
@@ -700,7 +715,7 @@ export default function DashboardView({
         </div>
 
         {/* Column 2: Tomorrow's Hearings Widget */}
-        <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm flex flex-col">
+        <div className="bg-surface p-6 rounded-xl border border-slate-100 shadow-sm flex flex-col">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
             <h3 className="font-sans font-bold text-slate-900 text-sm flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-blue-500" />
@@ -745,7 +760,7 @@ export default function DashboardView({
         </div>
 
         {/* Column 3: Action Needed: Overdue Hearings */}
-        <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm flex flex-col">
+        <div className="bg-surface p-6 rounded-xl border border-slate-100 shadow-sm flex flex-col">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
             <h3 className="font-sans font-bold text-slate-900 text-sm flex items-center gap-2">
               <span className={`w-2.5 h-2.5 rounded-full ${overdueCount > 0 ? 'bg-rose-500' : 'bg-slate-300'}`} />
@@ -793,7 +808,7 @@ export default function DashboardView({
                     />
                     <button
                       onClick={() => handleVerifyOnEcourts(c.cnrNumber)}
-                      className="shrink-0 inline-flex items-center gap-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white px-2.5 py-1 text-[10px] font-bold shadow-sm cursor-pointer transition-colors"
+                      className="shrink-0 inline-flex items-center gap-1 rounded-lg bg-ink-900 hover:bg-ink-800 text-white px-2.5 py-1 text-[10px] font-bold shadow-sm cursor-pointer transition-colors"
                       title={c.cnrNumber ? `Verify CNR ${c.cnrNumber} on eCourts` : 'No CNR saved for this case'}
                     >
                       <ExternalLink size={11} />

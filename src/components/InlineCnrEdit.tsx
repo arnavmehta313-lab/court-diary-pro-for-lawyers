@@ -77,7 +77,7 @@ export default function InlineCnrEdit({ initialCnrNumber, onSave, className = ''
           onKeyDown={handleKeyDown}
           disabled={isSaving}
           placeholder="eCourts CNR (not Case Number), e.g. MHAU01-001234-2024"
-          className="text-[10.5px] font-mono px-2 py-0.5 border border-slate-200 rounded bg-white text-slate-800 focus:outline-none focus:ring-1 focus:ring-amber-500 w-40 disabled:opacity-50"
+          className="text-[10.5px] font-mono px-2 py-0.5 border border-slate-200 rounded bg-surface text-slate-800 focus:outline-none focus:ring-1 focus:ring-amber-500 w-40 disabled:opacity-50"
           id="inline-cnr-picker"
         />
         <div className="flex gap-1 shrink-0">

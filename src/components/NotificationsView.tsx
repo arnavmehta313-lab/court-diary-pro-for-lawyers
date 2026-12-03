@@ -102,12 +102,12 @@ export default function NotificationsView({
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-slate-100 bg-white rounded-t-xl overflow-hidden shadow-sm">
+      <div className="flex border-b border-slate-100 bg-surface rounded-t-xl overflow-hidden shadow-sm">
         <button
           onClick={() => setActiveTab('logs')}
           className={`flex items-center gap-2 px-6 py-3.5 text-xs font-bold border-b-2 transition-all ${
             activeTab === 'logs'
-              ? 'border-[#800000] text-[#800000] bg-[#800000]/5'
+              ? 'border-rose-500 text-rose-400 bg-rose-500/10'
               : 'border-transparent text-slate-500 hover:text-slate-900 hover:bg-slate-50/40'
           }`}
         >
@@ -118,7 +118,7 @@ export default function NotificationsView({
           onClick={() => setActiveTab('scheduler')}
           className={`flex items-center gap-2 px-6 py-3.5 text-xs font-bold border-b-2 transition-all ${
             activeTab === 'scheduler'
-              ? 'border-[#800000] text-[#800000] bg-[#800000]/5'
+              ? 'border-rose-500 text-rose-400 bg-rose-500/10'
               : 'border-transparent text-slate-500 hover:text-slate-900 hover:bg-slate-50/40'
           }`}
         >
@@ -128,13 +128,13 @@ export default function NotificationsView({
       </div>
 
       {/* Content wrapper */}
-      <div className="bg-white rounded-b-xl border border-t-0 p-6 shadow-sm min-h-[380px]">
+      <div className="bg-surface rounded-b-xl border border-t-0 p-6 shadow-sm min-h-[380px]">
         {/* ======================= TAB 1: Dispatch Logs ======================= */}
         {activeTab === 'logs' && (
           <div className="space-y-5" id="notif-dispatch-log">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-3.5 border-slate-100">
               <div className="flex flex-wrap gap-1.5">
-                <span className="px-3 py-1 font-bold text-[11px] bg-[#800000] text-white rounded">
+                <span className="px-3 py-1 font-bold text-[11px] bg-rose-600 text-white rounded">
                   Email Channel Only
                 </span>
               </div>
@@ -149,7 +149,7 @@ export default function NotificationsView({
                     placeholder="Search logs..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="pl-8 pr-3 py-1 bg-slate-50 border rounded text-xs focus:bg-white"
+                    className="pl-8 pr-3 py-1 bg-slate-50 border rounded text-xs focus:bg-surface"
                   />
                 </div>
                 {logs.length > 0 && (
@@ -175,7 +175,7 @@ export default function NotificationsView({
             ) : (
               <div className="space-y-4 max-h-[480px] overflow-y-auto pr-2">
                 {/* Desktop Table View */}
-                <div className="overflow-x-auto border border-slate-150 rounded-xl bg-white shadow-sm">
+                <div className="overflow-x-auto border border-slate-150 rounded-xl bg-surface shadow-sm">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
                       <tr className="bg-slate-50 border-b border-slate-150 text-slate-500 font-bold uppercase tracking-wider text-[10px]">
@@ -231,7 +231,7 @@ export default function NotificationsView({
               {/* Hearing Reminders (SMTP/Email Service) Section */}
               <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4">
                 <div className="flex items-center gap-2 border-b pb-2.5">
-                  <Mail size={18} className="text-[#800000]" />
+                  <Mail size={18} className="text-rose-400" />
                   <div>
                     <h4 className="font-sans font-bold text-slate-800 text-sm">Hearing Reminders</h4>
                     <p className="text-[11px] text-slate-400">Configure transactional legal notification alerts for clients</p>
@@ -258,15 +258,15 @@ export default function NotificationsView({
                       setLocalSettings(updated);
                     }}
                     className={`w-11 h-6 rounded-full p-0.5 transition-all flex items-center shrink-0 cursor-pointer ${
-                      localSettings.emailRemindersEnabled ? 'bg-[#800000] justify-end' : 'bg-slate-200 justify-start'
+                      localSettings.emailRemindersEnabled ? 'bg-rose-600 justify-end' : 'bg-slate-200 justify-start'
                     }`}
                   >
-                    <span className="w-5 h-5 rounded-full bg-white shadow-sm" />
+                    <span className="w-5 h-5 rounded-full bg-surface shadow-sm" />
                   </button>
                 </div>
 
                 {/* Account display and change option */}
-                <div className="bg-white border border-slate-100 rounded-lg p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs">
+                <div className="bg-surface border border-slate-100 rounded-lg p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs">
                   <div>
                     <span className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider font-sans">
                       Sending Account
@@ -283,7 +283,7 @@ export default function NotificationsView({
                           onLogOut();
                         }
                       }}
-                      className="text-[#800000] hover:text-[#600000] font-bold border border-red-200 bg-red-50/20 hover:bg-red-50 px-2.5 py-1 rounded transition-colors cursor-pointer shrink-0"
+                      className="text-rose-400 hover:text-rose-400 font-bold border border-red-200 bg-red-50/20 hover:bg-red-50 px-2.5 py-1 rounded transition-colors cursor-pointer shrink-0"
                     >
                       Change Account
                     </button>
@@ -296,7 +296,7 @@ export default function NotificationsView({
                     <button
                       type="button"
                       onClick={onManualReminderScan}
-                      className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs cursor-pointer transition-colors shadow-sm"
+                      className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-ink-900 hover:bg-ink-800 text-white font-bold text-xs cursor-pointer transition-colors shadow-sm"
                     >
                       <RefreshCw size={14} />
                       <span>Manually Run Hearing Reminders Scan Now</span>
@@ -326,20 +326,20 @@ export default function NotificationsView({
                       onClick={() => handleToggleReminder(opt.key as 'sevenDays' | 'oneDay')}
                       className={`p-4 rounded-xl border flex items-center justify-between gap-4 cursor-pointer transition-all ${
                         isActive
-                          ? 'bg-red-50/20 border-[#800000] shadow-sm'
-                          : 'bg-white border-slate-200 hover:bg-slate-50'
+                          ? 'bg-red-50/20 border-rose-500 shadow-sm'
+                          : 'bg-surface border-slate-200 hover:bg-slate-50'
                       }`}
                     >
                       <div>
-                        <p className={`font-sans font-bold text-xs ${isActive ? 'text-[#800000]' : 'text-slate-800'}`}>{opt.label}</p>
+                        <p className={`font-sans font-bold text-xs ${isActive ? 'text-rose-400' : 'text-slate-800'}`}>{opt.label}</p>
                         <p className="text-[11px] text-slate-400 mt-0.5">{opt.desc}</p>
                       </div>
 
                       {/* Customized Toggle switch representation */}
                       <div className={`w-10 h-5.5 rounded-full p-0.5 transition-all flex items-center ${
-                        isActive ? 'bg-[#800000] justify-end' : 'bg-slate-200 justify-start'
+                        isActive ? 'bg-rose-600 justify-end' : 'bg-slate-200 justify-start'
                       }`}>
-                        <span className="w-4.5 h-4.5 rounded-full bg-white shadow-sm" />
+                        <span className="w-4.5 h-4.5 rounded-full bg-surface shadow-sm" />
                       </div>
                     </div>
                   );
@@ -357,10 +357,10 @@ export default function NotificationsView({
                     return (
                       <div
                         key={ch.key}
-                        className="p-3.5 border rounded-xl flex items-center justify-between bg-slate-900 border-slate-900 text-white font-bold"
+                        className="p-3.5 border rounded-xl flex items-center justify-between bg-ink-900 border-ink-900 text-white font-bold"
                       >
                         <div className="flex items-center gap-2">
-                          <Mail size={16} className="text-[#800000]" />
+                          <Mail size={16} className="text-rose-400" />
                           <span className="text-xs font-semibold leading-none">{ch.label}</span>
                         </div>
                         <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
@@ -374,7 +374,7 @@ export default function NotificationsView({
                 type="button"
                 id="save-scheduler-rules-btn"
                 onClick={handleSaveSettings}
-                className="w-full sm:w-auto bg-[#800000] hover:bg-[#600000] text-white text-xs font-bold py-2 px-5 rounded-lg shadow"
+                className="w-full sm:w-auto bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold py-2 px-5 rounded-lg shadow"
               >
                 Persist Reminder Configurations
               </button>
@@ -382,15 +382,15 @@ export default function NotificationsView({
 
             {/* Template Information Tips: Right */}
             <div className="md:col-span-5 bg-red-50/10 border border-red-200 p-5 rounded-xl space-y-4">
-              <h4 className="font-sans font-bold text-[#800000] text-xs uppercase tracking-wide flex items-center gap-1.5 border-b border-red-200/50 pb-2">
-                <Bell size={13} className="text-[#800000]" />
+              <h4 className="font-sans font-bold text-rose-400 text-xs uppercase tracking-wide flex items-center gap-1.5 border-b border-red-200/50 pb-2">
+                <Bell size={13} className="text-rose-400" />
                 <span>Regulatory Template Rules</span>
               </h4>
 
               <div className="space-y-3.5 text-xs text-red-900 leading-relaxed">
                 <div>
                   <p className="font-bold text-slate-850">Standard Email Layout:</p>
-                  <p className="text-[11px] text-slate-500 mt-1 bg-white/70 p-2 rounded border border-red-100 font-sans">
+                  <p className="text-[11px] text-slate-500 mt-1 bg-surface/70 p-2 rounded border border-red-100 font-sans">
                     "Dear [Client Name], your case [Case Number] is listed before [Court Name] on [Next Date]. Please contact your advocate if required."
                   </p>
                 </div>
@@ -410,8 +410,8 @@ export default function NotificationsView({
 
       {/* Custom Confirmation Modal: Clear Communication Logs */}
       {showClearLogsConfirm && (
-        <div className="fixed inset-0 bg-slate-950/40 backdrop-blur-sm flex items-center justify-center z-50 p-4 transition-all animate-fade-in" id="clear-logs-confirm-modal">
-          <div className="bg-white rounded-xl shadow-xl max-w-sm w-full border border-slate-100 overflow-hidden transform transition-all">
+        <div className="fixed inset-0 bg-ink-950/40 backdrop-blur-sm flex items-center justify-center z-50 p-4 transition-all animate-fade-in" id="clear-logs-confirm-modal">
+          <div className="bg-surface rounded-xl shadow-xl max-w-sm w-full border border-slate-100 overflow-hidden transform transition-all">
             <div className="p-6 space-y-4">
               <div className="flex items-center gap-2.5 text-rose-600">
                 <div className="bg-rose-50 p-2 rounded-full">
@@ -443,7 +443,7 @@ export default function NotificationsView({
                     onClearLogs();
                     setShowClearLogsConfirm(false);
                   }}
-                  className="px-4 py-1.5 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg cursor-pointer transition-all shadow-sm"
+                  className="px-4 py-1.5 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-500 rounded-lg cursor-pointer transition-all shadow-sm"
                 >
                   Delete Logs Permanently
                 </button>

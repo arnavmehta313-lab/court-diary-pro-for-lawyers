@@ -233,7 +233,7 @@ export default function CalendarView({ cases, onSelectCase, userDisplayName, onU
       `}</style>
 
       {/* Page Header (Hidden during standard print) */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white rounded-xl border border-slate-150 p-5 shadow-sm print-hidden">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-surface rounded-xl border border-slate-150 p-5 shadow-sm print-hidden">
         <div>
           <h2 className="font-sans text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
             <CalendarIcon className="text-amber-500 w-6 h-6" />
@@ -249,7 +249,7 @@ export default function CalendarView({ cases, onSelectCase, userDisplayName, onU
       </div>
 
       {/* Calendar Area Container (Hidden during standard print) */}
-      <div className="bg-white rounded-xl border border-slate-150 p-6 shadow-sm print-hidden">
+      <div className="bg-surface rounded-xl border border-slate-150 p-6 shadow-sm print-hidden">
         
         {/* Customized Month Navigation Header */}
         <div className="flex items-center justify-between mb-5 border-b border-slate-100 pb-4">
@@ -259,7 +259,7 @@ export default function CalendarView({ cases, onSelectCase, userDisplayName, onU
           <div className="flex items-center gap-1.5">
             <button
               onClick={handlePrevMonth}
-              className="p-2 border rounded-lg hover:bg-slate-50 bg-white shadow-xs transition cursor-pointer text-slate-600 hover:text-slate-900"
+              className="p-2 border rounded-lg hover:bg-slate-50 bg-surface shadow-xs transition cursor-pointer text-slate-600 hover:text-slate-900"
               title="Previous Month"
               id="calendar-prev-month-btn"
             >
@@ -267,7 +267,7 @@ export default function CalendarView({ cases, onSelectCase, userDisplayName, onU
             </button>
             <button
               onClick={handleNextMonth}
-              className="p-2 border rounded-lg hover:bg-slate-50 bg-white shadow-xs transition cursor-pointer text-slate-600 hover:text-slate-900"
+              className="p-2 border rounded-lg hover:bg-slate-50 bg-surface shadow-xs transition cursor-pointer text-slate-600 hover:text-slate-900"
               title="Next Month"
               id="calendar-next-month-btn"
             >
@@ -314,7 +314,7 @@ export default function CalendarView({ cases, onSelectCase, userDisplayName, onU
                       ? 'bg-emerald-50 text-emerald-800 border-emerald-200 font-semibold'
                       : !cell.isCurrentMonth
                         ? 'opacity-35 bg-slate-50/50 text-slate-400 border-transparent pointer-events-auto'
-                        : 'bg-white hover:bg-slate-50 border-slate-150 hover:border-slate-300 text-slate-800'
+                        : 'bg-surface hover:bg-slate-50 border-slate-150 hover:border-slate-300 text-slate-800'
                 }`}
                 id={`calendar-tile-${dateStr}`}
               >
@@ -342,7 +342,7 @@ export default function CalendarView({ cases, onSelectCase, userDisplayName, onU
       </div>
 
       {/* Date Table Section Directly Below the Calendar (Hidden during standard print) */}
-      <div className="bg-white rounded-xl border border-slate-150 p-6 shadow-sm print-hidden" id="selected-date-case-table-section">
+      <div className="bg-surface rounded-xl border border-slate-150 p-6 shadow-sm print-hidden" id="selected-date-case-table-section">
         
         {/* Heading above table matching exact DD Month YYYY specification */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
@@ -544,7 +544,7 @@ export default function CalendarView({ cases, onSelectCase, userDisplayName, onU
                     key={c.id}
                     id={`calendar-card-mobile-${c.id}`}
                     onClick={() => onSelectCase(c)}
-                    className="p-4 bg-white rounded-xl border border-slate-200/85 shadow-sm space-y-4 cursor-pointer transition-all hover:border-amber-400 relative animate-fade-in"
+                    className="p-4 bg-surface rounded-xl border border-slate-200/85 shadow-sm space-y-4 cursor-pointer transition-all hover:border-amber-400 relative animate-fade-in"
                   >
                     {/* S.No and Status */}
                     <div className="flex items-center justify-between border-b border-slate-100 pb-2">
@@ -700,10 +700,10 @@ export default function CalendarView({ cases, onSelectCase, userDisplayName, onU
       {scheduledCases.length > 0 && (
         <div 
           id="printable-hearing-list-area" 
-          className="hidden space-y-8 bg-white text-slate-950 p-6 print-page font-serif"
+          className="hidden space-y-8 bg-surface text-slate-950 p-6 print-page font-serif"
         >
           {/* Main Legal Header branding */}
-          <div className="text-center space-y-1.5 border-b-2 border-double border-slate-900 pb-5">
+          <div className="text-center space-y-1.5 border-b-2 border-double border-ink-900 pb-5">
             <h1 className="text-2xl font-bold uppercase tracking-tight text-slate-950 font-serif">
               {userDisplayName && userDisplayName.trim() !== '' 
                 ? (userDisplayName.includes('@') ? `OFFICE OF ${userDisplayName.toUpperCase()}` : `OFFICE OF ADVOCATE ${userDisplayName.toUpperCase()}`)
@@ -730,13 +730,13 @@ export default function CalendarView({ cases, onSelectCase, userDisplayName, onU
                   
                   return (
                     <div key={courtType} className="space-y-3">
-                      <h3 className="font-sans font-extrabold text-sm border-b border-slate-950 pb-1 uppercase tracking-wide text-slate-900">
+                      <h3 className="font-sans font-extrabold text-sm border-b border-ink-950 pb-1 uppercase tracking-wide text-slate-900">
                         COURT BOUND: {courtType}
                       </h3>
                       
                       <table className="w-full text-xs text-left border-collapse font-serif">
                         <thead>
-                          <tr className="border-b border-slate-900 font-bold text-[11px]">
+                          <tr className="border-b border-ink-900 font-bold text-[11px]">
                             <th className="py-2 w-10 text-center">S.No</th>
                             <th className="py-2 w-36">Case Number</th>
                             <th className="py-2 w-52">Parties / Counsel</th>

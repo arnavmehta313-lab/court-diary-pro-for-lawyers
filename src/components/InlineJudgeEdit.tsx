@@ -71,7 +71,7 @@ export default function InlineJudgeEdit({ initialJudgeName, onSave, className = 
           onKeyDown={handleKeyDown}
           disabled={isSaving}
           placeholder="Judge's name"
-          className="text-[10.5px] font-sans px-2 py-0.5 border border-slate-200 rounded bg-white text-slate-800 focus:outline-none focus:ring-1 focus:ring-amber-500 w-36 disabled:opacity-50"
+          className="text-[10.5px] font-sans px-2 py-0.5 border border-slate-200 rounded bg-surface text-slate-800 focus:outline-none focus:ring-1 focus:ring-amber-500 w-36 disabled:opacity-50"
           id="inline-judge-picker"
         />
         <div className="flex gap-1 shrink-0">

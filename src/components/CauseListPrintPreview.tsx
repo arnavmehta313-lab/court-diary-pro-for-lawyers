@@ -87,7 +87,7 @@ export default function CauseListPrintPreview({
   return (
     <div 
       id="cause-list-print-preview-modal"
-      className="fixed inset-0 z-[9999] flex flex-col bg-slate-900/80 backdrop-blur-sm p-4 md:p-8 overflow-y-auto"
+      className="fixed inset-0 z-[9999] flex flex-col bg-ink-900/80 backdrop-blur-sm p-4 md:p-8 overflow-y-auto"
     >
       {/* Dynamic print-only style overrides to guarantee flawless paper rendering */}
       <style>{`
@@ -130,7 +130,7 @@ export default function CauseListPrintPreview({
       `}</style>
 
       {/* Preview controls panel */}
-      <div className="w-full max-w-4xl mx-auto mb-4 bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-2xl no-print">
+      <div className="w-full max-w-4xl mx-auto mb-4 bg-ink-950 border border-ink-800 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-2xl no-print">
         <div className="flex items-center gap-3">
           <div className="rounded-lg bg-amber-500 p-2 text-slate-950">
             <Scale size={20} />
@@ -146,7 +146,7 @@ export default function CauseListPrintPreview({
         <div className="flex items-center gap-2.5">
           <button
             onClick={onClose}
-            className="px-4 py-2 rounded-lg border border-slate-700 bg-transparent text-slate-300 hover:text-white hover:bg-slate-800 transition-colors text-xs font-semibold cursor-pointer"
+            className="px-4 py-2 rounded-lg border border-ink-700 bg-transparent text-slate-300 hover:text-white hover:bg-ink-800 transition-colors text-xs font-semibold cursor-pointer"
           >
             Exit Preview
           </button>
@@ -163,10 +163,10 @@ export default function CauseListPrintPreview({
       {/* High contrast, high-fidelity standard printable document sheet */}
       <div 
         id="print-document-sheet"
-        className="w-full max-w-4xl mx-auto bg-white text-black p-8 md:p-12 rounded-xl shadow-2xl border border-slate-100 font-serif"
+        className="w-full max-w-4xl mx-auto bg-surface text-black p-8 md:p-12 rounded-xl shadow-2xl border border-slate-100 font-serif"
       >
         {/* Document Header */}
-        <div className="text-center space-y-2 border-b-2 border-slate-900 pb-6">
+        <div className="text-center space-y-2 border-b-2 border-ink-900 pb-6">
           <h1 className="text-2xl md:text-3xl font-extrabold uppercase tracking-tight text-black font-serif print-text-dark">
             {userDisplayName.includes('@') ? `OFFICE OF ${userDisplayName.toUpperCase()}` : `OFFICE OF ADVOCATE ${userDisplayName.toUpperCase()}`}
           </h1>

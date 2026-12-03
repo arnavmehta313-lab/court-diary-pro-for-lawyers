@@ -316,7 +316,7 @@ export default function AuthGate({ children, onUserLoaded, onUserLoggedOut }: Au
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <button
                   onClick={handleCancelConsent}
-                  className="flex-1 py-2.5 px-4 rounded-xl border border-white/10 hover:bg-white/5 text-slate-400 font-semibold transition-colors text-xs cursor-pointer text-center order-2 sm:order-1"
+                  className="flex-1 py-2.5 px-4 rounded-xl border border-white/10 hover:bg-surface/5 text-slate-400 font-semibold transition-colors text-xs cursor-pointer text-center order-2 sm:order-1"
                 >
                   Log Out / Decline
                 </button>
@@ -343,30 +343,28 @@ export default function AuthGate({ children, onUserLoaded, onUserLoggedOut }: Au
   }
 
   return (
-    <div className="relative flex h-screen w-screen items-center justify-center bg-[#0a0a0c] overflow-hidden px-4" id="auth-container-fullscreen">
-      {/* Decorative gradient glowing spheres */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] rounded-full bg-blue-600/10 blur-[150px] pointer-events-none" />
-      <div className="absolute bottom-[-15%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-blue-500/10 blur-[180px] pointer-events-none" />
+    <div className="relative flex h-screen w-screen items-center justify-center cdp-canvas overflow-hidden px-4" id="auth-container-fullscreen">
+      {/* Cinematic light: violet halo behind the card, gold ember below */}
+      <div className="absolute left-1/2 top-[8%] h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-[#8B5CF6]/25 blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-[-20%] right-[10%] h-[40vw] w-[40vw] rounded-full bg-[#E9B44C]/10 blur-[160px] pointer-events-none" />
+      <div className="absolute bottom-6 left-0 right-0 text-center micro-label !text-[#4B4B58] pointer-events-none">Court Diary Pro · Built for Indian advocates</div>
 
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className="w-full max-w-[440px] bg-[#16161a] border border-white/8 rounded-2xl p-8 shadow-[0_20px_50px_rgba(0,0,0,0.5)] z-10"
+        className="w-full max-w-[440px] bg-[#111116]/85 backdrop-blur-xl border border-white/[0.08] rounded-3xl p-8 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.06)] z-10"
       >
         {/* Brand Header */}
         <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center rounded-2xl bg-blue-600/20 border border-blue-500/30 p-3 text-white shadow-[0_4px_20px_rgba(37,99,235,0.15)] mb-4">
-            <Scale size={28} className="stroke-[2.5] text-white" />
+          <div className="inline-flex items-center justify-center rounded-2xl bg-gradient-to-br from-[#A78BFA] via-[#7C3AED] to-[#3B1F7A] p-3 text-white ring-1 ring-white/20 shadow-[0_0_40px_-6px_rgba(139,92,246,0.8)] mb-5">
+            <Scale size={26} className="stroke-[2.25] text-white" />
           </div>
-          {/* Changed Court Diary Pro color with Pro in blue */}
-          <h1 className="font-display font-extrabold text-2xl tracking-tight text-slate-50 leading-tight">
-            <span style={{ color: '#F59E0B', fontWeight: 'bold', fontSize: '1.25rem' }}>
-              Court Diary Pro
-            </span>
+          <h1 className="font-display font-bold text-[34px] tracking-[-0.04em] leading-none text-white">
+            Court Diary <span className="font-accent text-[40px] text-[#E9B44C]">Pro</span>
           </h1>
-          <p className="text-xs text-slate-500 mt-1.5 uppercase tracking-wider font-mono">
-            Secure Legal Office Workspace
+          <p className="micro-label mt-3">
+            Your chamber, in one secure diary
           </p>
         </div>
 
@@ -473,7 +471,7 @@ export default function AuthGate({ children, onUserLoaded, onUserLoggedOut }: Au
             <button
               type="submit"
               disabled={authActionLoading}
-              className="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-800/40 text-white font-medium rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-[0_4px_12px_rgba(37,99,235,0.2)] mt-2"
+              className="w-full py-2.5 px-4 bg-blue-600 hover:bg-[#7C3AED] disabled:bg-[#8B5CF6]/30 text-white font-medium rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-[0_4px_12px_rgba(37,99,235,0.2)] mt-2"
             >
               {authActionLoading ? (
                 <span className="animate-pulse">Authenticating Secures...</span>
@@ -485,7 +483,7 @@ export default function AuthGate({ children, onUserLoaded, onUserLoggedOut }: Au
               ) : (
                 <>
                   <LogIn size={16} />
-                  <span>Access System Core</span>
+                  <span>Sign in securely</span>
                 </>
               )}
             </button>
@@ -543,7 +541,7 @@ export default function AuthGate({ children, onUserLoaded, onUserLoggedOut }: Au
             <button
               type="submit"
               disabled={authActionLoading}
-              className="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-800/40 text-white font-medium rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-[0_4px_12px_rgba(37,99,235,0.2)]"
+              className="w-full py-2.5 px-4 bg-blue-600 hover:bg-[#7C3AED] disabled:bg-[#8B5CF6]/30 text-white font-medium rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-[0_4px_12px_rgba(37,99,235,0.2)]"
             >
               {authActionLoading ? (
                 <span className="animate-pulse">Processing security layer...</span>
@@ -579,8 +577,8 @@ export default function AuthGate({ children, onUserLoaded, onUserLoggedOut }: Au
           <div className="absolute inset-0 flex items-center">
             <div className="w-full border-t border-white/8" />
           </div>
-          <span className="relative bg-[#16161a] px-3 font-mono text-[10px] text-slate-500 uppercase tracking-widest">
-            OR MULTI-PROVIDER IDENTITY
+          <span className="relative bg-[#121217] px-3 micro-label">
+            or continue with
           </span>
         </div>
 
@@ -591,7 +589,7 @@ export default function AuthGate({ children, onUserLoaded, onUserLoggedOut }: Au
             onClick={handleGoogleLogin}
             type="button"
             disabled={authActionLoading}
-            className="py-2.5 px-3 bg-[#111113] hover:bg-white/5 border border-white/8 text-slate-200 font-medium rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm text-xs"
+            className="py-2.5 px-3 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-slate-100 font-semibold rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm text-xs"
           >
             <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24">
               <path
@@ -619,7 +617,7 @@ export default function AuthGate({ children, onUserLoaded, onUserLoggedOut }: Au
             onClick={handleAppleLogin}
             type="button"
             disabled={authActionLoading}
-            className="py-2.5 px-3 bg-[#111113] hover:bg-white/5 border border-white/8 text-slate-200 font-medium rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm text-xs"
+            className="py-2.5 px-3 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-slate-100 font-semibold rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm text-xs"
           >
             {/* Apple custom SVG path */}
             <svg className="h-4 w-4 fill-white shrink-0" viewBox="0 0 24 24">

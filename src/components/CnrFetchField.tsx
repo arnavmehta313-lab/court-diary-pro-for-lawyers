@@ -90,7 +90,7 @@ export default function CnrFetchField({ cnrNumber, onCnrChange, onFetched }: Cnr
           type="button"
           onClick={handleFetch}
           disabled={isFetching || !cnrNumber.trim()}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold shrink-0 transition-colors"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-ink-900 hover:bg-ink-800 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold shrink-0 transition-colors"
         >
           {isFetching ? (
             <>

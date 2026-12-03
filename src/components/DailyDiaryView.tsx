@@ -196,7 +196,7 @@ export default function DailyDiaryView({
     <div className="space-y-6" id="daily-diary-view-root">
       
       {/* Date Navigation & Diary Header */}
-      <div className="bg-white rounded-xl border border-slate-100 p-5 shadow-sm space-y-4">
+      <div className="bg-surface rounded-xl border border-slate-100 p-5 shadow-sm space-y-4">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <div className="rounded-lg bg-amber-500 p-2 text-slate-950">
@@ -212,7 +212,7 @@ export default function DailyDiaryView({
           <div className="flex items-center gap-2 bg-slate-50/80 p-1.5 rounded-lg border border-slate-200 max-w-sm">
             <button
               onClick={() => handleOffsetDate(-1)}
-              className="p-1.5 rounded hover:bg-white text-slate-600 hover:text-slate-950 transition-all font-bold"
+              className="p-1.5 rounded hover:bg-surface text-slate-600 hover:text-slate-950 transition-all font-bold"
               id="diary-prev-day-btn"
             >
               <ChevronLeft size={16} />
@@ -231,7 +231,7 @@ export default function DailyDiaryView({
 
             <button
               onClick={() => handleOffsetDate(1)}
-              className="p-1.5 rounded hover:bg-white text-slate-600 hover:text-slate-950 transition-all font-bold"
+              className="p-1.5 rounded hover:bg-surface text-slate-600 hover:text-slate-950 transition-all font-bold"
               id="diary-next-day-btn"
             >
               <ChevronRight size={16} />
@@ -263,7 +263,7 @@ export default function DailyDiaryView({
               className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border transition-all ${
                 showFilters || filterCourtType || filterCategory || filterStage
                   ? 'border-amber-400 bg-amber-50 text-amber-800'
-                  : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                  : 'bg-surface border-slate-200 text-slate-700 hover:bg-slate-50'
               }`}
             >
               <Filter size={13} />
@@ -272,7 +272,7 @@ export default function DailyDiaryView({
             <button
               id="diary-cause-list-print-btn"
               onClick={() => setPrintPreviewMode(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 border border-transparent hover:bg-slate-800 text-slate-50 px-3.5 py-1.5 text-xs font-semibold shadow transition-all"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-ink-900 border border-transparent hover:bg-ink-800 text-slate-50 px-3.5 py-1.5 text-xs font-semibold shadow transition-all"
             >
               <Printer size={13} className="text-amber-400" />
               <span>Print Preview</span>
@@ -289,7 +289,7 @@ export default function DailyDiaryView({
                 id="diary-filter-court"
                 value={filterCourtType}
                 onChange={(e) => setFilterCourtType(e.target.value)}
-                className="w-full p-1.5 text-xs bg-white rounded border border-slate-200"
+                className="w-full p-1.5 text-xs bg-surface rounded border border-slate-200"
               >
                 <option value="">All Courts</option>
                 {COURT_TYPES.map(c => <option key={c} value={c}>{c}</option>)}
@@ -301,7 +301,7 @@ export default function DailyDiaryView({
                 id="diary-filter-category"
                 value={filterCategory}
                 onChange={(e) => setFilterCategory(e.target.value)}
-                className="w-full p-1.5 text-xs bg-white rounded border border-slate-200"
+                className="w-full p-1.5 text-xs bg-surface rounded border border-slate-200"
               >
                 <option value="">All Categories</option>
                 {CASE_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
@@ -315,7 +315,7 @@ export default function DailyDiaryView({
                 placeholder="e.g. Evidence"
                 value={filterStage}
                 onChange={(e) => setFilterStage(e.target.value)}
-                className="w-full p-1.5 text-xs bg-white rounded border border-slate-200"
+                className="w-full p-1.5 text-xs bg-surface rounded border border-slate-200"
               />
             </div>
             <div className="flex items-end">
@@ -340,7 +340,7 @@ export default function DailyDiaryView({
         
         {/* Left Card: Reschedule Panel Simulator if selected (Drag-and-Drop representation) */}
         {reschedulingCaseId && (
-          <div className="md:col-span-4 bg-white p-5 rounded-xl border border-amber-300 shadow bg-gradient-to-br from-amber-50/10 to-amber-50/30 ring-2 ring-amber-500/10" id="reschedule-simulator-widget">
+          <div className="md:col-span-4 bg-surface p-5 rounded-xl border border-amber-300 shadow bg-gradient-to-br from-amber-50/10 to-amber-50/30 ring-2 ring-amber-500/10" id="reschedule-simulator-widget">
             <div className="flex items-center justify-between border-b pb-2 mb-3">
               <h4 className="text-xs font-bold text-amber-950 uppercase tracking-wide flex items-center gap-1.5">
                 <Move size={14} className="text-amber-500" />
@@ -365,7 +365,7 @@ export default function DailyDiaryView({
                   min={TODAY}
                   value={rescheduledDate}
                   onChange={(e) => setRescheduledDate(e.target.value)}
-                  className="w-full p-2 text-xs bg-white border rounded-lg focus:ring-1 focus:ring-amber-500"
+                  className="w-full p-2 text-xs bg-surface border rounded-lg focus:ring-1 focus:ring-amber-500"
                 />
               </div>
 
@@ -373,7 +373,7 @@ export default function DailyDiaryView({
                 <button
                   type="button"
                   onClick={() => setReschedulingCaseId(null)}
-                  className="flex-1 text-xs py-1.5 rounded border border-slate-200 hover:bg-white text-slate-500"
+                  className="flex-1 text-xs py-1.5 rounded border border-slate-200 hover:bg-surface text-slate-500"
                 >
                   Cancel Drop
                 </button>
@@ -390,7 +390,7 @@ export default function DailyDiaryView({
         )}
 
         {/* Main List Column */}
-        <div className={`bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden ${reschedulingCaseId ? 'md:col-span-8' : 'md:col-span-12'}`}>
+        <div className={`bg-surface rounded-xl border border-slate-100 shadow-sm overflow-hidden ${reschedulingCaseId ? 'md:col-span-8' : 'md:col-span-12'}`}>
           {listedCases.length === 0 ? (
             <div className="p-12 text-center text-slate-400 flex flex-col items-center justify-center">
               <Calendar size={48} className="text-slate-200 mb-3" />
@@ -604,7 +604,7 @@ export default function DailyDiaryView({
                     key={c.id}
                     id={`diary-card-mobile-${c.id}`}
                     onClick={() => onSelectCase(c)}
-                    className="p-4 bg-white rounded-xl border border-slate-200/85 shadow-sm space-y-4 cursor-pointer transition-all hover:border-amber-400 relative"
+                    className="p-4 bg-surface rounded-xl border border-slate-200/85 shadow-sm space-y-4 cursor-pointer transition-all hover:border-amber-400 relative"
                   >
                     {/* S.No and Status */}
                     <div className="flex items-center justify-between border-b border-slate-100 pb-2">

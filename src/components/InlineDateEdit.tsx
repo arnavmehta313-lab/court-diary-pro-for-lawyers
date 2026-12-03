@@ -69,7 +69,7 @@ export default function InlineDateEdit({ initialDate, onSave, className = '', is
           value={dateValue}
           onChange={(e) => setDateValue(e.target.value)}
           disabled={isSaving}
-          className="text-[11px] font-mono px-1.5 py-0.5 border border-slate-200 rounded bg-white text-slate-800 focus:outline-none focus:ring-1 focus:ring-amber-500 w-28 disabled:opacity-50"
+          className="text-[11px] font-mono px-1.5 py-0.5 border border-slate-200 rounded bg-surface text-slate-800 focus:outline-none focus:ring-1 focus:ring-amber-500 w-28 disabled:opacity-50"
           id="inline-date-picker"
         />
         <div className="flex gap-1 shrink-0">

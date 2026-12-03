@@ -139,7 +139,7 @@ export default function BackupView({ cases, logs, settings, onRestoreCases }: Ba
     setAutoStart(next);
   };
 
-  const card = 'bg-white rounded-xl border border-slate-100 shadow-sm p-6 space-y-4';
+  const card = 'bg-surface rounded-xl border border-slate-100 shadow-sm p-6 space-y-4';
   const h3 = 'font-sans font-bold text-slate-900 text-sm flex items-center gap-1.5 border-b pb-3 border-slate-100';
   const btn = 'inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg font-bold text-xs cursor-pointer transition-colors';
 
@@ -169,7 +169,7 @@ export default function BackupView({ cases, logs, settings, onRestoreCases }: Ba
             Saves every case, hearing history, client detail and communication log into one <b>.json</b> file.
             Keep it on a pen drive or Google Drive as a safety copy.
           </p>
-          <button onClick={exportBackup} id="export-backup-btn" className={`${btn} w-full bg-slate-900 text-white hover:bg-slate-800`}>
+          <button onClick={exportBackup} id="export-backup-btn" className={`${btn} w-full bg-ink-900 text-white hover:bg-ink-800`}>
             <Download size={14} /> Download Backup ({cases.length} cases)
           </button>
 
@@ -203,7 +203,7 @@ export default function BackupView({ cases, logs, settings, onRestoreCases }: Ba
             Exports as <b>.csv</b>, which opens straight in Excel with party names, case numbers, dates, stage and client contacts.
           </p>
           <div className="grid gap-2">
-            <button onClick={() => exportCsv(cases, 'CourtDiary-AllCases')} className={`${btn} bg-emerald-600 text-white hover:bg-emerald-700`}>
+            <button onClick={() => exportCsv(cases, 'CourtDiary-AllCases')} className={`${btn} bg-emerald-600 text-white hover:bg-emerald-500`}>
               All cases ({cases.length})
             </button>
             <button onClick={() => exportCsv(cases.filter((c) => (c.status || 'Active') === 'Active'), 'CourtDiary-ActiveCases')} className={`${btn} border border-emerald-300 text-emerald-800 hover:bg-emerald-50`}>

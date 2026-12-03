@@ -737,7 +737,7 @@ export default function App() {
 
   return (
     <AuthGate onUserLoaded={setCurrentUser} onUserLoggedOut={() => setCurrentUser(null)}>
-      <div className="flex h-screen w-full max-w-full overflow-hidden bg-slate-100 font-sans text-slate-800" id="court-diary-app-container">
+      <div className="flex h-screen w-full max-w-full overflow-hidden cdp-canvas font-sans text-slate-800" id="court-diary-app-container">
         {/* Floating Toast Notification */}
         {caseError && (
           <div 
@@ -768,7 +768,7 @@ export default function App() {
                 ? 'bg-emerald-50 border-emerald-200 text-emerald-950 shadow-emerald-900/5'
                 : toast.type === 'error'
                 ? 'bg-rose-50 border-rose-200 text-rose-950 shadow-rose-900/5'
-                : 'bg-slate-905 bg-slate-900 border-slate-800 text-slate-100 shadow-slate-950/20'
+                : 'bg-slate-905 bg-ink-900 border-ink-800 text-slate-100 shadow-slate-950/20'
             }`}
           >
             <div className="flex items-start gap-2.5">
@@ -790,7 +790,7 @@ export default function App() {
                   ? 'text-emerald-600 hover:bg-emerald-100'
                   : toast.type === 'error'
                   ? 'text-rose-600 hover:bg-rose-100'
-                  : 'text-slate-400 hover:bg-slate-800'
+                  : 'text-slate-400 hover:bg-ink-800'
               }`}
             >
               <X size={14} />
@@ -815,7 +815,7 @@ export default function App() {
         <div className="flex flex-1 flex-col overflow-hidden">
           
           {/* Mobile Header (Collapsible Sidebar Toggle) */}
-          <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-slate-900 px-6 text-white shrink-0 lg:hidden shadow-sm">
+          <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-ink-900 px-6 text-white shrink-0 lg:hidden shadow-sm">
             <div className="flex items-center gap-2">
               <div className="rounded bg-blue-600 p-1 text-white">
                 <Scale size={16} />
@@ -829,7 +829,7 @@ export default function App() {
             <button
               onClick={() => setSidebarOpen(true)}
               id="mobile-sidebar-toggle-btn"
-              className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
+              className="rounded-lg p-1 text-slate-400 hover:bg-ink-800 hover:text-white"
             >
               <Menu size={20} />
             </button>
@@ -846,7 +846,7 @@ export default function App() {
                 <AlertCircle className="shrink-0 text-red-650 w-5 h-5 mt-0.5 animate-bounce" />
                 <div className="flex-1">
                   <p className="font-bold text-red-950 font-sans leading-tight">Firestore Operation Failed</p>
-                  <p className="mt-1 text-xs text-red-750/95 break-all font-mono bg-white/70 p-2.5 rounded-lg border border-red-200/50 shadow-inner">
+                  <p className="mt-1 text-xs text-red-750/95 break-all font-mono bg-surface/70 p-2.5 rounded-lg border border-red-200/50 shadow-inner">
                     {caseError}
                   </p>
                 </div>
@@ -1007,7 +1007,7 @@ export default function App() {
         {selectedCase && (
           <Suspense fallback={
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-              <div className="rounded-xl bg-white px-6 py-4 text-sm text-slate-500 shadow-lg">
+              <div className="rounded-xl bg-surface px-6 py-4 text-sm text-slate-500 shadow-lg">
                 Opening case...
               </div>
             </div>

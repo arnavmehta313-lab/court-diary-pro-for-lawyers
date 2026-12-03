@@ -54,7 +54,7 @@ export default function InlineCourtEdit({ initialCourt, onSave, className = '' }
             handleSave(e.target.value);
           }}
           disabled={isSaving}
-          className="text-[10.5px] font-sans px-2 py-0.5 border border-slate-200 rounded bg-white text-slate-850 focus:outline-none focus:ring-1 focus:ring-amber-500 w-36 disabled:opacity-50"
+          className="text-[10.5px] font-sans px-2 py-0.5 border border-slate-200 rounded bg-surface text-slate-850 focus:outline-none focus:ring-1 focus:ring-amber-500 w-36 disabled:opacity-50"
           id="inline-court-select"
         >
           {COURT_TYPES.map((ct) => (

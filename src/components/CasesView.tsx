@@ -258,8 +258,8 @@ export function AiImportGuideModal({ onClose }: AiImportGuideModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 bg-slate-950/45 backdrop-blur-sm flex items-center justify-center z-50 p-4 transition-all animate-fade-in" id="ai-import-guide-modal">
-      <div className="bg-white rounded-xl shadow-xl max-w-2xl w-full border border-slate-100 overflow-hidden transform transition-all flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 bg-ink-950/45 backdrop-blur-sm flex items-center justify-center z-50 p-4 transition-all animate-fade-in" id="ai-import-guide-modal">
+      <div className="bg-surface rounded-xl shadow-xl max-w-2xl w-full border border-slate-100 overflow-hidden transform transition-all flex flex-col max-h-[90vh]">
         {/* Header */}
         <div className="p-5 border-b border-slate-100 flex items-center justify-between animate-in fade-in slide-in-from-top-4 duration-300">
           <div className="flex items-center gap-2.5">
@@ -324,7 +324,7 @@ export function AiImportGuideModal({ onClose }: AiImportGuideModalProps) {
         <div className="p-4 bg-slate-50 border-t border-slate-100 flex justify-end">
           <button
             onClick={onClose}
-            className="px-4 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg cursor-pointer transition-all"
+            className="px-4 py-2 text-xs font-semibold text-white bg-ink-900 hover:bg-ink-800 rounded-lg cursor-pointer transition-all"
           >
             Close Guide
           </button>
@@ -856,7 +856,7 @@ export default function CasesView({
           <button
             id="cases-import-json-btn"
             onClick={() => document.getElementById('bulk-import-file-input')?.click()}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 px-4 py-2.5 text-sm font-semibold shadow-sm transition-all cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-surface hover:bg-slate-50 text-slate-700 px-4 py-2.5 text-sm font-semibold shadow-sm transition-all cursor-pointer"
           >
             <FolderOpen size={16} />
             <span>Import Cases (JSON)</span>
@@ -865,7 +865,7 @@ export default function CasesView({
           <button
             id="cases-generate-ai-btn"
             onClick={() => setShowAiGuide(true)}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 px-4 py-2.5 text-sm font-semibold shadow-sm transition-all cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-surface hover:bg-slate-50 text-slate-700 px-4 py-2.5 text-sm font-semibold shadow-sm transition-all cursor-pointer"
           >
             <Sparkles size={16} className="text-amber-500" />
             <span>Guide for Importing Cases</span>
@@ -874,7 +874,7 @@ export default function CasesView({
           <button
             id="cases-add-new-btn"
             onClick={onAddNewCase}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-50 px-4 py-2.5 text-sm font-semibold shadow-sm transition-all cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-ink-900 hover:bg-ink-800 text-slate-50 px-4 py-2.5 text-sm font-semibold shadow-sm transition-all cursor-pointer"
           >
             <Plus size={16} />
             <span>Add New Case</span>
@@ -883,7 +883,7 @@ export default function CasesView({
       </div>
 
       {/* Tabs & Search controls */}
-      <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-4 space-y-4">
+      <div className="bg-surface rounded-xl border border-slate-100 shadow-sm p-4 space-y-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           {/* Quick Filters Tab Buttons */}
           <div className="flex flex-wrap gap-1 bg-slate-100 p-1 rounded-lg self-start">
@@ -899,7 +899,7 @@ export default function CasesView({
                 onClick={() => setFilterType(tab.id)}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all ${
                   filterType === tab.id 
-                    ? 'bg-white text-slate-900 shadow-sm' 
+                    ? 'bg-surface text-slate-900 shadow-sm' 
                     : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
@@ -938,7 +938,7 @@ export default function CasesView({
               className={`flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg border transition-all ${
                 showFilters || selectedCourtType || selectedCategory || selectedStatus || dateRangeStart || dateRangeEnd
                   ? 'border-amber-400 bg-amber-50 text-amber-800'
-                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50/80'
+                  : 'border-slate-200 bg-surface text-slate-700 hover:bg-slate-50/80'
               }`}
             >
               <Filter size={14} />
@@ -957,7 +957,7 @@ export default function CasesView({
                 id="filter-court-type"
                 value={selectedCourtType}
                 onChange={(e) => setSelectedCourtType(e.target.value)}
-                className="w-full p-2 text-xs bg-white rounded-md border border-slate-200 focus:ring-1 focus:ring-amber-500"
+                className="w-full p-2 text-xs bg-surface rounded-md border border-slate-200 focus:ring-1 focus:ring-amber-500"
               >
                 <option value="">All Courts</option>
                 {COURT_TYPES.map(c => <option key={c} value={c}>{c}</option>)}
@@ -971,7 +971,7 @@ export default function CasesView({
                 id="filter-category"
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full p-2 text-xs bg-white rounded-md border border-slate-200 focus:ring-1 focus:ring-amber-500"
+                className="w-full p-2 text-xs bg-surface rounded-md border border-slate-200 focus:ring-1 focus:ring-amber-500"
               >
                 <option value="">All Categories</option>
                 {CASE_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
@@ -985,7 +985,7 @@ export default function CasesView({
                 id="filter-status"
                 value={selectedStatus}
                 onChange={(e) => setSelectedStatus(e.target.value)}
-                className="w-full p-2 text-xs bg-white rounded-md border border-slate-200 focus:ring-1 focus:ring-amber-500"
+                className="w-full p-2 text-xs bg-surface rounded-md border border-slate-200 focus:ring-1 focus:ring-amber-500"
               >
                 <option value="">All Statuses</option>
                 <option value="Active">Active</option>
@@ -1004,7 +1004,7 @@ export default function CasesView({
                 id="filter-date-from"
                 value={dateRangeStart}
                 onChange={(e) => setDateRangeStart(e.target.value)}
-                className="w-full p-2 text-xs bg-white rounded-md border border-slate-200 focus:ring-1 focus:ring-amber-500"
+                className="w-full p-2 text-xs bg-surface rounded-md border border-slate-200 focus:ring-1 focus:ring-amber-500"
               />
             </div>
 
@@ -1016,7 +1016,7 @@ export default function CasesView({
                 id="filter-date-to"
                 value={dateRangeEnd}
                 onChange={(e) => setDateRangeEnd(e.target.value)}
-                className="w-full p-2 text-xs bg-white rounded-md border border-slate-200 focus:ring-1 focus:ring-amber-500"
+                className="w-full p-2 text-xs bg-surface rounded-md border border-slate-200 focus:ring-1 focus:ring-amber-500"
               />
             </div>
 
@@ -1034,7 +1034,7 @@ export default function CasesView({
       </div>
 
       {/* Case records list / Table */}
-      <div className="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden" id="cases-list-container">
+      <div className="bg-surface rounded-xl border border-slate-100 shadow-sm overflow-hidden" id="cases-list-container">
         {cases.length === 0 ? (
           <div className="flex flex-col items-center justify-center p-16 text-center text-slate-400">
             <Briefcase size={54} className="text-slate-200 mb-4 animate-pulse" />
@@ -1045,7 +1045,7 @@ export default function CasesView({
             <button
               id="empty-state-add-case-btn"
               onClick={onAddNewCase}
-              className="mt-6 inline-flex items-center gap-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 text-xs font-semibold shadow-md transition-all cursor-pointer animate-in fade-in zoom-in-95 duration-200"
+              className="mt-6 inline-flex items-center gap-1.5 rounded-lg bg-ink-900 hover:bg-ink-800 text-white px-5 py-2.5 text-xs font-semibold shadow-md transition-all cursor-pointer animate-in fade-in zoom-in-95 duration-200"
             >
               <Plus size={14} />
               Add Your First Case
@@ -1261,7 +1261,7 @@ export default function CasesView({
                   key={c.id}
                   id={`case-card-mobile-${c.id}`}
                   onClick={() => onSelectCase(c)}
-                  className={`p-4 bg-white rounded-xl border border-slate-200/85 shadow-sm space-y-4 cursor-pointer transition-all hover:border-amber-400 relative ${
+                  className={`p-4 bg-surface rounded-xl border border-slate-200/85 shadow-sm space-y-4 cursor-pointer transition-all hover:border-amber-400 relative ${
                     isOverdue ? 'border-rose-200 bg-rose-50/5' : ''
                   }`}
                 >
@@ -1429,13 +1429,13 @@ export default function CasesView({
 
       {/* Bulk Import Progress & Results Modal */}
       {showImportModal && (
-        <div className="fixed inset-0 bg-slate-950/40 backdrop-blur-sm flex items-center justify-center z-50 p-4 transition-all animate-fade-in">
-          <div className="bg-white rounded-xl shadow-xl max-w-md w-full border border-slate-100 overflow-hidden transform transition-all">
+        <div className="fixed inset-0 bg-ink-950/40 backdrop-blur-sm flex items-center justify-center z-50 p-4 transition-all animate-fade-in">
+          <div className="bg-surface rounded-xl shadow-xl max-w-md w-full border border-slate-100 overflow-hidden transform transition-all">
             <div className="p-6 space-y-4">
               {isImporting ? (
                 <div className="space-y-4 text-center">
                   <div className="flex justify-center">
-                    <div className="animate-spin rounded-full h-10 w-10 border-4 border-slate-900 border-t-transparent"></div>
+                    <div className="animate-spin rounded-full h-10 w-10 border-4 border-ink-900 border-t-transparent"></div>
                   </div>
                   <div className="space-y-1">
                     <h3 className="font-semibold text-slate-900">
@@ -1449,7 +1449,7 @@ export default function CasesView({
                   <div className="space-y-2">
                     <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
                       <div 
-                        className="bg-slate-900 h-2 rounded-full transition-all duration-300" 
+                        className="bg-ink-900 h-2 rounded-full transition-all duration-300" 
                         style={{ width: `${totalRecords > 0 ? (importedCount / totalRecords) * 100 : 0}%` }}
                       />
                     </div>
@@ -1490,7 +1490,7 @@ export default function CasesView({
                         setShowImportModal(false);
                         setImportResult(null);
                       }}
-                      className="bg-slate-900 hover:bg-slate-800 text-white rounded-lg px-4 py-2 text-sm font-semibold transition cursor-pointer shadow-sm"
+                      className="bg-ink-900 hover:bg-ink-800 text-white rounded-lg px-4 py-2 text-sm font-semibold transition cursor-pointer shadow-sm"
                     >
                       Done
                     </button>
@@ -1504,8 +1504,8 @@ export default function CasesView({
 
       {/* Custom Confirmation Modal: Clear All Case Data */}
       {showClearConfirm && (
-        <div className="fixed inset-0 bg-slate-950/45 backdrop-blur-sm flex items-center justify-center z-50 p-4 transition-all animate-fade-in" id="clear-all-confirm-modal">
-          <div className="bg-white rounded-xl shadow-xl max-w-md w-full border border-slate-100 overflow-hidden transform transition-all">
+        <div className="fixed inset-0 bg-ink-950/45 backdrop-blur-sm flex items-center justify-center z-50 p-4 transition-all animate-fade-in" id="clear-all-confirm-modal">
+          <div className="bg-surface rounded-xl shadow-xl max-w-md w-full border border-slate-100 overflow-hidden transform transition-all">
             <div className="p-6 space-y-4">
               <div className="flex items-center gap-3 text-rose-600">
                 <div className="bg-rose-100 p-2.5 rounded-full">
@@ -1534,7 +1534,7 @@ export default function CasesView({
                 <button
                   type="button"
                   onClick={executeClearAllCaseData}
-                  className="px-4 py-2 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg cursor-pointer transition-all shadow-sm flex items-center gap-2"
+                  className="px-4 py-2 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-500 rounded-lg cursor-pointer transition-all shadow-sm flex items-center gap-2"
                 >
                   <Trash2 size={14} />
                   <span>Confirm Delete All</span>
@@ -1547,8 +1547,8 @@ export default function CasesView({
 
       {/* Loading overlay during Wipe operation */}
       {isWipingInProgress && (
-        <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 transition-all" id="wiping-operation-overlay">
-          <div className="bg-white rounded-xl shadow-xl p-8 max-w-xs w-full text-center space-y-4 border border-slate-100">
+        <div className="fixed inset-0 bg-ink-950/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 transition-all" id="wiping-operation-overlay">
+          <div className="bg-surface rounded-xl shadow-xl p-8 max-w-xs w-full text-center space-y-4 border border-slate-100">
             <div className="flex justify-center">
               <div className="animate-spin rounded-full h-12 w-12 border-4 border-rose-600 border-t-transparent"></div>
             </div>
@@ -1562,8 +1562,8 @@ export default function CasesView({
 
       {/* Custom Confirmation Modal: Delete Case */}
       {deleteConfirmCaseId && (
-        <div className="fixed inset-0 bg-slate-950/45 backdrop-blur-sm flex items-center justify-center z-50 p-4 transition-all animate-fade-in" id="delete-case-confirm-modal">
-          <div className="bg-white rounded-xl shadow-xl max-w-md w-full border border-slate-100 overflow-hidden transform transition-all">
+        <div className="fixed inset-0 bg-ink-950/45 backdrop-blur-sm flex items-center justify-center z-50 p-4 transition-all animate-fade-in" id="delete-case-confirm-modal">
+          <div className="bg-surface rounded-xl shadow-xl max-w-md w-full border border-slate-100 overflow-hidden transform transition-all">
             <div className="p-6 space-y-4 animate-in fade-in zoom-in-95 duration-200">
               <div className="flex items-center gap-3 text-rose-600">
                 <div className="bg-rose-100 p-2.5 rounded-full">
@@ -1609,7 +1609,7 @@ export default function CasesView({
                       }
                     }
                   }}
-                  className="px-4 py-2 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg cursor-pointer transition-all shadow-sm flex items-center gap-2"
+                  className="px-4 py-2 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-500 rounded-lg cursor-pointer transition-all shadow-sm flex items-center gap-2"
                 >
                   <Trash2 size={14} />
                   <span>Confirm Delete</span>

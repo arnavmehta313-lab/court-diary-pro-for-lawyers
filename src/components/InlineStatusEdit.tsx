@@ -66,7 +66,7 @@ export default function InlineStatusEdit({ initialStatus, onSave, className = ''
             handleSave(e.target.value);
           }}
           disabled={isSaving}
-          className="text-[10px] font-bold font-sans px-2 py-0.5 border border-slate-200 rounded bg-white text-slate-850 focus:outline-none focus:ring-1 focus:ring-amber-500 w-28 disabled:opacity-50"
+          className="text-[10px] font-bold font-sans px-2 py-0.5 border border-slate-200 rounded bg-surface text-slate-850 focus:outline-none focus:ring-1 focus:ring-amber-500 w-28 disabled:opacity-50"
           id="inline-status-select"
         >
           {STATUS_OPTIONS.map((st) => (

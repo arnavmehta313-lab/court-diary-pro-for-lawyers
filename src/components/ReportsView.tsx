@@ -144,8 +144,8 @@ export default function ReportsView({ cases, onSelectCase, userDisplayName }: Re
               onClick={() => setSelectedReportType(cat.id as any)}
               className={`p-5 rounded-xl border cursor-pointer transition-all ${
                 isActive
-                  ? `ring-2 ring-slate-900 bg-white border-transparent`
-                  : 'bg-white border-slate-200 hover:bg-slate-50/60'
+                  ? `ring-2 ring-ink-900 bg-surface border-transparent`
+                  : 'bg-surface border-slate-200 hover:bg-slate-50/60'
               }`}
             >
               <div className="flex items-center gap-3">
@@ -161,7 +161,7 @@ export default function ReportsView({ cases, onSelectCase, userDisplayName }: Re
       </div>
 
       {/* Interactive Controls & Print preview section */}
-      <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-6 space-y-6">
+      <div className="bg-surface rounded-xl border border-slate-100 shadow-sm p-6 space-y-6">
         
         {/* REPORT OPTION CONTROLS BAR */}
         <div className="flex flex-col sm:flex-row items-end gap-4 p-4 bg-slate-50 border rounded-xl">
@@ -175,7 +175,7 @@ export default function ReportsView({ cases, onSelectCase, userDisplayName }: Re
                   type="date"
                   value={causeListDate}
                   onChange={(e) => setCauseListDate(e.target.value)}
-                  className="w-full p-1.5 text-xs bg-white border rounded-lg"
+                  className="w-full p-1.5 text-xs bg-surface border rounded-lg"
                 />
               </div>
             </div>
@@ -188,7 +188,7 @@ export default function ReportsView({ cases, onSelectCase, userDisplayName }: Re
               <select
                 value={selectedCaseId}
                 onChange={(e) => setSelectedCaseId(e.target.value)}
-                className="w-full max-w-lg p-1.5 text-xs bg-white border rounded-lg outline-none focus:ring-1"
+                className="w-full max-w-lg p-1.5 text-xs bg-surface border rounded-lg outline-none focus:ring-1"
               >
                 {cases.map(c => (
                   <option key={c.id} value={c.id}>{c.caseNumber} - {c.title}</option>
@@ -204,7 +204,7 @@ export default function ReportsView({ cases, onSelectCase, userDisplayName }: Re
               <select
                 value={selectedClientName}
                 onChange={(e) => setSelectedClientName(e.target.value)}
-                className="w-full max-w-md p-1.5 text-xs bg-white border rounded-lg outline-none focus:ring-1"
+                className="w-full max-w-md p-1.5 text-xs bg-surface border rounded-lg outline-none focus:ring-1"
               >
                 {uniqueClients.length === 0 ? (
                   <option>No clients registered</option>
@@ -227,7 +227,7 @@ export default function ReportsView({ cases, onSelectCase, userDisplayName }: Re
                 }
               }}
               id="report-print-btn"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800 text-xs font-bold py-2 px-4 transition-all"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-ink-900 text-white hover:bg-ink-800 text-xs font-bold py-2 px-4 transition-all"
             >
               <Printer size={13} />
               <span>Print Preview</span>
@@ -240,7 +240,7 @@ export default function ReportsView({ cases, onSelectCase, userDisplayName }: Re
                   console.warn('Alert blocked in iframe environment:', e);
                 }
               }}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white text-slate-705 text-xs font-semibold py-2 px-3 hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-surface text-slate-705 text-xs font-semibold py-2 px-3 hover:bg-slate-50"
             >
               <FileDown size={13} />
               <span>Excel Export</span>
@@ -249,10 +249,10 @@ export default function ReportsView({ cases, onSelectCase, userDisplayName }: Re
         </div>
 
         {/* PRINT INTERFACE CONTAINER LAYOUT (The actual Preview card) */}
-        <div className="p-8 border border-slate-200 rounded-xl bg-white max-w-3xl mx-auto font-serif text-slate-950 min-h-[400px]" id="printable-report-area">
+        <div className="p-8 border border-slate-200 rounded-xl bg-surface max-w-3xl mx-auto font-serif text-slate-950 min-h-[400px]" id="printable-report-area">
           
           {/* Header standard logo */}
-          <div className="text-center pb-5 border-b-2 border-double border-slate-900 mb-6 space-y-1">
+          <div className="text-center pb-5 border-b-2 border-double border-ink-900 mb-6 space-y-1">
             <h1 className="text-xl font-bold uppercase tracking-wide">
               {userDisplayName.includes('@') ? `OFFICE OF ${userDisplayName.toUpperCase()}` : `OFFICE OF ADVOCATE ${userDisplayName.toUpperCase()}`}
             </h1>
@@ -278,7 +278,7 @@ export default function ReportsView({ cases, onSelectCase, userDisplayName }: Re
                 <div className="space-y-4">
                   <table className="w-full text-xs text-left border-collapse font-serif">
                     <thead>
-                      <tr className="border-b border-slate-900 font-bold text-[11px]">
+                      <tr className="border-b border-ink-900 font-bold text-[11px]">
                         <th className="py-1 w-10 text-center">S.No</th>
                         <th className="py-1 w-32">Case Code</th>
                         <th className="py-1">Parties & Client</th>

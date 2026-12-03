@@ -296,7 +296,7 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
           <motion.div
             initial={{ opacity: 0, scale: 0.9, x: 10 }}
             animate={{ opacity: 1, scale: 1, x: 0 }}
-            className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/95 text-slate-800 text-xs font-semibold shadow-lg backdrop-blur-md border border-slate-200 pointer-events-none"
+            className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface/95 text-slate-800 text-xs font-semibold shadow-lg backdrop-blur-md border border-slate-200 pointer-events-none"
           >
             <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <Sparkles size={14} className="text-amber-500" />
@@ -314,7 +314,7 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
           }}
           className={`relative p-3.5 sm:p-4 rounded-full shadow-xl transition-all duration-300 flex items-center justify-center cursor-pointer border ${
             isOpen
-              ? 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+              ? 'bg-surface text-slate-700 border-slate-300 hover:bg-slate-50'
               : 'bg-gradient-to-tr from-amber-500 via-amber-400 to-amber-300 text-slate-950 border-amber-300 ring-4 ring-amber-500/20 hover:shadow-amber-500/30'
           }`}
           title="Open AI Legal Assistant (Powered by Groq Llama 3.3 70B & Gemini)"
@@ -345,10 +345,10 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 30, scale: 0.95 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="fixed bottom-20 right-3 sm:right-6 z-50 w-[calc(100vw-24px)] sm:w-[480px] h-[660px] max-h-[85vh] bg-white text-slate-900 rounded-2xl shadow-2xl border border-slate-200/90 flex flex-col overflow-hidden backdrop-blur-xl"
+            className="fixed bottom-20 right-3 sm:right-6 z-50 w-[calc(100vw-24px)] sm:w-[480px] h-[660px] max-h-[85vh] bg-surface text-slate-900 rounded-2xl shadow-2xl border border-slate-200/90 flex flex-col overflow-hidden backdrop-blur-xl"
           >
             {/* Header (Light Executive Style) */}
-            <div className="px-4 py-3.5 bg-gradient-to-r from-amber-50/80 via-slate-50/90 to-white border-b border-slate-200 flex items-center justify-between shrink-0">
+            <div className="px-4 py-3.5 bg-gradient-to-r from-amber-50/80 via-slate-50/90 to-surface border-b border-slate-200 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center text-slate-950 font-bold shadow-xs">
                   <Bot size={18} />
@@ -422,7 +422,7 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
                   </div>
                   <button
                     onClick={() => setShowSettings(false)}
-                    className="px-3 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-semibold text-xs transition-colors cursor-pointer shadow-2xs"
+                    className="px-3 py-1 rounded-lg bg-surface hover:bg-slate-100 text-slate-700 border border-slate-200 font-semibold text-xs transition-colors cursor-pointer shadow-2xs"
                   >
                     Back to Chat
                   </button>
@@ -460,7 +460,7 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
                         className={`p-2.5 rounded-xl text-left border transition-all cursor-pointer ${
                           settings.provider === p.id
                             ? 'bg-amber-50 border-amber-500 text-amber-950 font-bold shadow-xs ring-1 ring-amber-400/30'
-                            : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300'
+                            : 'bg-surface border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300'
                         }`}
                       >
                         <div className="flex items-center justify-between">
@@ -480,7 +480,7 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
                   <select
                     value={settings.model}
                     onChange={(e) => setSettings(prev => ({ ...prev, model: e.target.value }))}
-                    className="w-full px-3 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:border-amber-500 font-sans text-xs shadow-2xs"
+                    className="w-full px-3 py-2.5 bg-surface border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:border-amber-500 font-sans text-xs shadow-2xs"
                   >
                     {SUPPORTED_MODELS.filter(m => m.provider === settings.provider).map(m => (
                       <option key={m.id} value={m.id}>
@@ -496,7 +496,7 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
                 </div>
 
                 {/* API Key Input */}
-                <div className="space-y-2 pt-1 bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
+                <div className="space-y-2 pt-1 bg-surface p-3.5 rounded-xl border border-slate-200 shadow-xs">
                   <div className="flex items-center justify-between">
                     <label className="text-[11px] font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
                       <Key size={13} className="text-amber-600" />
@@ -554,7 +554,7 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
                     <div className="p-2 rounded-lg bg-blue-50 border border-blue-200 text-blue-900 text-[10.5px] flex items-start gap-1.5 leading-snug">
                       <Info size={13} className="text-blue-600 shrink-0 mt-0.5" />
                       <span>
-                        Google AI Studio API keys begin with <code className="font-mono font-bold bg-white px-1 rounded text-blue-950">AIzaSy...</code>. Generate your key for free at Google AI Studio.
+                        Google AI Studio API keys begin with <code className="font-mono font-bold bg-surface px-1 rounded text-blue-950">AIzaSy...</code>. Generate your key for free at Google AI Studio.
                       </span>
                     </div>
                   )}
@@ -565,7 +565,7 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
                       value={tempApiKey}
                       onChange={(e) => handleKeyChange(e.target.value)}
                       placeholder={settings.provider === 'gemini' ? 'AIzaSy...' : `Enter ${settings.provider} API key...`}
-                      className="w-full pl-3 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-mono text-xs focus:outline-none focus:border-amber-500 focus:bg-white placeholder:text-slate-400"
+                      className="w-full pl-3 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-mono text-xs focus:outline-none focus:border-amber-500 focus:bg-surface placeholder:text-slate-400"
                     />
                     <button
                       type="button"
@@ -613,7 +613,7 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
                 </div>
 
                 {/* Case Context Injection Toggle */}
-                <div className="p-3.5 bg-white rounded-xl border border-slate-200 shadow-xs space-y-2">
+                <div className="p-3.5 bg-surface rounded-xl border border-slate-200 shadow-xs space-y-2">
                   <div className="flex items-center justify-between">
                     <div>
                       <span className="font-bold text-slate-800 block text-xs">Attach Active Diary & Cases Context</span>
@@ -628,7 +628,7 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
                         onChange={(e) => setSettings(prev => ({ ...prev, includeCaseContext: e.target.checked }))}
                         className="sr-only peer"
                       />
-                      <div className="w-8 h-4 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-amber-500"></div>
+                      <div className="w-8 h-4 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-amber-500"></div>
                     </label>
                   </div>
                 </div>
@@ -644,7 +644,7 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
                 {/* When chat is empty, show welcome & quick prompts */}
                 {messages.length === 0 && (
                   <div className="space-y-4 py-2">
-                    <div className="p-5 rounded-2xl bg-white border border-slate-200/80 text-center space-y-2.5 shadow-sm">
+                    <div className="p-5 rounded-2xl bg-surface border border-slate-200/80 text-center space-y-2.5 shadow-sm">
                       <div className="w-11 h-11 rounded-2xl bg-amber-100 border border-amber-300/80 text-amber-700 flex items-center justify-center mx-auto shadow-2xs">
                         <Sparkles size={22} />
                       </div>
@@ -677,7 +677,7 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
                             key={idx}
                             type="button"
                             onClick={() => handleSendMessage(qp.prompt)}
-                            className="p-3 rounded-xl bg-white hover:bg-amber-50/50 border border-slate-200 hover:border-amber-400 text-left transition-all flex items-center justify-between group cursor-pointer shadow-2xs hover:shadow-xs"
+                            className="p-3 rounded-xl bg-surface hover:bg-amber-50/50 border border-slate-200 hover:border-amber-400 text-left transition-all flex items-center justify-between group cursor-pointer shadow-2xs hover:shadow-xs"
                           >
                             <div className="flex items-center gap-2.5">
                               <span className="p-1.5 rounded-lg bg-slate-50 border border-slate-200 shrink-0">
@@ -714,7 +714,7 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
                         className={`group relative max-w-[90%] rounded-2xl px-4 py-3 text-xs leading-relaxed shadow-sm ${
                           isUser
                             ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 rounded-br-xs font-medium'
-                            : 'bg-white text-slate-800 border border-slate-200 rounded-bl-xs'
+                            : 'bg-surface text-slate-800 border border-slate-200 rounded-bl-xs'
                         }`}
                       >
                         {isUser ? (
@@ -729,7 +729,7 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
                                 li: ({ children }) => <li className="my-0.5">{children}</li>,
                                 strong: ({ children }) => <strong className="font-bold text-slate-900">{children}</strong>,
                                 code: ({ children }) => <code className="px-1.5 py-0.5 rounded bg-slate-100 text-amber-900 font-mono text-[11px] border border-slate-200">{children}</code>,
-                                pre: ({ children }) => <pre className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-100 overflow-x-auto text-[11px] my-2">{children}</pre>
+                                pre: ({ children }) => <pre className="p-3 rounded-xl bg-ink-900 border border-ink-800 text-slate-100 overflow-x-auto text-[11px] my-2">{children}</pre>
                               }}
                             >
                               {cleanAIResponse(msg.content)}
@@ -771,7 +771,7 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
                     <div className="w-8 h-8 rounded-xl bg-amber-100 border border-amber-300 text-amber-700 flex items-center justify-center shrink-0">
                       <Gavel size={16} className="animate-bounce" />
                     </div>
-                    <div className="p-3.5 rounded-2xl rounded-bl-xs bg-white border border-slate-200 text-xs flex items-center gap-2.5 shadow-2xs">
+                    <div className="p-3.5 rounded-2xl rounded-bl-xs bg-surface border border-slate-200 text-xs flex items-center gap-2.5 shadow-2xs">
                       <div className="flex gap-1.5">
                         <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
                         <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse delay-100"></span>
@@ -797,7 +797,7 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
                   <select
                     value={attachedCaseId}
                     onChange={(e) => setAttachedCaseId(e.target.value)}
-                    className="bg-white border border-slate-200 rounded-lg px-2 py-1 text-slate-800 text-[10.5px] font-sans truncate focus:outline-none focus:border-amber-500 w-full max-w-[240px] shadow-2xs"
+                    className="bg-surface border border-slate-200 rounded-lg px-2 py-1 text-slate-800 text-[10.5px] font-sans truncate focus:outline-none focus:border-amber-500 w-full max-w-[240px] shadow-2xs"
                   >
                     <option value="">All Active Cases in Diary</option>
                     {cases.map(c => (
@@ -823,7 +823,7 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
 
             {/* Input & Send Area (Light Theme) */}
             {!showSettings && (
-              <div className="p-3.5 bg-white border-t border-slate-200 shrink-0">
+              <div className="p-3.5 bg-surface border-t border-slate-200 shrink-0">
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
@@ -842,7 +842,7 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
                         ? 'Ask legal queries, draft petitions, or type Shift+Enter for newline...'
                         : 'Configure your API key in Settings (⚙️) to chat...'
                     }
-                    className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white resize-none font-sans leading-relaxed transition-colors"
+                    className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-500 focus:bg-surface resize-none font-sans leading-relaxed transition-colors"
                   />
 
                   <button

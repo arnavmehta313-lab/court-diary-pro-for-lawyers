@@ -18,7 +18,7 @@ if (!getFirebaseConfig()) {
 } else {
   root.render(
     <StrictMode>
-      <Suspense fallback={<div className="min-h-screen bg-slate-950" />}>
+      <Suspense fallback={<div className="min-h-screen bg-ink-950" />}>
         <App />
       </Suspense>
     </StrictMode>,

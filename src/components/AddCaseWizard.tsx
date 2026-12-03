@@ -297,7 +297,7 @@ export default function AddCaseWizard({ onAddCase, setCurrentTab }: AddCaseWizar
       )}
 
       {/* Step Indicators */}
-      <div className="bg-white rounded-xl border border-slate-100 p-4 shadow-sm flex items-center justify-between">
+      <div className="bg-surface rounded-xl border border-slate-100 p-4 shadow-sm flex items-center justify-between">
         {[
           { idx: 0, label: 'Litigation Metadata', icon: FolderLock },
           { idx: 1, label: 'Client Contact Panel', icon: Users },
@@ -312,7 +312,7 @@ export default function AddCaseWizard({ onAddCase, setCurrentTab }: AddCaseWizar
                 isActive 
                   ? 'bg-amber-500 text-slate-950 border-amber-500 font-extrabold ring-4 ring-amber-100'
                   : isCompleted 
-                  ? 'bg-slate-900 border-slate-900 text-amber-400'
+                  ? 'bg-ink-900 border-ink-900 text-amber-400'
                   : 'bg-slate-50 border-slate-200 text-slate-400'
               }`}>
                 {isCompleted ? '✓' : s.idx + 1}
@@ -332,7 +332,7 @@ export default function AddCaseWizard({ onAddCase, setCurrentTab }: AddCaseWizar
       </div>
 
       {/* Wizard Step Forms inside single styled Container */}
-      <div className="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden p-6">
+      <div className="bg-surface rounded-xl border border-slate-100 shadow-sm overflow-hidden p-6">
         
         {/* Validation Errors banner */}
         {validationError && (
@@ -412,7 +412,7 @@ export default function AddCaseWizard({ onAddCase, setCurrentTab }: AddCaseWizar
                   id="court-type-input"
                   value={courtType}
                   onChange={(e) => setCourtType(e.target.value as CourtType)}
-                  className="w-full p-2 text-xs rounded-lg border border-slate-200 bg-white relative z-10 pointer-events-auto cursor-pointer"
+                  className="w-full p-2 text-xs rounded-lg border border-slate-200 bg-surface relative z-10 pointer-events-auto cursor-pointer"
                 >
                   <optgroup label="Supreme Court & High Courts">
                     <option value="Supreme Court of India">Supreme Court of India</option>
@@ -515,7 +515,7 @@ export default function AddCaseWizard({ onAddCase, setCurrentTab }: AddCaseWizar
                   id="category-input"
                   value={category}
                   onChange={(e) => setCategory(e.target.value as CaseCategory)}
-                  className="w-full p-2 text-xs rounded-lg border border-slate-200 bg-white relative z-10 pointer-events-auto cursor-pointer"
+                  className="w-full p-2 text-xs rounded-lg border border-slate-200 bg-surface relative z-10 pointer-events-auto cursor-pointer"
                 >
                   <optgroup label="Civil Cases">
                     <option value="RCS (Regular Civil Suit)">RCS (Regular Civil Suit)</option>
@@ -591,7 +591,7 @@ export default function AddCaseWizard({ onAddCase, setCurrentTab }: AddCaseWizar
                   id="status-input"
                   value={status}
                   onChange={(e) => setStatus(e.target.value as CaseStatus)}
-                  className="w-full p-2 text-xs rounded-lg border border-slate-200 bg-white relative z-10 pointer-events-auto cursor-pointer"
+                  className="w-full p-2 text-xs rounded-lg border border-slate-200 bg-surface relative z-10 pointer-events-auto cursor-pointer"
                 >
                   <option value="Active">Active</option>
                   <option value="Stayed">Stayed</option>
@@ -624,7 +624,7 @@ export default function AddCaseWizard({ onAddCase, setCurrentTab }: AddCaseWizar
                     placeholder="Full Client Name *"
                     value={clientName}
                     onChange={(e) => setClientName(e.target.value)}
-                    className="w-full p-2 text-xs bg-white rounded-lg border border-slate-200"
+                    className="w-full p-2 text-xs bg-surface rounded-lg border border-slate-200"
                   />
                 </div>
                 <div className="space-y-1">
@@ -633,7 +633,7 @@ export default function AddCaseWizard({ onAddCase, setCurrentTab }: AddCaseWizar
                     placeholder="Mobile Phone Number *"
                     value={clientMobile}
                     onChange={(e) => setClientMobile(e.target.value)}
-                    className="w-full p-2 text-xs bg-white rounded-lg border border-slate-200"
+                    className="w-full p-2 text-xs bg-surface rounded-lg border border-slate-200"
                   />
                 </div>
                 <div className="space-y-1">
@@ -642,7 +642,7 @@ export default function AddCaseWizard({ onAddCase, setCurrentTab }: AddCaseWizar
                     placeholder="Alternate Mobile (Optional)"
                     value={clientAltMobile}
                     onChange={(e) => setClientAltMobile(e.target.value)}
-                    className="w-full p-2 text-xs bg-white rounded-lg border border-slate-200"
+                    className="w-full p-2 text-xs bg-surface rounded-lg border border-slate-200"
                   />
                 </div>
                 <div className="sm:col-span-2 space-y-1">
@@ -651,7 +651,7 @@ export default function AddCaseWizard({ onAddCase, setCurrentTab }: AddCaseWizar
                     placeholder="Email Address (Optional for reminder copies)"
                     value={clientEmail}
                     onChange={(e) => setClientEmail(e.target.value)}
-                    className="w-full p-2 text-xs bg-white rounded-lg border border-slate-200"
+                    className="w-full p-2 text-xs bg-surface rounded-lg border border-slate-200"
                   />
                 </div>
                 <div className="sm:col-span-2 space-y-1">
@@ -660,7 +660,7 @@ export default function AddCaseWizard({ onAddCase, setCurrentTab }: AddCaseWizar
                     rows={2}
                     value={clientAddress}
                     onChange={(e) => setClientAddress(e.target.value)}
-                    className="w-full p-2 text-xs bg-white rounded-lg border border-slate-200"
+                    className="w-full p-2 text-xs bg-surface rounded-lg border border-slate-200"
                   />
                 </div>
               </div>
@@ -670,7 +670,7 @@ export default function AddCaseWizard({ onAddCase, setCurrentTab }: AddCaseWizar
                   type="button"
                   id="add-client-to-list-btn"
                   onClick={handleAddClientToList}
-                  className="bg-slate-900 hover:bg-slate-800 text-slate-50 text-xs font-bold py-1.5 px-3 rounded-lg shadow"
+                  className="bg-ink-900 hover:bg-ink-800 text-slate-50 text-xs font-bold py-1.5 px-3 rounded-lg shadow"
                 >
                   Attach Client Profile
                 </button>
@@ -762,7 +762,7 @@ export default function AddCaseWizard({ onAddCase, setCurrentTab }: AddCaseWizar
                   id="stage-input"
                   value={currentStage}
                   onChange={(e) => setCurrentStage(e.target.value)}
-                  className="w-full p-2 text-xs rounded-lg border border-slate-200 bg-white relative z-10 pointer-events-auto cursor-pointer"
+                  className="w-full p-2 text-xs rounded-lg border border-slate-200 bg-surface relative z-10 pointer-events-auto cursor-pointer"
                 >
                   {HEARING_STAGES.map(stage => <option key={stage} value={stage}>{stage}</option>)}
                 </select>
@@ -821,7 +821,7 @@ export default function AddCaseWizard({ onAddCase, setCurrentTab }: AddCaseWizar
           <button
             type="button"
             onClick={step === 0 ? () => setCurrentTab('cases') : handlePrevStep}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 px-4 py-2 text-xs font-semibold transition-all"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-surface hover:bg-slate-50 text-slate-700 px-4 py-2 text-xs font-semibold transition-all"
           >
             <ChevronLeft size={15} />
             <span>{step === 0 ? 'Back to Cases' : 'Previous Step'}</span>
@@ -832,7 +832,7 @@ export default function AddCaseWizard({ onAddCase, setCurrentTab }: AddCaseWizar
               type="button"
               id="wizard-next-btn"
               onClick={handleNextStep}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-50 px-4 py-2 text-xs font-semibold shadow transition-all"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-ink-900 hover:bg-ink-800 text-slate-50 px-4 py-2 text-xs font-semibold shadow transition-all"
             >
               <span>Continue Prep</span>
               <ChevronRight size={15} />

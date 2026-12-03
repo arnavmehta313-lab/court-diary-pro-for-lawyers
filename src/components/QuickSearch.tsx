@@ -78,10 +78,10 @@ export default function QuickSearch({ open, onClose, cases, onSelectCase, onNavi
   };
 
   return (
-    <div className="fixed inset-0 z-[9998] flex items-start justify-center bg-slate-950/60 backdrop-blur-sm pt-[12vh] px-4" onMouseDown={onClose}>
+    <div className="fixed inset-0 z-[9998] flex items-start justify-center bg-ink-950/60 backdrop-blur-sm pt-[12vh] px-4" onMouseDown={onClose}>
       <div
         id="quick-search-palette"
-        className="w-full max-w-2xl rounded-2xl bg-white shadow-2xl overflow-hidden border border-slate-200"
+        className="w-full max-w-2xl rounded-2xl bg-surface shadow-2xl overflow-hidden border border-slate-200"
         onMouseDown={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b border-slate-200 px-5 py-4">

@@ -24,9 +24,9 @@ export default function FirebaseSetupScreen() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-slate-950 flex items-center justify-center p-6 font-sans">
-      <div className="w-full max-w-2xl rounded-2xl bg-white shadow-2xl overflow-hidden">
-        <div className="bg-slate-900 px-8 py-6 flex items-center gap-3">
+    <div className="min-h-screen w-full bg-ink-950 flex items-center justify-center p-6 font-sans">
+      <div className="w-full max-w-2xl rounded-2xl bg-surface shadow-2xl overflow-hidden">
+        <div className="bg-ink-900 px-8 py-6 flex items-center gap-3">
           <div className="rounded-lg bg-blue-600 p-2 text-white"><Scale size={22} /></div>
           <div>
             <h1 className="text-xl font-bold text-white" style={{ color: "#FFFFFF" }}>Court Diary <span className="text-amber-400">Pro</span></h1>
@@ -75,7 +75,7 @@ export default function FirebaseSetupScreen() {
             <button
               onClick={handleSave}
               disabled={!text.trim()}
-              className="shrink-0 rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-40 cursor-pointer"
+              className="shrink-0 rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold text-white hover:bg-[#7C3AED] disabled:opacity-40 cursor-pointer"
             >
               Save & Continue
             </button>

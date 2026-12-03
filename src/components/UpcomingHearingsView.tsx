@@ -118,7 +118,7 @@ export default function UpcomingHearingsView({ cases, onSelectCase, onUpdateCase
       </div>
 
       {/* Control Strip */}
-      <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="bg-surface rounded-xl border border-slate-100 shadow-sm p-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         {/* Term filter buttons */}
         <div className="flex bg-slate-100 p-1 rounded-lg self-start">
           {[
@@ -132,7 +132,7 @@ export default function UpcomingHearingsView({ cases, onSelectCase, onUpdateCase
               onClick={() => setHorizonFilter(tab.id as any)}
               className={`px-3 py-1 text-xs font-semibold rounded-md transition-all ${
                 horizonFilter === tab.id 
-                  ? 'bg-white text-slate-900 shadow-sm font-bold' 
+                  ? 'bg-surface text-slate-900 shadow-sm font-bold' 
                   : 'text-slate-500 hover:text-slate-900'
               }`}
             >
@@ -160,7 +160,7 @@ export default function UpcomingHearingsView({ cases, onSelectCase, onUpdateCase
       {/* Grouped Chronological List */}
       <div className="space-y-6" id="upcoming-grouped-container">
         {Object.keys(groupedUpcoming).length === 0 ? (
-          <div className="bg-white p-12 text-center rounded-xl border border-slate-100 text-slate-400">
+          <div className="bg-surface p-12 text-center rounded-xl border border-slate-100 text-slate-400">
             <Calendar size={44} className="text-slate-200 mx-auto mb-2" />
             <p className="font-semibold text-slate-700 text-sm">No upcoming scheduled matters</p>
             <p className="text-xs text-slate-400 leading-normal mt-0.5">There are no upcoming active cases found within the selected horizon.</p>
@@ -172,7 +172,7 @@ export default function UpcomingHearingsView({ cases, onSelectCase, onUpdateCase
               <div key={date} className="space-y-2.5">
                 {/* Date Header Badge */}
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-[11px] font-extrabold bg-slate-900 text-amber-400 px-2.5 py-1 rounded inline-block shadow-sm">
+                  <span className="font-mono text-[11px] font-extrabold bg-ink-900 text-amber-400 px-2.5 py-1 rounded inline-block shadow-sm">
                     {date}
                   </span>
                   <span className="text-xs font-bold text-slate-700 font-sans">
@@ -189,7 +189,7 @@ export default function UpcomingHearingsView({ cases, onSelectCase, onUpdateCase
                   <div 
                     key={c.id}
                     onClick={() => onSelectCase(c)}
-                    className="bg-white hover:bg-amber-50/10 p-4 rounded-xl border border-slate-150 shadow-sm flex flex-col justify-between hover:shadow-md hover:border-amber-200/50 transition-all cursor-pointer group"
+                    className="bg-surface hover:bg-amber-50/10 p-4 rounded-xl border border-slate-150 shadow-sm flex flex-col justify-between hover:shadow-md hover:border-amber-200/50 transition-all cursor-pointer group"
                   >
                     <div className="space-y-2">
                       <div className="flex items-start justify-between gap-3">

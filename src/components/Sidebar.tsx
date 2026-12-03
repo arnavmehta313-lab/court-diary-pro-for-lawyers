@@ -42,18 +42,24 @@ export default function Sidebar({
   onInstallApp,
   onOpenSearch
 }: SidebarProps) {
-  const menuItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { id: 'cases', label: 'Cases', icon: Briefcase },
-    { id: 'calendar', label: 'Calendar Planner', icon: Calendar },
-    { id: 'add-case', label: 'Add New Case', icon: PlusCircle },
-    { id: 'daily-diary', label: 'Daily Diary', icon: BookOpen },
-    { id: 'cause-list', label: 'Cause List', icon: Gavel },
-    { id: 'upcoming', label: 'Upcoming Hearings', icon: CalendarDays },
-    { id: 'notifications', label: 'Notifications', icon: Bell },
-    { id: 'reports', label: 'Reports', icon: FileText },
-    { id: 'backup', label: 'Backup & Export', icon: DatabaseBackup },
-    { id: 'settings', label: 'Settings & AI', icon: Settings },
+  const menuGroups: { label: string; items: { id: string; label: string; icon: any }[] }[] = [
+    { label: 'Workspace', items: [
+      { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+      { id: 'cases', label: 'Cases', icon: Briefcase },
+      { id: 'add-case', label: 'Add New Case', icon: PlusCircle },
+    ]},
+    { label: 'Court', items: [
+      { id: 'daily-diary', label: 'Daily Diary', icon: BookOpen },
+      { id: 'cause-list', label: 'Cause List', icon: Gavel },
+      { id: 'calendar', label: 'Calendar Planner', icon: Calendar },
+      { id: 'upcoming', label: 'Upcoming Hearings', icon: CalendarDays },
+    ]},
+    { label: 'Office', items: [
+      { id: 'notifications', label: 'Notifications', icon: Bell },
+      { id: 'reports', label: 'Reports', icon: FileText },
+      { id: 'backup', label: 'Backup & Export', icon: DatabaseBackup },
+      { id: 'settings', label: 'Settings & AI', icon: Settings },
+    ]},
   ];
 
   const userEmail = currentUser?.email || 'advocate@example.com';
@@ -70,7 +76,7 @@ export default function Sidebar({
       {/* Mobile Backdrop */}
       {isOpen && (
         <div 
-          className="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-sm lg:hidden transition-opacity"
+          className="fixed inset-0 z-40 bg-ink-950/60 backdrop-blur-sm lg:hidden transition-opacity"
           onClick={() => setIsOpen(false)}
         />
       )}
@@ -78,28 +84,26 @@ export default function Sidebar({
       {/* Sidebar Container */}
       <aside
         id="sidebar-app-container"
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-slate-900 border-r border-slate-800 text-slate-200 transition-transform duration-300 ease-in-out lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-white/[0.06] text-slate-200 transition-transform duration-300 ease-in-out lg:static lg:translate-x-0 ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Header Branding */}
-        <div className="flex h-16 items-center justify-between px-6 border-b border-slate-800 shrink-0">
-          <div className="flex items-center gap-2.5">
-            <div className="rounded-xl bg-gradient-to-tr from-amber-600 to-amber-500 p-2 text-slate-950 shadow-md">
-              <Scale size={20} className="stroke-[2.5]" id="logo-icon" />
+        <div className="flex h-[72px] items-center justify-between px-5 shrink-0">
+          <div className="flex items-center gap-3">
+            <div className="relative rounded-xl bg-gradient-to-br from-[#A78BFA] via-[#7C3AED] to-[#3B1F7A] p-2 text-white shadow-[0_0_24px_-4px_rgba(139,92,246,0.7)] ring-1 ring-white/20">
+              <Scale size={19} className="stroke-[2.25]" id="logo-icon" />
             </div>
             <div>
-              <h1 className="font-sans font-bold text-base tracking-tight leading-tight text-white" id="sidebar-app-title">
-                Court Diary <span className="text-amber-400">Pro</span>
+              <h1 className="font-display font-bold text-[17px] tracking-[-0.03em] leading-none text-white" id="sidebar-app-title">
+                Court Diary <span className="font-accent text-[19px] text-[#E9B44C]">Pro</span>
               </h1>
-              <span className="font-mono text-[10px] text-slate-400 tracking-wider uppercase block">
-                Advocate Suite
-              </span>
+              <span className="micro-label block mt-1.5 !text-[9px]">Advocate Suite</span>
             </div>
           </div>
-          <button 
+          <button
             onClick={() => setIsOpen(false)}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white lg:hidden cursor-pointer"
+            className="rounded-lg p-1.5 text-slate-400 hover:bg-white/5 hover:text-white lg:hidden cursor-pointer"
             id="close-sidebar-btn"
           >
             <X size={20} />
@@ -108,92 +112,88 @@ export default function Sidebar({
 
         {/* Quick search (Ctrl+K) */}
         {onOpenSearch && (
-          <div className="px-3.5 pt-4 shrink-0">
+          <div className="px-4 pb-2 shrink-0">
             <button
               onClick={() => { onOpenSearch(); setIsOpen(false); }}
               id="sidebar-quick-search-btn"
-              className="w-full flex items-center gap-2.5 rounded-xl border border-slate-700/80 bg-slate-800/60 px-3.5 py-2.5 text-xs text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer transition-colors"
+              className="w-full flex items-center gap-2.5 rounded-xl border border-white/[0.07] bg-white/[0.03] px-3.5 py-2.5 text-xs text-slate-400 hover:text-white hover:border-white/15 hover:bg-white/[0.05] cursor-pointer transition-colors"
             >
               <Search size={15} className="shrink-0" />
               <span className="flex-1 text-left">Search cases…</span>
-              <kbd className="rounded border border-slate-600 px-1.5 py-0.5 font-mono text-[9px]">Ctrl K</kbd>
+              <kbd className="rounded-md border border-white/10 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[9px] text-slate-400">Ctrl K</kbd>
             </button>
           </div>
         )}
 
         {/* Navigation Items */}
-        <nav className="flex-1 space-y-1 px-3.5 py-4 overflow-y-auto" id="sidebar-navigation-panel">
-          {menuItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                id={`nav-${item.id}`}
-                onClick={() => {
-                  setActiveTab(item.id);
-                  setIsOpen(false);
-                }}
-                className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-xs font-semibold transition-all cursor-pointer ${
-                  isActive
-                    ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20 font-bold'
-                    : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
-                }`}
-              >
-                <Icon size={17} className={`shrink-0 ${isActive ? 'text-slate-950' : 'text-slate-400'}`} />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
+        <nav className="flex-1 px-3 py-2 overflow-y-auto space-y-5" id="sidebar-navigation-panel">
+          {menuGroups.map((group) => (
+            <div key={group.label}>
+              <p className="micro-label px-3 pb-2 !text-[9px] !text-[#5A5A6B]">{group.label}</p>
+              <div className="space-y-0.5">
+                {group.items.map((item) => {
+                  const Icon = item.icon;
+                  const isActive = activeTab === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      id={`nav-${item.id}`}
+                      onClick={() => {
+                        setActiveTab(item.id);
+                        setIsOpen(false);
+                      }}
+                      className={`group relative flex w-full items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium transition-all cursor-pointer ${
+                        isActive
+                          ? 'bg-gradient-to-r from-[#8B5CF6]/20 to-[#8B5CF6]/[0.04] text-white ring-1 ring-inset ring-[#8B5CF6]/25'
+                          : 'text-[#9A9AAD] hover:bg-white/[0.04] hover:text-white'
+                      }`}
+                    >
+                      {isActive && (
+                        <span className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-[#A78BFA] shadow-[0_0_12px_2px_rgba(167,139,250,0.7)]" />
+                      )}
+                      <Icon size={16} className={`shrink-0 transition-colors ${isActive ? 'text-[#C4B5FD]' : 'text-[#6E6E80] group-hover:text-slate-200'}`} />
+                      <span>{item.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </nav>
 
         {/* PWA Install Button Card in Sidebar */}
         {onInstallApp && (
-          <div className="px-3.5 py-2 shrink-0">
+          <div className="px-4 py-2 shrink-0">
             <button
               onClick={onInstallApp}
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-slate-800/90 hover:bg-slate-750 text-slate-200 text-xs font-semibold py-2.5 transition-colors border border-slate-700/80 cursor-pointer shadow-xs"
+              className="w-full flex items-center justify-center gap-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.07] text-slate-200 text-xs font-semibold py-2.5 transition-colors border border-white/[0.07] cursor-pointer"
               id="sidebar-pwa-install-btn"
             >
-              <Smartphone size={14} className="text-amber-400 animate-pulse" />
+              <Smartphone size={14} className="text-[#E9B44C]" />
               <span>Install Desktop / Mobile App</span>
             </button>
           </div>
         )}
 
-        {/* Compliance Footer Link under DPDPA */}
-        <div className="px-5 py-2.5 border-t border-slate-800/80 bg-slate-950/40 flex justify-between items-center text-[10px] text-slate-400 font-sans shrink-0">
-          <span>DPDPA 2023 Compliant</span>
-          <button 
-            onClick={() => {
-              setActiveTab('privacy');
-              setIsOpen(false);
-            }}
-            className="hover:text-amber-400 cursor-pointer font-semibold underline transition-colors"
-          >
-            Privacy
-          </button>
-        </div>
-
         {/* Footer/Advocate Profile Brief */}
-        <div className="border-t border-slate-800 p-3.5 bg-slate-950/80 shrink-0">
+        <div className="m-3 mt-1 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-3 shrink-0">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 overflow-hidden">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-tr from-amber-600 to-amber-500 text-slate-950 font-bold text-xs shadow-xs">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#E9B44C] to-[#B7791F] text-[#140F03] font-bold text-xs ring-2 ring-white/10">
                 {userInitials || 'AD'}
               </div>
               <div className="overflow-hidden">
-                <p className="font-sans text-xs font-semibold text-slate-200 truncate">
+                <p className="font-sans text-[13px] font-semibold text-white truncate">
                   {userDisplayName}
                 </p>
-                <p className="font-mono text-[9.5px] text-slate-400 truncate">
+                <p className="text-[10.5px] text-[#74748A] truncate">
                   {userEmail}
                 </p>
               </div>
             </div>
-            
+
             {onLogOut && (
-              <button 
+              <button
                 onClick={onLogOut}
                 title="Sign Out"
                 className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 cursor-pointer transition-colors"
@@ -202,6 +202,18 @@ export default function Sidebar({
                 <LogOut size={16} />
               </button>
             )}
+          </div>
+          <div className="mt-2.5 flex items-center justify-between border-t border-white/[0.06] pt-2 text-[10px] text-[#5A5A6B]">
+            <span>DPDPA 2023 compliant</span>
+            <button
+              onClick={() => {
+                setActiveTab('privacy');
+                setIsOpen(false);
+              }}
+              className="hover:text-[#E9B44C] cursor-pointer font-semibold transition-colors"
+            >
+              Privacy →
+            </button>
           </div>
         </div>
       </aside>

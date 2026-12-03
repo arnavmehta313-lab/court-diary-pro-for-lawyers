@@ -425,11 +425,11 @@ export default function CaseDetailModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" id="case-detail-modal-root">
-      <div className="bg-white rounded-2xl border border-slate-100 shadow-2xl w-full max-w-5xl h-[88vh] flex flex-col overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-900/60 backdrop-blur-sm" id="case-detail-modal-root">
+      <div className="bg-surface rounded-2xl border border-slate-100 shadow-2xl w-full max-w-5xl h-[88vh] flex flex-col overflow-hidden">
         
         {/* Modal Top Brand bar */}
-        <div className="bg-slate-900 text-white px-6 py-4 flex items-center justify-between border-b border-slate-800">
+        <div className="bg-ink-900 text-white px-6 py-4 flex items-center justify-between border-b border-ink-800">
           <div className="flex items-center gap-2.5">
             <span className="p-1 px-2 rounded-md bg-amber-500 font-mono text-xs font-bold text-slate-950">
               {caseItem.caseNumber}
@@ -440,7 +440,7 @@ export default function CaseDetailModal({
           </div>
           <button 
             onClick={onClose}
-            className="text-slate-400 hover:text-white rounded-lg p-1.5 hover:bg-slate-800 transition-colors"
+            className="text-slate-400 hover:text-white rounded-lg p-1.5 hover:bg-ink-800 transition-colors"
             id="close-modal-header-btn"
           >
             <X size={18} />
@@ -477,7 +477,7 @@ export default function CaseDetailModal({
               <button
                 onClick={() => setShowDisposeModal(true)}
                 id="header-dispose-case-btn"
-                className="ml-2 px-2.5 py-1 rounded bg-[#800000] hover:bg-[#600000] text-white font-semibold text-[10px] transition-all flex items-center gap-1 cursor-pointer"
+                className="ml-2 px-2.5 py-1 rounded bg-rose-600 hover:bg-rose-500 text-white font-semibold text-[10px] transition-all flex items-center gap-1 cursor-pointer"
               >
                 <Trash2 size={11} />
                 <span>Dispose Case</span>
@@ -487,7 +487,7 @@ export default function CaseDetailModal({
         </div>
 
         {/* Tab Buttons bar */}
-        <div className="flex border-b border-slate-100 bg-white">
+        <div className="flex border-b border-slate-100 bg-surface">
           {[
             { id: 'details', label: 'Full Case Dossier', icon: FileText },
             { id: 'trail', label: 'Hearing History & New Schedule', icon: History },
@@ -524,8 +524,8 @@ export default function CaseDetailModal({
           {activeTab === 'details' && (
             <div className="space-y-6" id="modal-tab-details-content">
               {/* Main Info Card */}
-              <div className="bg-white rounded-xl border border-slate-150 shadow-sm overflow-hidden">
-                <div className="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+              <div className="bg-surface rounded-xl border border-slate-150 shadow-sm overflow-hidden">
+                <div className="px-5 py-4 bg-ink-900 text-white flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <FileText size={16} className="text-amber-400" />
                     <span className="font-sans font-bold text-xs uppercase tracking-wider text-slate-200">Judicial Record Dossier</span>
@@ -544,7 +544,7 @@ export default function CaseDetailModal({
                         This case was disposed on <span className="font-mono font-bold text-slate-900">{caseItem.disposedDate || 'N/A'}</span> with outcome: <span className="font-semibold text-amber-805">{caseItem.status}</span>.
                       </p>
                       {caseItem.disposalRemarks && (
-                        <p className="text-[11px] text-slate-600 mt-1 bg-white p-2 border border-slate-200 rounded italic">
+                        <p className="text-[11px] text-slate-600 mt-1 bg-surface p-2 border border-slate-200 rounded italic">
                           <strong>Explanatory Remarks:</strong> {caseItem.disposalRemarks}
                         </p>
                       )}
@@ -647,7 +647,7 @@ export default function CaseDetailModal({
               </div>
 
               {/* Field 11: Full Hearing History list inside Dossier */}
-              <div className="bg-white rounded-xl border border-slate-150 p-5 shadow-sm space-y-4">
+              <div className="bg-surface rounded-xl border border-slate-150 p-5 shadow-sm space-y-4">
                 <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
                   <History size={16} className="text-slate-500" />
                   <h4 className="font-sans font-bold text-slate-900 text-sm">Chronological Hearing History Ledger</h4>
@@ -673,7 +673,7 @@ export default function CaseDetailModal({
                         </div>
                       </div>
                       {caseItem.remarks && (
-                        <p className="mt-1 p-2 bg-white rounded border border-amber-100 text-[11px] text-slate-700">
+                        <p className="mt-1 p-2 bg-surface rounded border border-amber-100 text-[11px] text-slate-700">
                           <span className="font-semibold text-slate-400">Remarks:</span> {caseItem.remarks}
                         </p>
                       )}
@@ -715,7 +715,7 @@ export default function CaseDetailModal({
                               <p><span className="font-semibold text-slate-500">Bench:</span> <span className="text-slate-800">{hist.judgeName || 'Not Assigned'}</span></p>
                               <p><span className="font-semibold text-slate-500">Stage:</span> <span className="bg-slate-100 text-slate-800 px-1 rounded text-[10px] inline-block font-sans">{hist.stageOfCase || 'N/A'}</span></p>
                               {hist.remarks && (
-                                <p className="mt-1 p-2 bg-white/70 rounded border border-slate-100 text-[11px] text-slate-700">
+                                <p className="mt-1 p-2 bg-surface/70 rounded border border-slate-100 text-[11px] text-slate-700">
                                   <span className="font-bold text-slate-500">Remarks:</span> {hist.remarks}
                                 </p>
                               )}
@@ -738,7 +738,7 @@ export default function CaseDetailModal({
             <div className="grid gap-6 md:grid-cols-12 items-start" id="modal-tab-trail-content">
               
               {/* Left Column: Form to update next Date (Date Movement) */}
-              <div className="md:col-span-5 bg-white rounded-xl border border-slate-100 shadow-sm p-5 space-y-4">
+              <div className="md:col-span-5 bg-surface rounded-xl border border-slate-100 shadow-sm p-5 space-y-4">
                 <div className="border-b border-slate-100 pb-2">
                   <h4 className="font-sans font-bold text-slate-900 text-sm">Add Hearing Session</h4>
                   <p className="text-[11px] text-slate-400">Triggers Automatic Next Date Movement</p>
@@ -768,7 +768,7 @@ export default function CaseDetailModal({
                       min={caseItem.nextDate} // Next hearing should logically be after or on previous next date
                       value={nextDateInput}
                       onChange={(e) => setNextDateInput(e.target.value)}
-                      className="w-full p-2 text-xs bg-white border border-slate-200 rounded-lg focus:ring-1 focus:ring-amber-500"
+                      className="w-full p-2 text-xs bg-surface border border-slate-200 rounded-lg focus:ring-1 focus:ring-amber-500"
                     />
                   </div>
 
@@ -781,7 +781,7 @@ export default function CaseDetailModal({
                       id="input-stage"
                       value={stageInput}
                       onChange={(e) => setStageInput(e.target.value)}
-                      className="w-full p-2 text-xs bg-white border border-slate-200 rounded-lg focus:ring-1 focus:ring-amber-500"
+                      className="w-full p-2 text-xs bg-surface border border-slate-200 rounded-lg focus:ring-1 focus:ring-amber-500"
                     >
                       {HEARING_STAGES.map(st => <option key={st} value={st}>{st}</option>)}
                     </select>
@@ -798,7 +798,7 @@ export default function CaseDetailModal({
                       placeholder="e.g., Complainant witness cross done; Adjourned on defendant motion..."
                       value={remarksInput}
                       onChange={(e) => setRemarksInput(e.target.value)}
-                      className="w-full p-2 text-xs bg-white border border-slate-200 rounded-lg focus:ring-1 focus:ring-amber-500"
+                      className="w-full p-2 text-xs bg-surface border border-slate-200 rounded-lg focus:ring-1 focus:ring-amber-500"
                     />
                   </div>
 
@@ -813,7 +813,7 @@ export default function CaseDetailModal({
                       placeholder="e.g., Draft summon for bank executive; bring registry duplicate receipts..."
                       value={internalNotesInput}
                       onChange={(e) => setInternalNotesInput(e.target.value)}
-                      className="w-full p-2 text-xs bg-white border border-slate-200 rounded-lg focus:ring-1 focus:ring-amber-500"
+                      className="w-full p-2 text-xs bg-surface border border-slate-200 rounded-lg focus:ring-1 focus:ring-amber-500"
                     />
                   </div>
 
@@ -827,7 +827,7 @@ export default function CaseDetailModal({
                   <button
                     type="submit"
                     id="submit-hearing-btn"
-                    className="w-full bg-slate-900 hover:bg-slate-800 text-slate-50 text-xs font-bold py-2 px-4 rounded-lg shadow transition-all flex items-center justify-center gap-1.5"
+                    className="w-full bg-ink-900 hover:bg-ink-800 text-slate-50 text-xs font-bold py-2 px-4 rounded-lg shadow transition-all flex items-center justify-center gap-1.5"
                   >
                     <FileCheck size={14} className="text-amber-400" />
                     <span>Apply Hearing Date Movement</span>
@@ -836,7 +836,7 @@ export default function CaseDetailModal({
               </div>
 
               {/* Right Column: Historical progression timeline list */}
-              <div className="md:col-span-7 bg-white rounded-xl border border-slate-100 shadow-sm p-5 space-y-4">
+              <div className="md:col-span-7 bg-surface rounded-xl border border-slate-100 shadow-sm p-5 space-y-4">
                 <div className="border-b border-slate-100 pb-2">
                   <h4 className="font-sans font-bold text-slate-900 text-sm animate-pulse-slow">Hearing History (Read-Only)</h4>
                   <p className="text-[11px] text-slate-400">Secure chronological record of all previous hearing sessions and outcomes</p>
@@ -907,7 +907,7 @@ export default function CaseDetailModal({
                               <p><span className="font-semibold text-slate-500">Party Names:</span> <span className="text-slate-800 font-medium">{hist.partyName || caseItem.title}</span></p>
                               <p><span className="font-semibold text-slate-500">Case Stage:</span> <span className="bg-amber-100 text-amber-900 border border-amber-200/40 px-1.5 py-0.25 rounded text-[10px] font-bold inline-block">{hist.stageOfCase || 'N/A'}</span></p>
                               {hist.remarks && (
-                                <p className="mt-1 p-2 bg-white/70 rounded border border-slate-100 text-[11px] text-slate-700">
+                                <p className="mt-1 p-2 bg-surface/70 rounded border border-slate-100 text-[11px] text-slate-700">
                                   <span className="font-semibold text-slate-500">Ruling Remarks:</span> {hist.remarks}
                                 </p>
                               )}
@@ -928,7 +928,7 @@ export default function CaseDetailModal({
 
           {/* TAB 2: Case Information (Editable) */}
           {activeTab === 'info' && (
-            <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-6 space-y-6" id="modal-tab-info-content">
+            <div className="bg-surface rounded-xl border border-slate-100 shadow-sm p-6 space-y-6" id="modal-tab-info-content">
               <div className="flex justify-between items-center border-b border-slate-100 pb-3">
                 <div>
                   <h4 className="font-sans font-bold text-slate-900 text-sm">Metadata & Jurisdiction Configuration</h4>
@@ -939,7 +939,7 @@ export default function CaseDetailModal({
                     <button
                       onClick={() => setEditingBasic(true)}
                       id="edit-caseinfo-btn"
-                      className="inline-flex items-center gap-1 text-slate-600 hover:text-amber-600 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 hover:border-amber-200 bg-white cursor-pointer"
+                      className="inline-flex items-center gap-1 text-slate-600 hover:text-amber-600 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 hover:border-amber-200 bg-surface cursor-pointer"
                     >
                       <Edit2 size={13} />
                       <span>Edit Metadata</span>
@@ -948,9 +948,9 @@ export default function CaseDetailModal({
                       <button
                         onClick={() => setShowDisposeModal(true)}
                         id="dispose-case-trigger-btn"
-                        className="inline-flex items-center gap-1 text-[#800000] hover:text-[#600000] text-xs font-semibold px-3 py-1.5 rounded-lg border border-red-200 hover:border-red-300 bg-red-50/20 cursor-pointer"
+                        className="inline-flex items-center gap-1 text-rose-400 hover:text-rose-400 text-xs font-semibold px-3 py-1.5 rounded-lg border border-red-200 hover:border-red-300 bg-red-50/20 cursor-pointer"
                       >
-                        <Trash2 size={13} className="text-[#800000]" />
+                        <Trash2 size={13} className="text-rose-400" />
                         <span>Dispose Case</span>
                       </button>
                     )}
@@ -978,7 +978,7 @@ export default function CaseDetailModal({
                     <button
                       onClick={handleSaveBasic}
                       id="save-caseinfo-btn"
-                      className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg"
+                      className="inline-flex items-center gap-1.5 bg-ink-900 hover:bg-ink-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg"
                     >
                       <Save size={13} />
                       <span>Save Changes</span>
@@ -1075,7 +1075,7 @@ export default function CaseDetailModal({
                     <select
                       value={courtType}
                       onChange={(e) => setCourtType(e.target.value as CourtType)}
-                      className="w-full p-2 text-xs border rounded focus:ring-1 bg-white"
+                      className="w-full p-2 text-xs border rounded focus:ring-1 bg-surface"
                     >
                       <optgroup label="Supreme Court & High Courts">
                         <option value="Supreme Court of India">Supreme Court of India</option>
@@ -1148,7 +1148,7 @@ export default function CaseDetailModal({
                     <select
                       value={category}
                       onChange={(e) => setCategory(e.target.value as CaseCategory)}
-                      className="w-full p-2 text-xs border rounded focus:ring-1 bg-white"
+                      className="w-full p-2 text-xs border rounded focus:ring-1 bg-surface"
                     >
                       <optgroup label="Civil Cases">
                         <option value="RCS (Regular Civil Suit)">RCS (Regular Civil Suit)</option>
@@ -1263,7 +1263,7 @@ export default function CaseDetailModal({
             <div className="grid gap-6 md:grid-cols-12 items-start" id="modal-tab-clients-content">
               
               {/* Left side: Clients Profiles list in Case */}
-              <div className="md:col-span-6 bg-white rounded-xl border border-slate-100 shadow-sm p-5 space-y-5">
+              <div className="md:col-span-6 bg-surface rounded-xl border border-slate-100 shadow-sm p-5 space-y-5">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                   <div>
                     <h4 className="font-sans font-bold text-slate-900 text-sm">Associated Case Clients</h4>
@@ -1290,7 +1290,7 @@ export default function CaseDetailModal({
                           placeholder="Client Name *"
                           value={newClientName}
                           onChange={(e) => setNewClientName(e.target.value)}
-                          className="w-full p-1.5 text-xs bg-white rounded border border-slate-200"
+                          className="w-full p-1.5 text-xs bg-surface rounded border border-slate-200"
                         />
                       </div>
                       <div className="space-y-1">
@@ -1300,7 +1300,7 @@ export default function CaseDetailModal({
                           placeholder="Mobile Number *"
                           value={newClientMobile}
                           onChange={(e) => setNewClientMobile(e.target.value)}
-                          className="w-full p-1.5 text-xs bg-white rounded border border-slate-200"
+                          className="w-full p-1.5 text-xs bg-surface rounded border border-slate-200"
                         />
                       </div>
                       <div className="space-y-1">
@@ -1309,7 +1309,7 @@ export default function CaseDetailModal({
                           placeholder="Alternate Mobile"
                           value={newClientAltMobile}
                           onChange={(e) => setNewClientAltMobile(e.target.value)}
-                          className="w-full p-1.5 text-xs bg-white rounded border border-slate-200"
+                          className="w-full p-1.5 text-xs bg-surface rounded border border-slate-200"
                         />
                       </div>
                       <div className="col-span-2 space-y-1">
@@ -1318,7 +1318,7 @@ export default function CaseDetailModal({
                           placeholder="Email Address"
                           value={newClientEmail}
                           onChange={(e) => setNewClientEmail(e.target.value)}
-                          className="w-full p-1.5 text-xs bg-white rounded border border-slate-200"
+                          className="w-full p-1.5 text-xs bg-surface rounded border border-slate-200"
                         />
                       </div>
                       <div className="col-span-2 space-y-1">
@@ -1327,7 +1327,7 @@ export default function CaseDetailModal({
                           rows={2}
                           value={newClientAddress}
                           onChange={(e) => setNewClientAddress(e.target.value)}
-                          className="w-full p-1.5 text-xs bg-white rounded border border-slate-200"
+                          className="w-full p-1.5 text-xs bg-surface rounded border border-slate-200"
                         />
                       </div>
                     </div>
@@ -1342,7 +1342,7 @@ export default function CaseDetailModal({
                       <button
                         type="submit"
                         id="save-subclient-btn"
-                        className="bg-slate-900 text-white font-bold p-1 px-3.5 rounded"
+                        className="bg-ink-900 text-white font-bold p-1 px-3.5 rounded"
                       >
                         Add
                       </button>
@@ -1395,7 +1395,7 @@ export default function CaseDetailModal({
                           {client.email || 'No email attached'}
                         </p>
                         {client.address && (
-                          <p className="col-span-2 text-[10px] bg-white p-1.5 rounded text-slate-400 whitespace-pre-line border border-slate-100">
+                          <p className="col-span-2 text-[10px] bg-surface p-1.5 rounded text-slate-400 whitespace-pre-line border border-slate-100">
                             {client.address}
                           </p>
                         )}
@@ -1406,7 +1406,7 @@ export default function CaseDetailModal({
               </div>
 
               {/* Right Side: Dispatch Communications panel (PRD Section 10) */}
-              <div className="md:col-span-6 bg-white rounded-xl border border-slate-100 shadow-sm p-5 space-y-4">
+              <div className="md:col-span-6 bg-surface rounded-xl border border-slate-100 shadow-sm p-5 space-y-4">
                 <div className="border-b border-slate-100 pb-2">
                   <h4 className="font-sans font-bold text-slate-900 text-sm">Client Notification Dispatcher</h4>
                   <p className="text-[11px] text-slate-400">Instantly reminders based on configured rules</p>
@@ -1464,7 +1464,7 @@ export default function CaseDetailModal({
                         value={customMessage || getNotificationMessage(selectedChannel, caseItem.clients[selectedClientIndex])}
                         onChange={(e) => setCustomMessage(e.target.value)}
                         placeholder="Write custom reminder message..."
-                        className="w-full p-2.5 text-xs border border-slate-200 bg-slate-50 rounded-lg focus:bg-white focus:ring-1 focus:ring-amber-500"
+                        className="w-full p-2.5 text-xs border border-slate-200 bg-slate-50 rounded-lg focus:bg-surface focus:ring-1 focus:ring-amber-500"
                       />
                     </div>
 
@@ -1479,7 +1479,7 @@ export default function CaseDetailModal({
                       type="button"
                       id="dispatch-notif-btn"
                       onClick={handleSendNotification}
-                      className="w-full bg-slate-900 hover:bg-slate-800 text-slate-50 text-xs font-bold py-2 px-4 rounded-lg shadow flex items-center justify-center gap-2"
+                      className="w-full bg-ink-900 hover:bg-ink-800 text-slate-50 text-xs font-bold py-2 px-4 rounded-lg shadow flex items-center justify-center gap-2"
                     >
                       <Send size={13} />
                       <span>Dispatch {selectedChannel} Alert Preview</span>
@@ -1492,7 +1492,7 @@ export default function CaseDetailModal({
 
           {/* TAB 4: Document Vault */}
           {activeTab === 'docs' && (
-            <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-6 space-y-5" id="modal-tab-docs-content">
+            <div className="bg-surface rounded-xl border border-slate-100 shadow-sm p-6 space-y-5" id="modal-tab-docs-content">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-3">
                 <div>
                   <h4 className="font-sans font-bold text-slate-900 text-sm">Document Management Vault</h4>
@@ -1520,7 +1520,7 @@ export default function CaseDetailModal({
                           setDocTypeInput(file.type || 'application/pdf');
                         }
                       }}
-                      className="w-full p-1 text-xs bg-white rounded border border-slate-200 cursor-pointer text-slate-600 font-mono"
+                      className="w-full p-1 text-xs bg-surface rounded border border-slate-200 cursor-pointer text-slate-600 font-mono"
                     />
                     <p className="text-[10px] text-slate-400">Accepted formats: PDF, PNG, JPG, DOCX (Max: 800KB)</p>
                   </div>
@@ -1533,7 +1533,7 @@ export default function CaseDetailModal({
                       placeholder="e.g. Plaint Copy, Written Objection, Bail Application Detail"
                       value={docNameInput}
                       onChange={(e) => setDocNameInput(e.target.value)}
-                      className="w-full p-2 text-xs bg-white rounded border border-slate-200 text-slate-800 font-sans"
+                      className="w-full p-2 text-xs bg-surface rounded border border-slate-200 text-slate-800 font-sans"
                     />
                   </div>
                 </div>
@@ -1542,7 +1542,7 @@ export default function CaseDetailModal({
                   <button
                     type="submit"
                     id="save-metadata-doc-btn"
-                    className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg shadow-md flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="px-6 py-2 bg-blue-600 hover:bg-[#7C3AED] text-white text-xs font-bold rounded-lg shadow-md flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <Plus size={14} />
                     <span>Upload & Backup to Firebase</span>
@@ -1565,7 +1565,7 @@ export default function CaseDetailModal({
                       className="p-3 bg-slate-50 hover:bg-slate-100/75 rounded-lg border border-slate-200/50 flex items-center justify-between gap-4 transition-all"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="bg-white p-2 rounded-lg text-slate-900 border border-slate-200 shrink-0">
+                        <div className="bg-surface p-2 rounded-lg text-slate-900 border border-slate-200 shrink-0">
                           <FileText size={16} className={doc.type.includes('pdf') ? 'text-rose-500' : 'text-blue-500'} />
                         </div>
                         <div className="overflow-hidden">
@@ -1634,9 +1634,9 @@ export default function CaseDetailModal({
 
         {/* Delete Case Confirmation Modal Dialog */}
         {showDeleteCaseModal && (
-          <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs shadow-2xl animate-in fade-in" id="delete-case-modal-overlay">
-            <div className="bg-white rounded-xl border border-slate-200 w-full max-w-md overflow-hidden shadow-2xl">
-              <div className="bg-rose-700 text-white px-5 py-3.5 flex items-center justify-between">
+          <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-ink-950/70 backdrop-blur-xs shadow-2xl animate-in fade-in" id="delete-case-modal-overlay">
+            <div className="bg-surface rounded-xl border border-slate-200 w-full max-w-md overflow-hidden shadow-2xl">
+              <div className="bg-rose-600 text-white px-5 py-3.5 flex items-center justify-between">
                 <span className="font-sans font-bold text-sm flex items-center gap-2">
                   <Trash2 size={16} />
                   <span>Delete Case Permanently</span>
@@ -1644,7 +1644,7 @@ export default function CaseDetailModal({
                 <button
                   type="button"
                   onClick={() => setShowDeleteCaseModal(false)}
-                  className="text-white/80 hover:text-white rounded-lg p-1 hover:bg-rose-800 transition-colors"
+                  className="text-white/80 hover:text-white rounded-lg p-1 hover:bg-rose-500 transition-colors"
                 >
                   <X size={16} />
                 </button>
@@ -1684,7 +1684,7 @@ export default function CaseDetailModal({
                         }
                       }
                     }}
-                    className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-lg transition-colors shadow-sm cursor-pointer flex items-center gap-1.5"
+                    className="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-lg transition-colors shadow-sm cursor-pointer flex items-center gap-1.5"
                   >
                     {isDeletingCase ? 'Deleting...' : 'Confirm Delete'}
                   </button>
@@ -1696,14 +1696,14 @@ export default function CaseDetailModal({
 
         {/* Dispose Case Custom Modal Dialog */}
         {showDisposeModal && (
-          <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs shadow-2xl animate-in fade-in" id="dispose-case-dialog-overlay">
-            <div className="bg-white rounded-xl border border-slate-200 w-full max-w-md overflow-hidden shadow-2xl">
-              <div className="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between border-b border-slate-800">
+          <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink-950/60 backdrop-blur-xs shadow-2xl animate-in fade-in" id="dispose-case-dialog-overlay">
+            <div className="bg-surface rounded-xl border border-slate-200 w-full max-w-md overflow-hidden shadow-2xl">
+              <div className="bg-ink-900 text-white px-5 py-3.5 flex items-center justify-between border-b border-ink-800">
                 <span className="font-sans font-bold text-sm">Dispose Case Registry</span>
                 <button
                   type="button"
                   onClick={() => setShowDisposeModal(false)}
-                  className="text-slate-400 hover:text-white rounded-lg p-1 hover:bg-slate-800 transition-colors"
+                  className="text-slate-400 hover:text-white rounded-lg p-1 hover:bg-ink-800 transition-colors"
                 >
                   <X size={16} />
                 </button>
@@ -1752,7 +1752,7 @@ export default function CaseDetailModal({
                   <button
                     type="submit"
                     id="confirm-disposal-btn"
-                    className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-lg shadow-sm transition-all cursor-pointer"
+                    className="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-lg shadow-sm transition-all cursor-pointer"
                   >
                     Confirm Disposal
                   </button>

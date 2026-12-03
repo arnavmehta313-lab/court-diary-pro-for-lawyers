@@ -132,7 +132,7 @@ export default function CauseListView({ cases, userDisplayName }: CauseListViewP
 
   if (printPreview) {
     return (
-      <div className="space-y-6 bg-white p-8 rounded-xl border border-slate-200 shadow-md max-w-4xl mx-auto" id="cause-list-print-preview">
+      <div className="space-y-6 bg-surface p-8 rounded-xl border border-slate-200 shadow-md max-w-4xl mx-auto" id="cause-list-print-preview">
         {/* Buttons to print or cancel preview */}
         <div className="flex justify-between items-center bg-slate-50 p-4 rounded-lg border border-slate-100 no-print">
           <div>
@@ -142,7 +142,7 @@ export default function CauseListView({ cases, userDisplayName }: CauseListViewP
           <div className="flex gap-2">
             <button
               onClick={() => setPrintPreview(false)}
-              className="px-3.5 py-1.5 rounded-lg border border-slate-250 bg-white text-slate-700 text-xs font-semibold cursor-pointer hover:bg-slate-50"
+              className="px-3.5 py-1.5 rounded-lg border border-slate-250 bg-surface text-slate-700 text-xs font-semibold cursor-pointer hover:bg-slate-50"
             >
               Exit Preview
             </button>
@@ -157,8 +157,8 @@ export default function CauseListView({ cases, userDisplayName }: CauseListViewP
         </div>
 
         {/* PRINTABLE DRAFT */}
-        <div className="space-y-8 bg-white text-slate-950 p-6 print-page font-serif" id="printable-draft-area">
-          <div className="text-center space-y-1.5 border-b-2 border-double border-slate-900 pb-5">
+        <div className="space-y-8 bg-surface text-slate-950 p-6 print-page font-serif" id="printable-draft-area">
+          <div className="text-center space-y-1.5 border-b-2 border-double border-ink-900 pb-5">
             <h1 className="text-2xl font-black uppercase tracking-tight text-slate-950">
               {userDisplayName.includes('@') ? `OFFICE OF ${userDisplayName.toUpperCase()}` : `OFFICE OF ADVOCATE ${userDisplayName.toUpperCase()}`}
             </h1>
@@ -176,13 +176,13 @@ export default function CauseListView({ cases, userDisplayName }: CauseListViewP
             ) : (
               groupKeys.map(groupKey => (
                 <div key={groupKey} className="space-y-3">
-                  <h3 className="font-sans font-black text-xs border-b border-slate-900 pb-1 uppercase tracking-wide text-slate-900">
+                  <h3 className="font-sans font-black text-xs border-b border-ink-900 pb-1 uppercase tracking-wide text-slate-900">
                     COURT RULING FORUM: {groupKey.toUpperCase()}
                   </h3>
                   
                   <table className="w-full text-xs text-left border-collapse font-serif">
                     <thead>
-                      <tr className="border-b border-slate-900 font-bold text-[11px]">
+                      <tr className="border-b border-ink-900 font-bold text-[11px]">
                         <th className="py-2.5 w-12 text-center">S.No</th>
                         <th className="py-2.5 w-44">Case Number</th>
                         <th className="py-2.5">Parties/Title</th>
@@ -242,7 +242,7 @@ export default function CauseListView({ cases, userDisplayName }: CauseListViewP
   return (
     <div className="space-y-6" id="cause-list-view-root">
       {/* Upper header action bar */}
-      <div className="bg-slate-900 text-white rounded-2xl p-5 md:p-6 shadow-xl border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-ink-900 text-white rounded-2xl p-5 md:p-6 shadow-xl border border-ink-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1.5">
           <div className="flex items-center gap-2">
             <div className="bg-amber-500 p-1.5 rounded-lg text-slate-950">
@@ -258,7 +258,7 @@ export default function CauseListView({ cases, userDisplayName }: CauseListViewP
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             onClick={handleCopyToClipboard}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-950/20 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-950/20 transition-all cursor-pointer"
             title="Format entire listing with clean emojis for client dispatch"
           >
             {copied ? <Check size={14} className="stroke-[3]" /> : <Copy size={13} />}
@@ -278,7 +278,7 @@ export default function CauseListView({ cases, userDisplayName }: CauseListViewP
       {/* Date Navigation & Status metrics widgets */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4" id="cause-list-metrics">
         {/* Date navigations */}
-        <div className="bg-white rounded-xl border border-slate-200/80 p-4 shadow-sm flex items-center justify-between gap-3 md:col-span-2">
+        <div className="bg-surface rounded-xl border border-slate-200/80 p-4 shadow-sm flex items-center justify-between gap-3 md:col-span-2">
           <div className="flex items-center gap-2">
             <Calendar size={18} className="text-slate-400 shrink-0" />
             <span className="font-sans font-bold text-sm text-slate-700 shrink-0">Selected Diary:</span>
@@ -316,7 +316,7 @@ export default function CauseListView({ cases, userDisplayName }: CauseListViewP
         </div>
 
         {/* Short Summary Metric */}
-        <div className="bg-white rounded-xl border border-slate-200/80 p-4 shadow-sm flex items-center justify-between">
+        <div className="bg-surface rounded-xl border border-slate-200/80 p-4 shadow-sm flex items-center justify-between">
           <div className="space-y-0.5">
             <span className="text-slate-400 text-[10px] font-mono uppercase tracking-wider block">Trial Status</span>
             <span className="font-sans font-bold text-slate-800 text-sm">Scheduled Litigations</span>
@@ -328,7 +328,7 @@ export default function CauseListView({ cases, userDisplayName }: CauseListViewP
       </div>
 
       {/* Main listings bento box */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" id="cause-list-listings-panel">
+      <div className="bg-surface rounded-2xl border border-slate-200 shadow-sm overflow-hidden" id="cause-list-listings-panel">
         <div className="bg-slate-50 px-5 py-4 border-b border-slate-200 flex justify-between items-center flex-wrap gap-2">
           <h3 className="font-sans font-bold text-slate-900 text-sm flex items-center gap-2">
             <BookOpen size={15} className="text-indigo-500" />
