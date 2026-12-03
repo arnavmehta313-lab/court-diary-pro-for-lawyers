@@ -6,6 +6,7 @@ import FirebaseSetupScreen from './components/FirebaseSetupScreen';
 import { applyTheme } from './lib/theme';
 
 applyTheme(); // before first paint, so the chosen theme shows immediately
+if ((window as any).Capacitor?.isNativePlatform?.()) document.documentElement.classList.add('cdp-native');
 
 // App (and therefore Firebase) is only loaded once a Firebase config is available.
 const App = lazy(() => import('./App.tsx'));

@@ -825,14 +825,14 @@ export default function App() {
         <div className="flex flex-1 flex-col overflow-hidden">
           
           {/* Mobile Header (Collapsible Sidebar Toggle) */}
-          <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-ink-900 px-6 text-white shrink-0 lg:hidden shadow-sm">
+          <header className="flex h-16 items-center justify-between border-b border-white/[0.06] bg-ink-900 px-5 text-white shrink-0 lg:hidden">
             <div className="flex items-center gap-2">
-              <div className="rounded bg-blue-600 p-1 text-white">
+              <div className="rounded-md bg-[#C9A04A] p-1.5 text-[#1A1508]">
                 <Scale size={16} />
               </div>
               <span className="font-sans font-bold text-sm tracking-tight text-white mb-0.5" id="mobile-app-title">
                 <span className="font-bold text-xl text-white" style={{ color: '#FFFFFF' }}>
-                  Court Diary <span className="text-amber-400">Pro</span>
+                  Court Diary <span className="font-accent text-[22px] text-[#D9B45A]">Pro</span>
                 </span>
               </span>
             </div>

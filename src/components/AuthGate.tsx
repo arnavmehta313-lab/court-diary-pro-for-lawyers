@@ -11,6 +11,7 @@ import {
   User as FirebaseUser
 } from 'firebase/auth';
 import { auth, db } from '../lib/firebase';
+import { isNativeMobileApp } from '../lib/desktop';
 import { doc, setDoc, getDoc } from 'firebase/firestore';
 import { Scale, Mail, Lock, LogIn, UserPlus, AlertCircle, Sparkles, Smartphone } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
@@ -568,6 +569,8 @@ export default function AuthGate({ children, onUserLoaded, onUserLoggedOut }: Au
           </form>
         )}
 
+        {!isNativeMobileApp && (
+          <>
         {/* Separators / Social Login Options */}
         <div className="relative my-6 text-center">
           <div className="absolute inset-0 flex items-center">
@@ -622,6 +625,8 @@ export default function AuthGate({ children, onUserLoaded, onUserLoggedOut }: Au
             <span>Apple</span>
           </button>
         </div>
+          </>
+        )}
 
         {/* Toggle mode link for email authentication */}
         {authMethod === 'email' && (

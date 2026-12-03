@@ -42,3 +42,7 @@ export async function saveTextFile(filename: string, content: string, mime = 'te
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   return true;
 }
+
+/** True inside the Android app (Capacitor). */
+export const isNativeMobileApp: boolean =
+  typeof window !== 'undefined' && !!(window as any).Capacitor?.isNativePlatform?.();

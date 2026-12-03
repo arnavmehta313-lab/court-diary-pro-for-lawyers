@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Court Diary Pro - Litigation Management Planner</title>
     
     <!-- App Icons & PWA -->
@@ -32,7 +32,7 @@
 
     <script>
       // The Windows desktop app ships its files locally, so it skips the web service worker.
-      if ('serviceWorker' in navigator && !window.courtDiaryDesktop) {
+      if ('serviceWorker' in navigator && !window.courtDiaryDesktop && !window.Capacitor) {
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('/sw.js')
             .then(reg => console.log('Service Worker registered successfully:', reg))

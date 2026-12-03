@@ -466,3 +466,12 @@ span.rounded-full,
 }
 :root[data-theme="navy"] .bg-blue-600, :root[data-theme="navy"] .bg-indigo-600 { color: #141004; }
 :root[data-theme="navy"] .bg-blue-600 :is(.text-white, .text-slate-950) { color: #141004; }
+
+/* Android app: keep content clear of the status bar and gesture bar */
+.cdp-native #court-diary-app-container,
+.cdp-native #auth-container-fullscreen,
+.cdp-native #consent-gate-screen,
+.cdp-native #sidebar-app-container {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
