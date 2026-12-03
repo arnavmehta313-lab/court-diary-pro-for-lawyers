@@ -58,9 +58,32 @@ jobs:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
-          # Ignore spaces/line breaks picked up when pasting the password
-          export ANDROID_KEYSTORE_PASSWORD="$(printf '%s' "$ANDROID_KEYSTORE_PASSWORD" | tr -d ' \r\n\t')"
-          echo "Password length: ${#ANDROID_KEYSTORE_PASSWORD} (expected 24)"
+          # The pasted secret may include extra text (a label, or the value twice).
+          # Find the part of it that actually unlocks the keystore. Nothing is printed.
+          RAW="$ANDROID_KEYSTORE_PASSWORD"
+          ANDROID_KEYSTORE_PASSWORD=""
+          if [ -f "$RUNNER_TEMP/release.jks" ] && [ -n "$RAW" ]; then
+            CANDS=$(printf '%s' "$RAW" | python3 -c "
+          import sys,re
+          raw=sys.stdin.read()
+          c=[raw.strip()]+re.split(r'[\s:=\x22\x27]+',raw)
+          flat=re.sub(r'\s','',raw)
+          c+=[flat[i:i+24] for i in range(0,max(1,len(flat)-23))]
+          seen=[]
+          [seen.append(x) for x in c if x and x not in seen]
+          print('\n'.join(seen))")
+            while IFS= read -r cand; do
+              if keytool -list -keystore "$RUNNER_TEMP/release.jks" -storepass "$cand" >/dev/null 2>&1; then
+                ANDROID_KEYSTORE_PASSWORD="$cand"; break
+              fi
+            done <<< "$CANDS"
+            if [ -z "$ANDROID_KEYSTORE_PASSWORD" ]; then
+              echo "::error::ANDROID_KEYSTORE_PASSWORD does not unlock the signing key. Paste only the contents of SECRET-ANDROID_KEYSTORE_PASSWORD.txt."
+              exit 1
+            fi
+            echo "Keystore password found."
+          fi
+          export ANDROID_KEYSTORE_PASSWORD
           export ANDROID_KEY_ALIAS=courtdiarypro
           export ANDROID_KEY_PASSWORD="$ANDROID_KEYSTORE_PASSWORD"
           if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
