@@ -58,6 +58,14 @@ jobs:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
+          export ANDROID_KEY_ALIAS=courtdiarypro
+          export ANDROID_KEY_PASSWORD="$ANDROID_KEYSTORE_PASSWORD"
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            # Tolerate spaces/line breaks picked up while copying the long value
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d ' \r\n\t' | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "Keystore bytes: $(wc -c < "$RUNNER_TEMP/release.jks") (expected 2806)"
+            export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
+          fi
           # The pasted secret may include extra text (a label, or the value twice).
           # Find the part of it that actually unlocks the keystore. Nothing is printed.
           RAW="$ANDROID_KEYSTORE_PASSWORD"
@@ -84,14 +92,7 @@ jobs:
             echo "Keystore password found."
           fi
           export ANDROID_KEYSTORE_PASSWORD
-          export ANDROID_KEY_ALIAS=courtdiarypro
           export ANDROID_KEY_PASSWORD="$ANDROID_KEYSTORE_PASSWORD"
-          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
-            # Tolerate spaces/line breaks picked up while copying the long value
-            printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d ' \r\n\t' | base64 -d > "$RUNNER_TEMP/release.jks"
-            echo "Keystore bytes: $(wc -c < "$RUNNER_TEMP/release.jks") (expected 2806)"
-            export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
-          fi
           cd android
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon --stacktrace
