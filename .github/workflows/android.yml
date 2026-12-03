@@ -1,5 +1,8 @@
 # Builds the Court Diary Pro Android app (APK).
-# Firebase settings, the Groq key and the signing key are GitHub *secrets*, never stored in the code.
+# Secrets (Settings > Secrets and variables > Actions), never stored in the code:
+#   APP_ENV                    - the full contents of .env.local (Firebase settings + Groq key)
+#   ANDROID_KEYSTORE_BASE64    - the release signing keystore, base64-encoded
+#   ANDROID_KEYSTORE_PASSWORD  - its password
 # The APK is attached to a DRAFT release, which only people with write access to this repo can see,
 # because the app has the Groq key built in.
 name: Android APK
@@ -34,24 +37,10 @@ jobs:
 
       - name: Write app settings from secrets
         env:
-          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
-          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
-          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
-          VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
-          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
-          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
-          VITE_GROQ_API_KEY: ${{ secrets.VITE_GROQ_API_KEY }}
+          APP_ENV: ${{ secrets.APP_ENV }}
         run: |
-          {
-            echo "VITE_FIREBASE_API_KEY=$VITE_FIREBASE_API_KEY"
-            echo "VITE_FIREBASE_AUTH_DOMAIN=$VITE_FIREBASE_AUTH_DOMAIN"
-            echo "VITE_FIREBASE_PROJECT_ID=$VITE_FIREBASE_PROJECT_ID"
-            echo "VITE_FIREBASE_STORAGE_BUCKET=$VITE_FIREBASE_STORAGE_BUCKET"
-            echo "VITE_FIREBASE_MESSAGING_SENDER_ID=$VITE_FIREBASE_MESSAGING_SENDER_ID"
-            echo "VITE_FIREBASE_APP_ID=$VITE_FIREBASE_APP_ID"
-            echo "VITE_FIREBASE_FIRESTORE_DATABASE_ID=(default)"
-            echo "VITE_GROQ_API_KEY=$VITE_GROQ_API_KEY"
-          } > .env.local
+          if [ -z "$APP_ENV" ]; then echo "::error::Add the APP_ENV secret (see README: Android build)"; exit 1; fi
+          printf '%s\n' "$APP_ENV" > .env.local
 
       - name: Build web app
         run: |
@@ -63,9 +52,9 @@ jobs:
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
+          export ANDROID_KEY_ALIAS=courtdiarypro
+          export ANDROID_KEY_PASSWORD="$ANDROID_KEYSTORE_PASSWORD"
           echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
           export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
           cd android
