@@ -58,6 +58,9 @@ jobs:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
+          # Ignore spaces/line breaks picked up when pasting the password
+          export ANDROID_KEYSTORE_PASSWORD="$(printf '%s' "$ANDROID_KEYSTORE_PASSWORD" | tr -d ' \r\n\t')"
+          echo "Password length: ${#ANDROID_KEYSTORE_PASSWORD} (expected 24)"
           export ANDROID_KEY_ALIAS=courtdiarypro
           export ANDROID_KEY_PASSWORD="$ANDROID_KEYSTORE_PASSWORD"
           if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
