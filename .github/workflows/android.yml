@@ -61,7 +61,9 @@ jobs:
           export ANDROID_KEY_ALIAS=courtdiarypro
           export ANDROID_KEY_PASSWORD="$ANDROID_KEYSTORE_PASSWORD"
           if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
-            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            # Tolerate spaces/line breaks picked up while copying the long value
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d ' \r\n\t' | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "Keystore bytes: $(wc -c < "$RUNNER_TEMP/release.jks") (expected 2806)"
             export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
           fi
           cd android
