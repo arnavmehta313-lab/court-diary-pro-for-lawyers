@@ -2,9 +2,9 @@
 @import "tailwindcss";
 
 /* =====================================================================
-   COURT DIARY PRO — "Midnight Chambers" design system
-   Cinematic near-black canvas, violet light-glow, warm judicial gold,
-   tight bold sans headlines with an italic serif accent.
+   COURT DIARY PRO — "Chambers" design system
+   Warm charcoal like a lamp-lit chamber, cream text, brass accents and
+   banker's-lamp green actions. Flat surfaces: no glows, no gradients.
    The slate scale is inverted so every existing light-theme class
    (bg-slate-50, text-slate-900, border-slate-200 …) renders dark.
    ===================================================================== */
@@ -16,85 +16,85 @@
   --font-accent: "Instrument Serif", Georgia, serif;
 
   /* Inverted neutral scale (50 = deepest surface tint, 950 = pure white) */
-  --color-slate-50:  #15151B;
-  --color-slate-55:  #15151B;
-  --color-slate-100: #1A1A21;
-  --color-slate-150: #1F1F27;
-  --color-slate-200: #26262F;
-  --color-slate-250: #2D2D37;
-  --color-slate-300: #3B3B47;
-  --color-slate-350: #4B4B58;
-  --color-slate-400: #74748A;
-  --color-slate-450: #84849A;
-  --color-slate-500: #9A9AAD;
-  --color-slate-505: #A3A3B5;
-  --color-slate-550: #A8A8B9;
-  --color-slate-600: #B6B6C5;
-  --color-slate-650: #C3C3D0;
-  --color-slate-700: #D0D0DA;
-  --color-slate-705: #D6D6DF;
-  --color-slate-750: #DCDCE4;
-  --color-slate-800: #E7E7ED;
-  --color-slate-850: #EEEEF2;
-  --color-slate-900: #F5F5F8;
-  --color-slate-905: #F8F8FA;
-  --color-slate-950: #FFFFFF;
+  --color-slate-50:  #1E1D1A;
+  --color-slate-55:  #1E1D1A;
+  --color-slate-100: #23221F;
+  --color-slate-150: #282724;
+  --color-slate-200: #302E2A;
+  --color-slate-250: #37352F;
+  --color-slate-300: #45423C;
+  --color-slate-350: #55514A;
+  --color-slate-400: #827D72;
+  --color-slate-450: #8E897E;
+  --color-slate-500: #A39D91;
+  --color-slate-505: #ABA598;
+  --color-slate-550: #ABA598;
+  --color-slate-600: #BDB7AB;
+  --color-slate-650: #C9C4B9;
+  --color-slate-700: #D5D0C6;
+  --color-slate-705: #DCD8CF;
+  --color-slate-750: #DCD8CF;
+  --color-slate-800: #E7E3DB;
+  --color-slate-850: #EDEAE3;
+  --color-slate-900: #F3F0EA;
+  --color-slate-905: #F6F4EF;
+  --color-slate-950: #FBF9F5;
 
   /* Fixed darks for panels, dark buttons and the sidebar */
-  --color-ink-600: #34343F;
-  --color-ink-700: #2A2A33;
-  --color-ink-750: #24242C;
-  --color-ink-800: #1D1D24;
-  --color-ink-850: #17171D;
-  --color-ink-900: #121217;
-  --color-ink-950: #0A0A0D;
+  --color-ink-600: #3A3833;
+  --color-ink-700: #2E2C28;
+  --color-ink-750: #282622;
+  --color-ink-800: #22201D;
+  --color-ink-850: #1C1B18;
+  --color-ink-900: #171613;
+  --color-ink-950: #0F0E0C;
 
   --color-white: #FFFFFF;
-  --color-surface: #111116;
-  --color-canvas: #08080B;
+  --color-surface: #1B1A17;
+  --color-canvas: #13120F;
 
-  /* Primary — violet light (replaces the old royal blue) */
-  --color-blue-50:  #16112A;
-  --color-blue-100: #1D1636;
-  --color-blue-150: #241B44;
-  --color-blue-200: #33265E;
-  --color-blue-300: #4D3A8C;
-  --color-blue-400: #C4B5FD;
-  --color-blue-500: #A78BFA;
-  --color-blue-600: #8B5CF6;
-  --color-blue-700: #C4B5FD;
-  --color-blue-800: #DDD6FE;
-  --color-blue-900: #EDE9FE;
-  --color-blue-950: #F5F3FF;
-  --color-indigo-50:  #16112A;
-  --color-indigo-100: #1D1636;
-  --color-indigo-200: #33265E;
-  --color-indigo-500: #A78BFA;
-  --color-indigo-600: #8B5CF6;
-  --color-indigo-700: #C4B5FD;
-  --color-indigo-800: #DDD6FE;
-  --color-indigo-950: #F5F3FF;
-  --color-purple-50:  #1A1030;
-  --color-purple-100: #22153D;
-  --color-purple-600: #C084FC;
-  --color-purple-700: #D8B4FE;
+  /* Primary — banker's-lamp green (replaces the old royal blue) */
+  --color-blue-50:  #151C17;
+  --color-blue-100: #19231D;
+  --color-blue-150: #1E2A23;
+  --color-blue-200: #28392F;
+  --color-blue-300: #3C5C49;
+  --color-blue-400: #9FC8B0;
+  --color-blue-500: #82B699;
+  --color-blue-600: #4E8F6D;
+  --color-blue-700: #A9D1BA;
+  --color-blue-800: #C9E3D3;
+  --color-blue-900: #E2F1E7;
+  --color-blue-950: #F1F8F3;
+  --color-indigo-50:  #151C17;
+  --color-indigo-100: #19231D;
+  --color-indigo-200: #28392F;
+  --color-indigo-500: #82B699;
+  --color-indigo-600: #4E8F6D;
+  --color-indigo-700: #A9D1BA;
+  --color-indigo-800: #C9E3D3;
+  --color-indigo-950: #F1F8F3;
+  --color-purple-50:  #1E1820;
+  --color-purple-100: #261E28;
+  --color-purple-600: #C9A9D6;
+  --color-purple-700: #DCC7E5;
 
-  /* Accent — warm judicial gold */
-  --color-amber-50:  #1B1509;
-  --color-amber-100: #241C0B;
-  --color-amber-150: #2C220D;
-  --color-amber-200: #3C2E11;
-  --color-amber-205: #3C2E11;
-  --color-amber-300: #6E5419;
-  --color-amber-400: #F5C451;
-  --color-amber-500: #E9B44C;
-  --color-amber-550: #E3AB3E;
-  --color-amber-600: #F0BF57;
-  --color-amber-700: #F5CC72;
-  --color-amber-800: #F8DA94;
-  --color-amber-805: #F8DA94;
-  --color-amber-900: #FBE8BA;
-  --color-amber-950: #FFF5DD;
+  /* Accent — brass */
+  --color-amber-50:  #1F1A10;
+  --color-amber-100: #272013;
+  --color-amber-150: #2E2616;
+  --color-amber-200: #3D321C;
+  --color-amber-205: #3D321C;
+  --color-amber-300: #6E5A2E;
+  --color-amber-400: #D9B45A;
+  --color-amber-500: #C9A04A;
+  --color-amber-550: #BF9640;
+  --color-amber-600: #D4AE5C;
+  --color-amber-700: #E0C07A;
+  --color-amber-800: #EAD29E;
+  --color-amber-805: #EAD29E;
+  --color-amber-900: #F2E3C0;
+  --color-amber-950: #FAF2DF;
 
   /* Positive */
   --color-emerald-50:  #0B1914;
@@ -160,18 +160,8 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Ambient light: violet glow top-right, gold ember bottom-left, faint star dust. */
 .cdp-canvas {
   background-color: var(--color-canvas) !important;
-  background-image:
-    radial-gradient(1200px 600px at 100% -10%, rgba(139, 92, 246, 0.16), transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, rgba(233, 180, 76, 0.07), transparent 60%),
-    radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.35), transparent 50%),
-    radial-gradient(1px 1px at 70% 15%, rgba(255,255,255,0.25), transparent 50%),
-    radial-gradient(1px 1px at 85% 60%, rgba(255,255,255,0.2), transparent 50%),
-    radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,0.18), transparent 50%),
-    radial-gradient(1px 1px at 60% 45%, rgba(255,255,255,0.15), transparent 50%);
-  background-attachment: fixed;
 }
 
 /* ---------- Typography ---------- */
@@ -209,41 +199,31 @@ body, p, span, div, button, select, textarea, input, .font-sans {
 .font-mono { font-family: "JetBrains Mono", ui-monospace, monospace !important; }
 
 /* ---------- Surfaces ---------- */
-/* Cards get a faint top highlight, like light catching the edge of glass. */
-.bg-surface {
-  background-image: linear-gradient(180deg, rgba(255,255,255,0.028), rgba(255,255,255,0) 120px);
-}
 .rounded-xl.bg-surface, .rounded-2xl.bg-surface, .rounded-lg.bg-surface {
-  box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.04), 0 1px 2px rgba(0,0,0,0.4);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.25);
 }
-.shadow-sm, .shadow, .shadow-md { --tw-shadow-color: rgba(0,0,0,0.5); }
+.shadow-sm, .shadow, .shadow-md { --tw-shadow-color: rgba(0,0,0,0.35); }
 
-/* Primary (violet) solid controls glow softly */
-.bg-blue-600, .bg-indigo-600 {
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 8px 24px -10px rgba(139, 92, 246, 0.8);
-}
-/* Gold solid controls always carry dark ink text for contrast */
-.bg-amber-400, .bg-amber-500, .bg-amber-600 {
-  color: #140F03;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 8px 24px -12px rgba(233, 180, 76, 0.7);
-}
+/* Green action buttons carry cream text */
+.bg-blue-600, .bg-indigo-600 { color: #FBF9F5; }
+/* Brass buttons carry dark ink text for contrast */
+.bg-amber-400, .bg-amber-500, .bg-amber-600 { color: #1A1508; }
 .bg-amber-400 :is(.text-white, .text-slate-950, .text-slate-900, .text-slate-800, .text-amber-950),
 .bg-amber-500 :is(.text-white, .text-slate-950, .text-slate-900, .text-slate-800, .text-amber-950),
 .bg-amber-600 :is(.text-white, .text-slate-950, .text-slate-900, .text-slate-800, .text-amber-950),
 .bg-amber-400.text-white, .bg-amber-500.text-white, .bg-amber-600.text-white,
 .bg-amber-500.text-slate-950, .bg-amber-500.text-slate-900, .bg-amber-400.text-slate-950 {
-  color: #140F03;
+  color: #1A1508;
 }
-/* Solid emerald / rose buttons keep white text readable */
 .bg-emerald-600, .bg-emerald-500 { color: #04140D; }
 .bg-emerald-600.text-white, .bg-emerald-500.text-white { color: #04140D; }
 
 /* Form controls */
-input, select, textarea { caret-color: #A78BFA; }
+input, select, textarea { caret-color: #D9B45A; }
 input::placeholder, textarea::placeholder { color: var(--color-slate-400); }
-input:focus, select:focus, textarea:focus { outline-color: #8B5CF6; }
-option { background: #17171D; color: #F5F5F8; }
-::selection { background: rgba(139, 92, 246, 0.45); color: #fff; }
+input:focus, select:focus, textarea:focus { outline-color: #C9A04A; }
+option { background: #22201D; color: #F3F0EA; }
+::selection { background: rgba(201, 160, 74, 0.4); color: #fff; }
 
 /* Paper areas (print previews, letterheads) keep the original light palette */
 #print-preview-container, #cause-list-print-preview, #printable-draft-area,
@@ -276,53 +256,52 @@ span.rounded-full,
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2A2A33;
+  background: #37352F;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3B3B47;
+  background: #45423C;
 }
 
 /* Sidebar Specific Styles */
 #sidebar-app-container {
-  background-color: rgba(10, 10, 13, 0.92);
-  backdrop-filter: blur(20px);
+  background-color: #171613;
 }
 
 /* Recharts Tooltip Theme */
 .recharts-default-tooltip {
-  background-color: #17171D !important;
-  border-color: #2D2D37 !important;
-  color: #F5F5F8 !important;
+  background-color: #22201D !important;
+  border-color: #37352F !important;
+  color: #F3F0EA !important;
   border-radius: 0.5rem !important;
   box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1) !important;
 }
 .recharts-tooltip-label {
-  color: #F5F5F8 !important;
+  color: #F3F0EA !important;
   font-weight: 600 !important;
 }
 .recharts-cartesian-grid-horizontal line {
-  stroke: #1F1F27 !important;
+  stroke: #282724 !important;
 }
-.recharts-text, .recharts-cartesian-axis-tick-value { fill: #84849A !important; }
+.recharts-text, .recharts-cartesian-axis-tick-value { fill: #8E897E !important; }
 
 /* Cases bulk import button */
 #cases-import-json-btn {
   display: inline-flex;
   visibility: visible;
   opacity: 1;
-  background-color: #111116;
-  color: #E7E7ED;
-  border: 1px solid #2D2D37;
+  background-color: #1B1A17;
+  color: #E7E3DB;
+  border: 1px solid #37352F;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
 }
 
 #cases-import-json-btn:hover {
-  background-color: #1A1A21;
-  color: #FFFFFF;
-  border-color: #4B4B58;
+  background-color: #23221F;
+  color: #FBF9F5;
+  border-color: #55514A;
   transform: translateY(-0.5px);
 }
 
@@ -408,6 +387,6 @@ span.rounded-full,
    original light-on-dark slate values so their text stays bright. */
 [class^="bg-ink-"]:not(.fixed), [class*=" bg-ink-"]:not(.fixed), [class^="from-ink-"]:not(.fixed), [class*=" from-ink-"]:not(.fixed), #sidebar-app-container, #auth-loading-screen, #consent-gate-screen, #auth-container-fullscreen, #floating-ai-chat-window {
   --color-slate-50: #F8FAFC; --color-slate-100: #F1F5F9; --color-slate-150: #E9EDF2; --color-slate-200: #E2E8F0;
-  --color-slate-250: #D5DCE5; --color-slate-300: #CBD5E1; --color-slate-350: #B4BFCD; --color-slate-400: #9A9AAD;
-  --color-slate-500: #74748A; --color-slate-600: #5A5A6B;
+  --color-slate-250: #D5DCE5; --color-slate-300: #CBD5E1; --color-slate-350: #B4BFCD; --color-slate-400: #A39D91;
+  --color-slate-500: #827D72; --color-slate-600: #625E56;
 }

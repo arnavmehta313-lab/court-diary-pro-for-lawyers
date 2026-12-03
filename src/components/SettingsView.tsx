@@ -16,6 +16,7 @@ import {
   Key
 } from 'lucide-react';
 import { NotificationSettings } from '../types';
+import GroqKeyCard from './GroqKeyCard';
 
 interface SettingsViewProps {
   settings: NotificationSettings;
@@ -264,53 +265,8 @@ export default function SettingsView({
 
         {/* Right: Reset Data, seed triggers, help/manual */}
         <div className="md:col-span-5 space-y-6">
-          {/* AI Legal Assistant & Multi-Model Chat Integration */}
-          <div className="bg-gradient-to-br from-ink-900 via-ink-900 to-ink-950 text-white rounded-xl border border-ink-800 shadow-md p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-ink-800 pb-3">
-              <h3 className="font-sans font-bold text-slate-100 text-sm flex items-center gap-2">
-                <div className="w-6 h-6 rounded-md bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center">
-                  <Bot size={14} />
-                </div>
-                <span>AI Legal Co-Pilot</span>
-              </h3>
-              <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 font-bold border border-amber-500/30">
-                Multi-Model
-              </span>
-            </div>
-
-            <p className="text-xs text-slate-300 leading-relaxed">
-              Chat with any AI model using your custom API Key (Google Gemini, OpenAI GPT-4o, Anthropic Claude, Groq Llama 3.3, DeepSeek, or OpenRouter). Click the floating icon at the bottom-right of your screen anytime to start drafting petitions, analyzing sections, and preparing client updates.
-            </p>
-
-            <div className="p-3 bg-ink-800/80 rounded-lg border border-ink-700/70 space-y-2">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-slate-400">Supported Providers:</span>
-                <span className="font-semibold text-amber-400 font-mono text-[11px]">Gemini • OpenAI • Claude • Groq</span>
-              </div>
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-slate-400">Floating Assistant:</span>
-                <span className="inline-flex items-center gap-1 font-semibold text-emerald-400 text-[11px]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                  Active on all pages
-                </span>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              id="open-floating-ai-from-settings-btn"
-              onClick={() => {
-                const triggerBtn = document.getElementById('floating-ai-trigger-btn');
-                if (triggerBtn) {
-                  triggerBtn.click();
-                }
-              }}
-              className="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs py-2.5 px-4 rounded-lg flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer"
-            >
-              <Sparkles size={14} />
-              <span>Open AI Assistant & Manage Keys</span>
-            </button>
-          </div>
+          {/* AI assistant — Groq key */}
+          <GroqKeyCard />
 
           {/* reset database seeding panel */}
           <div className="bg-surface rounded-xl border border-slate-100 shadow-sm p-6 space-y-4">

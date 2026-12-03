@@ -32,6 +32,7 @@ import PageSkeleton from './components/PageSkeleton';
 import FloatingAIChat from './components/FloatingAIChat';
 import BackupView from './components/BackupView';
 import QuickSearch from './components/QuickSearch';
+import EcourtsSyncModal from './components/EcourtsSyncModal';
 import { useDesktopReminders } from './lib/useDesktopReminders';
 import { desktop, isDesktopApp } from './lib/desktop';
 
@@ -124,6 +125,14 @@ export default function App() {
 
   const [caseError, setCaseError] = useState<string | null>(null);
 
+  // eCourts date-update panel (opened from the dashboard, a case, the tray or Ctrl+K)
+  const [ecourtsSync, setEcourtsSync] = useState<{ caseId?: string } | null>(null);
+  useEffect(() => {
+    const open = (e: Event) => setEcourtsSync({ caseId: (e as CustomEvent).detail?.caseId });
+    window.addEventListener('cdp-open-ecourts-sync', open);
+    return () => window.removeEventListener('cdp-open-ecourts-sync', open);
+  }, []);
+
   // Ctrl+K quick search palette
   const [searchOpen, setSearchOpen] = useState(false);
   useEffect(() => {
@@ -148,6 +157,7 @@ export default function App() {
     if (!desktop) return;
     return desktop.onNavigate((tab) => {
       if (tab === 'search') setSearchOpen(true);
+      else if (tab === 'ecourts') setEcourtsSync({});
       else handleNavigateTab(tab);
     });
   });
@@ -994,13 +1004,23 @@ export default function App() {
           userDisplayName={userDisplayName} 
         />
 
+        {/* eCourts next-date updates */}
+        {ecourtsSync && (
+          <EcourtsSyncModal
+            cases={cases}
+            onlyCaseId={ecourtsSync.caseId}
+            onUpdateCase={handleUpdateCase}
+            onClose={() => setEcourtsSync(null)}
+          />
+        )}
+
         {/* Ctrl+K quick search */}
         <QuickSearch
           open={searchOpen}
           onClose={() => setSearchOpen(false)}
           cases={cases}
           onSelectCase={setSelectedCase}
-          onNavigate={(tab) => handleNavigateTab(tab)}
+          onNavigate={(tab) => (tab === 'ecourts' ? setEcourtsSync({}) : handleNavigateTab(tab))}
         />
 
         {/* Overlaid Detailed Dossier Modal */}

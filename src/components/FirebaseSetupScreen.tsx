@@ -75,7 +75,7 @@ export default function FirebaseSetupScreen() {
             <button
               onClick={handleSave}
               disabled={!text.trim()}
-              className="shrink-0 rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold text-white hover:bg-[#7C3AED] disabled:opacity-40 cursor-pointer"
+              className="shrink-0 rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold text-white hover:bg-[#5C9E7B] disabled:opacity-40 cursor-pointer"
             >
               Save & Continue
             </button>

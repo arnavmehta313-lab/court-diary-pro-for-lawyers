@@ -10,6 +10,8 @@ interface DesktopBridge {
   focusWindow: () => void;
   saveFile: (defaultName: string, content: string) => Promise<{ saved: boolean; path?: string }>;
   onNavigate: (cb: (tab: string) => void) => () => void;
+  ecourtsLookup?: (req: { cnr: string; title: string; index: number; total: number }) => Promise<any>;
+  ecourtsClose?: () => void;
 }
 
 declare global {

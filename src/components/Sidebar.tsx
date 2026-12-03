@@ -91,12 +91,12 @@ export default function Sidebar({
         {/* Header Branding */}
         <div className="flex h-[72px] items-center justify-between px-5 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="relative rounded-xl bg-gradient-to-br from-[#A78BFA] via-[#7C3AED] to-[#3B1F7A] p-2 text-white shadow-[0_0_24px_-4px_rgba(139,92,246,0.7)] ring-1 ring-white/20">
+            <div className="rounded-lg bg-[#C9A04A] p-2 text-[#1A1508]">
               <Scale size={19} className="stroke-[2.25]" id="logo-icon" />
             </div>
             <div>
               <h1 className="font-display font-bold text-[17px] tracking-[-0.03em] leading-none text-white" id="sidebar-app-title">
-                Court Diary <span className="font-accent text-[19px] text-[#E9B44C]">Pro</span>
+                Court Diary <span className="font-accent text-[19px] text-[#C9A04A]">Pro</span>
               </h1>
               <span className="micro-label block mt-1.5 !text-[9px]">Advocate Suite</span>
             </div>
@@ -129,7 +129,7 @@ export default function Sidebar({
         <nav className="flex-1 px-3 py-2 overflow-y-auto space-y-5" id="sidebar-navigation-panel">
           {menuGroups.map((group) => (
             <div key={group.label}>
-              <p className="micro-label px-3 pb-2 !text-[9px] !text-[#5A5A6B]">{group.label}</p>
+              <p className="micro-label px-3 pb-2 !text-[9px] !text-[#6B665D]">{group.label}</p>
               <div className="space-y-0.5">
                 {group.items.map((item) => {
                   const Icon = item.icon;
@@ -144,14 +144,14 @@ export default function Sidebar({
                       }}
                       className={`group relative flex w-full items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium transition-all cursor-pointer ${
                         isActive
-                          ? 'bg-gradient-to-r from-[#8B5CF6]/20 to-[#8B5CF6]/[0.04] text-white ring-1 ring-inset ring-[#8B5CF6]/25'
-                          : 'text-[#9A9AAD] hover:bg-white/[0.04] hover:text-white'
+                          ? 'bg-white/[0.06] text-[#FBF9F5]'
+                          : 'text-[#A39D91] hover:bg-white/[0.04] hover:text-white'
                       }`}
                     >
                       {isActive && (
-                        <span className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-[#A78BFA] shadow-[0_0_12px_2px_rgba(167,139,250,0.7)]" />
+                        <span className="absolute left-0 top-1/2 h-4 w-[2px] -translate-y-1/2 rounded-r bg-[#C9A04A]" />
                       )}
-                      <Icon size={16} className={`shrink-0 transition-colors ${isActive ? 'text-[#C4B5FD]' : 'text-[#6E6E80] group-hover:text-slate-200'}`} />
+                      <Icon size={16} className={`shrink-0 transition-colors ${isActive ? 'text-[#D9B45A]' : 'text-[#7A756B] group-hover:text-slate-200'}`} />
                       <span>{item.label}</span>
                     </button>
                   );
@@ -169,7 +169,7 @@ export default function Sidebar({
               className="w-full flex items-center justify-center gap-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.07] text-slate-200 text-xs font-semibold py-2.5 transition-colors border border-white/[0.07] cursor-pointer"
               id="sidebar-pwa-install-btn"
             >
-              <Smartphone size={14} className="text-[#E9B44C]" />
+              <Smartphone size={14} className="text-[#C9A04A]" />
               <span>Install Desktop / Mobile App</span>
             </button>
           </div>
@@ -179,14 +179,14 @@ export default function Sidebar({
         <div className="m-3 mt-1 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-3 shrink-0">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 overflow-hidden">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#E9B44C] to-[#B7791F] text-[#140F03] font-bold text-xs ring-2 ring-white/10">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#2E2C28] text-[#E7E3DB] font-semibold text-xs ring-1 ring-white/10">
                 {userInitials || 'AD'}
               </div>
               <div className="overflow-hidden">
                 <p className="font-sans text-[13px] font-semibold text-white truncate">
                   {userDisplayName}
                 </p>
-                <p className="text-[10.5px] text-[#74748A] truncate">
+                <p className="text-[10.5px] text-[#827D72] truncate">
                   {userEmail}
                 </p>
               </div>
@@ -203,14 +203,14 @@ export default function Sidebar({
               </button>
             )}
           </div>
-          <div className="mt-2.5 flex items-center justify-between border-t border-white/[0.06] pt-2 text-[10px] text-[#5A5A6B]">
+          <div className="mt-2.5 flex items-center justify-between border-t border-white/[0.06] pt-2 text-[10px] text-[#6B665D]">
             <span>DPDPA 2023 compliant</span>
             <button
               onClick={() => {
                 setActiveTab('privacy');
                 setIsOpen(false);
               }}
-              className="hover:text-[#E9B44C] cursor-pointer font-semibold transition-colors"
+              className="hover:text-[#C9A04A] cursor-pointer font-semibold transition-colors"
             >
               Privacy →
             </button>

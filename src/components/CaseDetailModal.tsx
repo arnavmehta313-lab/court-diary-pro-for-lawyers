@@ -22,7 +22,8 @@ import {
   CheckCircle,
   FileCheck,
   AlertCircle,
-  Trash2
+  Trash2,
+  RefreshCw
 } from 'lucide-react';
 import { Case, ClientInfo, CaseStatus, CourtType, CaseCategory, HearingEntry, CaseDoc, getTodayDDMMYYYY } from '../types';
 import { COURT_TYPES, CASE_CATEGORIES, HEARING_STAGES } from '../data/mockData';
@@ -473,6 +474,17 @@ export default function CaseDetailModal({
             }`}>
               {caseItem.status}
             </span>
+            {!caseItem.status.startsWith('Disposed') && (
+              <button
+                onClick={() => window.dispatchEvent(new CustomEvent('cdp-open-ecourts-sync', { detail: { caseId: caseItem.id } }))}
+                id="header-ecourts-update-btn"
+                title={caseItem.cnrNumber ? `Look up CNR ${caseItem.cnrNumber} on eCourts` : 'Add a CNR to this case to look it up on eCourts'}
+                className="ml-2 px-2.5 py-1 rounded border border-amber-300 text-amber-700 hover:bg-amber-50 font-semibold text-[10px] transition-all flex items-center gap-1 cursor-pointer"
+              >
+                <RefreshCw size={11} />
+                <span>Update from eCourts</span>
+              </button>
+            )}
             {!caseItem.status.startsWith('Disposed') && (
               <button
                 onClick={() => setShowDisposeModal(true)}
@@ -1542,7 +1554,7 @@ export default function CaseDetailModal({
                   <button
                     type="submit"
                     id="save-metadata-doc-btn"
-                    className="px-6 py-2 bg-blue-600 hover:bg-[#7C3AED] text-white text-xs font-bold rounded-lg shadow-md flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="px-6 py-2 bg-blue-600 hover:bg-[#5C9E7B] text-white text-xs font-bold rounded-lg shadow-md flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <Plus size={14} />
                     <span>Upload & Backup to Firebase</span>

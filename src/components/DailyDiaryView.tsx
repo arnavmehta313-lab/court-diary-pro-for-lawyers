@@ -340,7 +340,7 @@ export default function DailyDiaryView({
         
         {/* Left Card: Reschedule Panel Simulator if selected (Drag-and-Drop representation) */}
         {reschedulingCaseId && (
-          <div className="md:col-span-4 bg-surface p-5 rounded-xl border border-amber-300 shadow bg-gradient-to-br from-amber-50/10 to-amber-50/30 ring-2 ring-amber-500/10" id="reschedule-simulator-widget">
+          <div className="md:col-span-4 bg-surface p-5 rounded-xl border border-amber-300 shadow bg-amber-50/10 ring-2 ring-amber-500/10" id="reschedule-simulator-widget">
             <div className="flex items-center justify-between border-b pb-2 mb-3">
               <h4 className="text-xs font-bold text-amber-950 uppercase tracking-wide flex items-center gap-1.5">
                 <Move size={14} className="text-amber-500" />

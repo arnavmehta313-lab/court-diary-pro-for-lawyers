@@ -11,15 +11,18 @@ export interface AIModelOption {
   isRecommended?: boolean;
 }
 
-export const DEFAULT_GROQ_API_KEY = '';
+// Groq key: put it in .env.local as VITE_GROQ_API_KEY=gsk_... (baked in at build time),
+// or paste it in the app under Settings & AI -> Groq API key (saved on this computer).
+export const DEFAULT_GROQ_API_KEY: string = ((import.meta as any).env?.VITE_GROQ_API_KEY || '').trim();
+export const DEFAULT_GROQ_MODEL = 'llama-3.3-70b-versatile';
 export const DEFAULT_GEMINI_API_KEY = '';
 
 export const SUPPORTED_MODELS: AIModelOption[] = [
   // Groq (Ultra fast & direct browser CORS compatible)
-  { id: 'llama-3.1-8b-instant', name: 'Llama 3.1 8B (Groq)', provider: 'groq', description: 'Recommended • 100% active, ultra-fast (800+ tok/s)', isRecommended: true },
-  { id: 'llama-3.3-70b-versatile', name: 'Llama 3.3 70B (Groq)', provider: 'groq', description: 'Deep legal reasoning on Groq LPU' },
-  { id: 'mixtral-8x7b-32768', name: 'Mixtral 8x7B (Groq)', provider: 'groq', description: 'High context window (32k) multi-expert model' },
-  { id: 'gemma2-9b-it', name: 'Gemma 2 9B (Groq)', provider: 'groq', description: 'Google Gemma 2 hosted on Groq' },
+  { id: 'llama-3.3-70b-versatile', name: 'Llama 3.3 70B (Groq)', provider: 'groq', description: 'Recommended • best for drafting and legal questions', isRecommended: true },
+  { id: 'openai/gpt-oss-120b', name: 'GPT-OSS 120B (Groq)', provider: 'groq', description: 'Strongest reasoning on Groq; a little slower' },
+  { id: 'openai/gpt-oss-20b', name: 'GPT-OSS 20B (Groq)', provider: 'groq', description: 'Balanced speed and quality' },
+  { id: 'llama-3.1-8b-instant', name: 'Llama 3.1 8B (Groq)', provider: 'groq', description: 'Fastest; fine for short replies and messages' },
 
   // Gemini (Google AI Studio)
   { id: 'gemini-2.5-flash', name: 'Gemini 2.5 Flash', provider: 'gemini', description: 'Fast, reliable & intelligent for Indian legal drafting', isRecommended: true },
@@ -153,16 +156,17 @@ export function loadAISettings(): AISettings {
         activeProvider = 'groq';
       }
 
-      // If user had a decommissioned or unavailable model, migrate to active llama-3.1-8b-instant
+      // If user had a decommissioned or unavailable model, migrate to the default Groq model
       let activeModel = parsed.model;
       const decommissionedOrRestricted = [
         'llama3-8b-8192',
         'llama3-70b-8192',
         'deepseek-r1-distill-llama-70b',
-        'llama-3.3-70b-versatile'
+        'mixtral-8x7b-32768',
+        'gemma2-9b-it'
       ];
       if (!activeModel || (activeProvider === 'groq' && decommissionedOrRestricted.includes(activeModel))) {
-        activeModel = 'llama-3.1-8b-instant';
+        activeModel = DEFAULT_GROQ_MODEL;
       }
       return {
         provider: activeProvider,
@@ -180,7 +184,7 @@ export function loadAISettings(): AISettings {
 
   return {
     provider: 'groq',
-    model: 'llama-3.1-8b-instant',
+    model: DEFAULT_GROQ_MODEL,
     apiKeys: {
       groq: DEFAULT_GROQ_API_KEY,
       gemini: ''
@@ -330,7 +334,7 @@ ${settings.includeCaseContext && caseContext ? `\n--- CURRENT COURT DIARY CONTEX
       try {
         response = await callGroqAPI(
           messages,
-          settings.model || 'llama-3.1-8b-instant',
+          settings.model || DEFAULT_GROQ_MODEL,
           currentKey,
           fullSystemPrompt
         );
@@ -548,10 +552,10 @@ async function callGroqAPI(
 
   // Actively supported Groq production models (2025/2026)
   const fallbackModels = [
-    'llama-3.1-8b-instant',
     'llama-3.3-70b-versatile',
-    'mixtral-8x7b-32768',
-    'gemma2-9b-it'
+    'openai/gpt-oss-120b',
+    'openai/gpt-oss-20b',
+    'llama-3.1-8b-instant'
   ];
 
   // Try to dynamically fetch genuinely active models for this key
@@ -568,6 +572,8 @@ async function callGroqAPI(
           .filter((id: string) => 
             !id.includes('whisper') && 
             !id.includes('guard') && 
+            !id.includes('orpheus') && 
+            !id.includes('tts') && 
             !id.includes('llama3-8b') && 
             !id.includes('llama3-70b')
           );

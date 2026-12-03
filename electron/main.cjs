@@ -62,7 +62,7 @@ function createWindow() {
     minHeight: 650,
     title: 'Court Diary Pro',
     icon: ICON,
-    backgroundColor: '#08080B',
+    backgroundColor: '#13120F',
     autoHideMenuBar: true,
     show: false,
     webPreferences: {
@@ -134,6 +134,7 @@ function createTray() {
     { label: "Today's Daily Diary", click: () => showWindow('daily-diary') },
     { label: 'Upcoming Hearings', click: () => showWindow('upcoming') },
     { label: 'Search Cases (Ctrl+K)', click: () => showWindow('search') },
+    { label: 'Update Dates from eCourts', click: () => showWindow('ecourts') },
     { label: 'Add New Case', click: () => showWindow('add-case') },
     { type: 'separator' },
     { label: 'Quit', click: () => { isQuitting = true; app.quit(); } },
@@ -141,7 +142,184 @@ function createTray() {
   tray.on('click', () => showWindow());
 }
 
+
+// ---------------------------------------------------------------------------
+// eCourts lookup window
+// Opens the official eCourts page, fills the CNR and waits for the advocate to type
+// the CAPTCHA. Then it reads the case-status table on the page and returns the fields.
+// ---------------------------------------------------------------------------
+let ecourtsWin = null;
+let ecourtsRequest = null; // { cnr, title, index, total, resolve }
+
+// CDP_ECOURTS_TEST_BASE lets automated tests point at a local copy of the portal.
+const ECOURTS_TEST = process.env.CDP_ECOURTS_TEST_BASE;
+const ECOURTS_DISTRICT = ECOURTS_TEST ? ECOURTS_TEST + '/district.html' : 'https://services.ecourts.gov.in/ecourtindia_v6/';
+const ECOURTS_HC = ECOURTS_TEST ? ECOURTS_TEST + '/hc.html' : 'https://hcservices.ecourts.gov.in/hcservices/main.php';
+const isEcourtsUrl = (u) => /^https:\/\/(services|hcservices)\.ecourts\.gov\.in\//.test(u);
+
+function ecourtsFillScript(req) {
+  const data = JSON.stringify(req);
+  return `(() => {
+    const req = ${data};
+    window.__cdpSkip = false;
+    const fill = () => {
+      const inp = document.querySelector('#cino');
+      if (!inp) return false;
+      inp.value = req.cnr;
+      inp.dispatchEvent(new Event('input', { bubbles: true }));
+      inp.dispatchEvent(new Event('change', { bubbles: true }));
+      const cap = document.querySelector('#fcaptcha_code, #captcha');
+      if (cap) {
+        cap.value = '';
+        cap.focus();
+        if (!cap.__cdpBound) {
+          cap.__cdpBound = true;
+          cap.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); const b = document.querySelector('#searchbtn'); b && b.click(); }
+          });
+        }
+      }
+      let bar = document.getElementById('__cdp_bar');
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.id = '__cdp_bar';
+        bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#1B1A17;color:#F3F0EA;font:14px Segoe UI,Arial,sans-serif;padding:12px 18px;display:flex;align-items:center;gap:14px;border-top:3px solid #C9A04A;box-shadow:0 -4px 16px rgba(0,0,0,.25)';
+        const txt = document.createElement('div'); txt.id = '__cdp_txt'; txt.style.flex = '1';
+        const skip = document.createElement('button');
+        skip.textContent = 'Skip this case';
+        skip.style.cssText = 'background:transparent;color:#F3F0EA;border:1px solid #6E5A2E;border-radius:6px;padding:7px 14px;cursor:pointer;font:600 13px Segoe UI,Arial';
+        skip.onclick = () => { window.__cdpSkip = true; };
+        bar.appendChild(txt); bar.appendChild(skip);
+        document.body.appendChild(bar);
+        document.body.style.paddingBottom = '70px';
+      }
+      const t = document.getElementById('__cdp_txt');
+      t.textContent = '';
+      const b1 = document.createElement('b'); b1.textContent = 'Court Diary Pro  ·  Case ' + req.index + ' of ' + req.total + ':  ';
+      const s1 = document.createElement('span'); s1.textContent = req.title + '  (CNR ' + req.cnr + ')';
+      const br = document.createElement('div'); br.style.cssText = 'color:#D9B45A;margin-top:3px';
+      br.textContent = 'Type the characters from the picture and press Enter. The next date is saved automatically.';
+      t.appendChild(b1); t.appendChild(s1); t.appendChild(br);
+      return true;
+    };
+    if (!fill()) { let n = 0; const iv = setInterval(() => { if (fill() || ++n > 30) clearInterval(iv); }, 500); }
+    return true;
+  })()`;
+}
+
+const ecourtsExtract = (cnr) => `(() => {
+  const cnr = ${JSON.stringify(cnr)};
+  if (window.__cdpSkip) return { state: 'skipped' };
+  const body = (document.body && document.body.innerText) || '';
+  const fields = {};
+  document.querySelectorAll('tr').forEach((tr) => {
+    if (tr.closest('#__cdp_bar')) return;
+    const cells = Array.from(tr.querySelectorAll('th,td')).map((c) => (c.innerText || '').replace(/\\s+/g, ' ').trim()).filter(Boolean);
+    for (let i = 0; i + 1 < cells.length; i += 2) {
+      const k = cells[i].replace(/:\\s*$/, '').trim();
+      if (k.length > 1 && k.length < 60 && !(k in fields)) fields[k] = cells[i + 1];
+    }
+  });
+  // Some portals use <label>/<span> pairs instead of tables
+  document.querySelectorAll('label, strong, b').forEach((el) => {
+    const k = (el.innerText || '').replace(/:\\s*$/, '').trim();
+    if (!/next hearing date|case stage|stage of case|decision date|case status|nature of disposal/i.test(k) || (k in fields)) return;
+    const v = el.nextElementSibling ? (el.nextElementSibling.innerText || '').trim() : '';
+    if (v) fields[k] = v.replace(/^:\\s*/, '');
+  });
+  const keys = Object.keys(fields).join('|');
+  const hasDate = /next hearing date|next date|decision date|date of decision/i.test(keys);
+  const hasStatus = /case status|stage of case|case stage/i.test(keys);
+  if (hasDate || (hasStatus && body.replace(/[^A-Za-z0-9]/g, '').toUpperCase().includes(cnr))) {
+    return { state: 'result', fields };
+  }
+  if (/(record|case)[^.]{0,30}not (found|exist)|does not exist|no record found|invalid cnr/i.test(body)) {
+    return { state: 'notfound', message: (body.match(/[^\\n]*(not found|not exist|does not exist|no record found|invalid cnr)[^\\n]*/i) || [''])[0].slice(0, 160) };
+  }
+  return { state: 'waiting' };
+})()`;
+
+function finishEcourts(result) {
+  if (!ecourtsRequest) return;
+  const { resolve } = ecourtsRequest;
+  ecourtsRequest = null;
+  resolve(result);
+}
+
+function ensureEcourtsWindow() {
+  if (ecourtsWin && !ecourtsWin.isDestroyed()) return ecourtsWin;
+  ecourtsWin = new BrowserWindow({
+    width: 1100,
+    height: 820,
+    parent: mainWindow || undefined,
+    title: 'eCourts — Court Diary Pro',
+    icon: ICON,
+    autoHideMenuBar: true,
+    backgroundColor: '#FFFFFF',
+    webPreferences: { partition: 'persist:ecourts', contextIsolation: true, sandbox: true, nodeIntegration: false },
+  });
+  ecourtsWin.webContents.setWindowOpenHandler(({ url }) => {
+    if (isEcourtsUrl(url)) return { action: 'allow' };
+    shell.openExternal(url);
+    return { action: 'deny' };
+  });
+  // Re-fill after any reload/navigation inside the portal.
+  ecourtsWin.webContents.on('did-finish-load', () => {
+    if (ecourtsRequest && ecourtsWin && !ecourtsWin.isDestroyed()) {
+      ecourtsWin.webContents.executeJavaScript(ecourtsFillScript(ecourtsRequest)).catch(() => {});
+    }
+  });
+  ecourtsWin.on('closed', () => {
+    ecourtsWin = null;
+    finishEcourts({ status: 'cancelled' });
+  });
+  return ecourtsWin;
+}
+
+async function pollEcourts(token) {
+  const started = Date.now();
+  while (ecourtsRequest && ecourtsRequest.token === token) {
+    await new Promise((r) => setTimeout(r, 1000));
+    if (!ecourtsRequest || ecourtsRequest.token !== token) return;
+    if (!ecourtsWin || ecourtsWin.isDestroyed()) return finishEcourts({ status: 'cancelled' });
+    if (Date.now() - started > 6 * 60 * 1000) return finishEcourts({ status: 'timeout', message: 'No search was made within 6 minutes.' });
+    let res;
+    try { res = await ecourtsWin.webContents.executeJavaScript(ecourtsExtract(ecourtsRequest.cnr)); } catch { continue; }
+    if (!res || res.state === 'waiting') continue;
+    if (res.state === 'result') return finishEcourts({ status: 'found', fields: res.fields, url: ecourtsWin.webContents.getURL() });
+    if (res.state === 'notfound') return finishEcourts({ status: 'notfound', message: res.message });
+    if (res.state === 'skipped') return finishEcourts({ status: 'skipped' });
+  }
+}
+
+function registerEcourtsIpc() {
+  ipcMain.handle('cdp:ecourts-lookup', async (_e, req) => {
+    const cnr = String(req && req.cnr || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+    if (!/^[A-Z]{4}\d{12}$/.test(cnr)) return { status: 'invalid', message: 'CNR must be 16 letters/digits.' };
+    if (ecourtsRequest) finishEcourts({ status: 'cancelled' }); // only one lookup at a time
+    const win = ensureEcourtsWindow();
+    return new Promise((resolve) => {
+      const token = Date.now() + Math.random();
+      ecourtsRequest = {
+        token, resolve, cnr,
+        title: String(req.title || '').slice(0, 140),
+        index: Number(req.index) || 1, total: Number(req.total) || 1,
+      };
+      const target = /^[A-Z]{2}HC/.test(cnr) ? ECOURTS_HC : ECOURTS_DISTRICT;
+      win.loadURL(target).catch((err) => finishEcourts({ status: 'error', message: 'Could not open eCourts: ' + (err && err.message) }));
+      win.show();
+      win.focus();
+      pollEcourts(token);
+    });
+  });
+  ipcMain.on('cdp:ecourts-close', () => {
+    finishEcourts({ status: 'cancelled' });
+    if (ecourtsWin && !ecourtsWin.isDestroyed()) ecourtsWin.close();
+  });
+}
+
 function registerIpc() {
+  registerEcourtsIpc();
   ipcMain.handle('cdp:version', () => app.getVersion());
   ipcMain.handle('cdp:get-autostart', () => app.getLoginItemSettings().openAtLogin);
   ipcMain.handle('cdp:set-autostart', (_e, enabled) => {

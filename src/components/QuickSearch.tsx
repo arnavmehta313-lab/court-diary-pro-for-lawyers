@@ -20,6 +20,7 @@ const PAGES: { id: string; label: string; keywords: string }[] = [
   { id: 'upcoming', label: 'Upcoming Hearings', keywords: 'next week' },
   { id: 'notifications', label: 'Notifications', keywords: 'sms whatsapp email logs' },
   { id: 'reports', label: 'Reports', keywords: 'statistics charts' },
+  { id: 'ecourts', label: 'Update dates from eCourts', keywords: 'ecourts cnr sync government site next date refresh' },
   { id: 'backup', label: 'Backup & Export', keywords: 'excel csv restore json desktop reminders' },
   { id: 'settings', label: 'Settings & AI', keywords: 'profile preferences' },
 ];

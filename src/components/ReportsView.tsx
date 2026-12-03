@@ -407,7 +407,7 @@ export default function ReportsView({ cases, onSelectCase, userDisplayName }: Re
 
           {/* Footer signature line */}
           <div className="pt-20 border-t border-slate-200 flex justify-between text-[10px] text-slate-400 font-sans mt-8">
-            <p><span style={{ color: '#F59E0B', fontWeight: 'bold', fontSize: '1.25rem' }}>Court Diary Pro</span> Report Service • {new Date().toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' })}</p>
+            <p><span style={{ color: '#C9A04A', fontWeight: 'bold', fontSize: '1.25rem' }}>Court Diary Pro</span> Report Service • {new Date().toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' })}</p>
             <p className="font-serif">Verified Advocate Seal: _________________________</p>
           </div>
 

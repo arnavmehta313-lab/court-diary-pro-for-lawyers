@@ -85,6 +85,17 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
     saveAISettings(settings);
   }, [settings]);
 
+  // Pick up a key saved from the Settings page without reopening the app
+  useEffect(() => {
+    const reload = () => {
+      const fresh = loadAISettings();
+      setSettings(fresh);
+      setTempApiKey(fresh.apiKeys[fresh.provider] || getDefaultKeyForProvider(fresh.provider));
+    };
+    window.addEventListener('cdp-ai-settings-changed', reload);
+    return () => window.removeEventListener('cdp-ai-settings-changed', reload);
+  }, []);
+
   useEffect(() => {
     saveChatHistory(messages);
   }, [messages]);
@@ -315,7 +326,7 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
           className={`relative p-3.5 sm:p-4 rounded-full shadow-xl transition-all duration-300 flex items-center justify-center cursor-pointer border ${
             isOpen
               ? 'bg-surface text-slate-700 border-slate-300 hover:bg-slate-50'
-              : 'bg-gradient-to-tr from-amber-500 via-amber-400 to-amber-300 text-slate-950 border-amber-300 ring-4 ring-amber-500/20 hover:shadow-amber-500/30'
+              : 'bg-amber-500 text-slate-950 border-amber-300 ring-4 ring-amber-500/20 hover:shadow-amber-500/30'
           }`}
           title="Open AI Legal Assistant (Powered by Groq Llama 3.3 70B & Gemini)"
           aria-label="Open AI Legal Assistant"
@@ -348,9 +359,9 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
             className="fixed bottom-20 right-3 sm:right-6 z-50 w-[calc(100vw-24px)] sm:w-[480px] h-[660px] max-h-[85vh] bg-surface text-slate-900 rounded-2xl shadow-2xl border border-slate-200/90 flex flex-col overflow-hidden backdrop-blur-xl"
           >
             {/* Header (Light Executive Style) */}
-            <div className="px-4 py-3.5 bg-gradient-to-r from-amber-50/80 via-slate-50/90 to-surface border-b border-slate-200 flex items-center justify-between shrink-0">
+            <div className="px-4 py-3.5 bg-amber-50/80 border-b border-slate-200 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center text-slate-950 font-bold shadow-xs">
+                <div className="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center text-slate-950 font-bold shadow-xs">
                   <Bot size={18} />
                 </div>
                 <div>
@@ -713,7 +724,7 @@ export default function FloatingAIChat({ cases, selectedCase, userDisplayName }:
                       <div
                         className={`group relative max-w-[90%] rounded-2xl px-4 py-3 text-xs leading-relaxed shadow-sm ${
                           isUser
-                            ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 rounded-br-xs font-medium'
+                            ? 'bg-amber-500 text-slate-950 rounded-br-xs font-medium'
                             : 'bg-surface text-slate-800 border border-slate-200 rounded-bl-xs'
                         }`}
                       >

@@ -194,11 +194,11 @@ export default function AuthGate({ children, onUserLoaded, onUserLoggedOut }: Au
 
   if (loading) {
     return (
-      <div className="flex h-screen w-screen flex-col items-center justify-center bg-[#0c0c0e] text-slate-100" id="auth-loading-screen">
+      <div className="flex h-screen w-screen flex-col items-center justify-center bg-[#13120F] text-slate-100" id="auth-loading-screen">
         <motion.div 
           animate={{ scale: [1, 1.1, 1], rotate: [0, 180, 360] }}
           transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          className="rounded-full bg-blue-600 p-4 text-white shadow-[0_0_30px_rgba(37,99,235,0.3)] mb-4"
+          className="rounded-full bg-[#C9A04A] p-4 text-[#1A1508] mb-4"
         >
           <Scale size={32} />
         </motion.div>
@@ -238,15 +238,13 @@ export default function AuthGate({ children, onUserLoaded, onUserLoggedOut }: Au
   if (user) {
     if (consentRequired) {
       return (
-        <div className="relative flex h-screen w-screen items-center justify-center bg-[#0a0a0c] overflow-y-auto px-4 py-8" id="consent-gate-screen">
+        <div className="relative flex h-screen w-screen items-center justify-center bg-[#13120F] overflow-y-auto px-4 py-8" id="consent-gate-screen">
           {/* Decorative glowing background spheres */}
-          <div className="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] rounded-full bg-amber-500/5 blur-[150px] pointer-events-none" />
-          <div className="absolute bottom-[-15%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-blue-500/5 blur-[180px] pointer-events-none" />
 
           <motion.div 
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="w-full max-w-2xl bg-[#16161a] border border-white/8 rounded-2xl p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.6)] z-10 space-y-6 max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-2xl bg-[#1B1A17] border border-white/8 rounded-2xl p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.6)] z-10 space-y-6 max-h-[90vh] overflow-y-auto"
           >
             {/* Logo and compliance header */}
             <div className="text-center">
@@ -262,7 +260,7 @@ export default function AuthGate({ children, onUserLoaded, onUserLoggedOut }: Au
             </div>
 
             {/* Structured Compact Policy Summary boxes */}
-            <div className="space-y-4 text-xs text-slate-350 leading-relaxed bg-[#111113] p-5 rounded-xl border border-white/5" id="consent-summary-scroller">
+            <div className="space-y-4 text-xs text-slate-350 leading-relaxed bg-[#171613] p-5 rounded-xl border border-white/5" id="consent-summary-scroller">
               <p className="text-slate-200">
                 Welcome, Advocate. Before gaining access to the secure <strong>Court Diary Pro</strong> practice workspace, please acknowledge the following data processing terms:
               </p>
@@ -305,7 +303,7 @@ export default function AuthGate({ children, onUserLoaded, onUserLoggedOut }: Au
                   type="checkbox"
                   checked={consentCheckbox}
                   onChange={(e) => setConsentCheckbox(e.target.checked)}
-                  className="mt-0.5 rounded border-white/10 bg-[#111113] text-amber-500 focus:ring-amber-500 focus:ring-offset-0 h-4 w-4"
+                  className="mt-0.5 rounded border-white/10 bg-[#171613] text-amber-500 focus:ring-amber-500 focus:ring-offset-0 h-4 w-4"
                   id="consent-acknowledgement-checkbox"
                 />
                 <span className="leading-normal">
@@ -344,24 +342,22 @@ export default function AuthGate({ children, onUserLoaded, onUserLoggedOut }: Au
 
   return (
     <div className="relative flex h-screen w-screen items-center justify-center cdp-canvas overflow-hidden px-4" id="auth-container-fullscreen">
-      {/* Cinematic light: violet halo behind the card, gold ember below */}
-      <div className="absolute left-1/2 top-[8%] h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-[#8B5CF6]/25 blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-[-20%] right-[10%] h-[40vw] w-[40vw] rounded-full bg-[#E9B44C]/10 blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-6 left-0 right-0 text-center micro-label !text-[#4B4B58] pointer-events-none">Court Diary Pro · Built for Indian advocates</div>
+      
+      <div className="absolute bottom-6 left-0 right-0 text-center micro-label !text-[#55514A] pointer-events-none">Court Diary Pro · Built for Indian advocates</div>
 
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className="w-full max-w-[440px] bg-[#111116]/85 backdrop-blur-xl border border-white/[0.08] rounded-3xl p-8 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.06)] z-10"
+        className="w-full max-w-[420px] bg-[#1B1A17] border border-[#302E2A] rounded-2xl p-8 z-10"
       >
         {/* Brand Header */}
         <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center rounded-2xl bg-gradient-to-br from-[#A78BFA] via-[#7C3AED] to-[#3B1F7A] p-3 text-white ring-1 ring-white/20 shadow-[0_0_40px_-6px_rgba(139,92,246,0.8)] mb-5">
-            <Scale size={26} className="stroke-[2.25] text-white" />
+          <div className="inline-flex items-center justify-center rounded-xl bg-[#C9A04A] p-3 text-[#1A1508] mb-5">
+            <Scale size={26} className="stroke-[2.25]" />
           </div>
           <h1 className="font-display font-bold text-[34px] tracking-[-0.04em] leading-none text-white">
-            Court Diary <span className="font-accent text-[40px] text-[#E9B44C]">Pro</span>
+            Court Diary <span className="font-accent text-[40px] text-[#D9B45A]">Pro</span>
           </h1>
           <p className="micro-label mt-3">
             Your chamber, in one secure diary
@@ -423,7 +419,7 @@ export default function AuthGate({ children, onUserLoaded, onUserLoggedOut }: Au
                 <input
                   type="text"
                   placeholder="Adv. John Doe"
-                  className="w-full bg-[#111113] border border-white/8 text-slate-200"
+                  className="w-full bg-[#171613] border border-white/8 text-slate-200"
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   autoComplete="off"
@@ -441,7 +437,7 @@ export default function AuthGate({ children, onUserLoaded, onUserLoggedOut }: Au
                 <input
                   type="email"
                   placeholder="advocate@example.com"
-                  className="w-full bg-[#111113] border border-white/8 text-slate-200 pl-10"
+                  className="w-full bg-[#171613] border border-white/8 text-slate-200 pl-10"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   autoComplete="new-username"
@@ -459,7 +455,7 @@ export default function AuthGate({ children, onUserLoaded, onUserLoggedOut }: Au
                 <input
                   type="password"
                   placeholder="••••••••"
-                  className="w-full bg-[#111113] border border-white/8 text-slate-200 pl-10"
+                  className="w-full bg-[#171613] border border-white/8 text-slate-200 pl-10"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   autoComplete="new-password"
@@ -471,7 +467,7 @@ export default function AuthGate({ children, onUserLoaded, onUserLoggedOut }: Au
             <button
               type="submit"
               disabled={authActionLoading}
-              className="w-full py-2.5 px-4 bg-blue-600 hover:bg-[#7C3AED] disabled:bg-[#8B5CF6]/30 text-white font-medium rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-[0_4px_12px_rgba(37,99,235,0.2)] mt-2"
+              className="w-full py-2.5 px-4 bg-blue-600 hover:bg-[#5C9E7B] disabled:bg-[#4E8F6D]/30 text-white font-medium rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer  mt-2"
             >
               {authActionLoading ? (
                 <span className="animate-pulse">Authenticating Secures...</span>
@@ -500,7 +496,7 @@ export default function AuthGate({ children, onUserLoaded, onUserLoggedOut }: Au
                 <input
                   type="tel"
                   placeholder="+91 98200 98200"
-                  className="w-full bg-[#111113] border border-white/8 text-slate-200 pl-10"
+                  className="w-full bg-[#171613] border border-white/8 text-slate-200 pl-10"
                   value={phoneNumber}
                   onChange={(e) => setPhoneNumber(e.target.value)}
                   disabled={isOtpSent || authActionLoading}
@@ -524,7 +520,7 @@ export default function AuthGate({ children, onUserLoaded, onUserLoggedOut }: Au
                   <input
                     type="text"
                     placeholder="Enter code (e.g. 123456)"
-                    className="w-full bg-[#111113] border border-white/8 text-slate-200 pl-10"
+                    className="w-full bg-[#171613] border border-white/8 text-slate-200 pl-10"
                     value={otpCode}
                     onChange={(e) => setOtpCode(e.target.value)}
                     disabled={authActionLoading}
@@ -541,7 +537,7 @@ export default function AuthGate({ children, onUserLoaded, onUserLoggedOut }: Au
             <button
               type="submit"
               disabled={authActionLoading}
-              className="w-full py-2.5 px-4 bg-blue-600 hover:bg-[#7C3AED] disabled:bg-[#8B5CF6]/30 text-white font-medium rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-[0_4px_12px_rgba(37,99,235,0.2)]"
+              className="w-full py-2.5 px-4 bg-blue-600 hover:bg-[#5C9E7B] disabled:bg-[#4E8F6D]/30 text-white font-medium rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer "
             >
               {authActionLoading ? (
                 <span className="animate-pulse">Processing security layer...</span>
@@ -577,7 +573,7 @@ export default function AuthGate({ children, onUserLoaded, onUserLoggedOut }: Au
           <div className="absolute inset-0 flex items-center">
             <div className="w-full border-t border-white/8" />
           </div>
-          <span className="relative bg-[#121217] px-3 micro-label">
+          <span className="relative bg-[#1B1A17] px-3 micro-label">
             or continue with
           </span>
         </div>
