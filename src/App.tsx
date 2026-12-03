@@ -10,7 +10,7 @@ import {
 // Firebase core & config imports
 import { auth, db, handleFirestoreError, OperationType } from './lib/firebase';
 import { User as FirebaseUser, signOut, deleteUser } from 'firebase/auth';
-import { doc, setDoc, onSnapshot, collection, deleteDoc, getDocs, serverTimestamp, query, orderBy, writeBatch } from 'firebase/firestore';
+import { doc, setDoc, getDoc, onSnapshot, collection, deleteDoc, getDocs, serverTimestamp, query, orderBy, writeBatch } from 'firebase/firestore';
 
 // Gating authentication container
 import AuthGate from './components/AuthGate';
@@ -227,7 +227,7 @@ export default function App() {
           const userDefaultSettings: NotificationSettings = {
             ...DEFAULT_SETTINGS,
             advocateName: currentUser.displayName || 'Advocate Workspace',
-            advocateEmail: currentUser.email || 'advocate@example.com'
+            advocateEmail: currentUser.email || ''
           };
           await setDoc(settingsDocRef, userDefaultSettings);
         } catch (err) {
@@ -238,28 +238,36 @@ export default function App() {
       handleFirestoreError(error, OperationType.GET, `users/${userId}/settings/notification`);
     });
 
+    // One-time cleanup: older versions filled new accounts with sample cases/logs.
+    // Remove only those exact samples (same ID and title); real cases are never touched.
+    const cleanupKey = `cdp_samples_removed_${userId}`;
+    if (!localStorage.getItem(cleanupKey)) {
+      (async () => {
+        try {
+          for (const sample of INITIAL_CASES) {
+            const ref = doc(db, 'users', userId, 'cases', sample.id);
+            const existing = await getDoc(ref);
+            if (existing.exists() && (existing.data() as Case).title === sample.title) await deleteDoc(ref);
+          }
+          for (const sample of INITIAL_NOTIFICATIONS) {
+            const ref = doc(db, 'users', userId, 'logs', sample.id);
+            const existing = await getDoc(ref);
+            if (existing.exists() && (existing.data() as CommLog).message === sample.message) await deleteDoc(ref);
+          }
+          localStorage.setItem(cleanupKey, 'true');
+        } catch (err) {
+          console.warn('Sample cleanup skipped:', err);
+        }
+      })();
+    }
+
     // B. Subscribing to Cases
     const casesCollRef = collection(db, 'users', userId, 'cases');
     const casesQuery = query(casesCollRef, orderBy('nextDate', 'asc'));
     const unsubCases = onSnapshot(casesQuery, async (snap) => {
       if (snap.empty) {
-        const seededCasesKey = `seeded_cases_${userId}`;
-        if (!localStorage.getItem(seededCasesKey)) {
-          localStorage.setItem(seededCasesKey, 'true');
-          try {
-            for (const caseItem of INITIAL_CASES) {
-              await setDoc(doc(casesCollRef, caseItem.id), {
-                ...caseItem,
-                userId: userId,
-                createdAt: serverTimestamp()
-              });
-            }
-          } catch (err) {
-            handleFirestoreError(err, OperationType.WRITE, `users/${userId}/cases`);
-          }
-        } else {
-          setCases([]);
-        }
+        // New accounts start with an empty diary (no sample cases).
+        setCases([]);
       } else {
         const list: Case[] = [];
         snap.forEach((docSnap) => {
@@ -289,19 +297,7 @@ export default function App() {
     const logsCollRef = collection(db, 'users', userId, 'logs');
     const unsubLogs = onSnapshot(logsCollRef, async (snap) => {
       if (snap.empty) {
-        const seededLogsKey = `seeded_logs_${userId}`;
-        if (!localStorage.getItem(seededLogsKey)) {
-          localStorage.setItem(seededLogsKey, 'true');
-          try {
-            for (const logItem of INITIAL_NOTIFICATIONS) {
-              await setDoc(doc(logsCollRef, logItem.id), logItem);
-            }
-          } catch (err) {
-            handleFirestoreError(err, OperationType.WRITE, `users/${userId}/logs`);
-          }
-        } else {
-          setLogs([]);
-        }
+        setLogs([]);
       } else {
         const list: CommLog[] = [];
         snap.forEach((docSnap) => {
@@ -668,16 +664,13 @@ export default function App() {
         await deleteDoc(docObj.ref);
       }
       
-      // Remove seed state markers to trigger re-seeding
-      localStorage.removeItem(`seeded_cases_${userId}`);
-      localStorage.removeItem(`seeded_logs_${userId}`);
 
       // Reset local settings Doc
       const settingsDocRef = doc(db, 'users', userId, 'settings', 'notification');
       await setDoc(settingsDocRef, {
         ...DEFAULT_SETTINGS,
         advocateName: currentUser.displayName || 'Advocate Workspace',
-        advocateEmail: currentUser.email || 'advocate@example.com'
+        advocateEmail: currentUser.email || ''
       });
 
       // Force full page reload to securely reload the clean subscriptions state

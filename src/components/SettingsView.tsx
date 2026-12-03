@@ -276,12 +276,12 @@ export default function SettingsView({
           <div className="bg-surface rounded-xl border border-slate-100 shadow-sm p-6 space-y-4">
             <h3 className="font-sans font-bold text-slate-900 text-sm flex items-center gap-1.5 border-b pb-3 border-slate-100">
               <Database size={16} className="text-amber-500" />
-              <span>Database Operations</span>
+              <span>Start Fresh</span>
             </h3>
 
             <div className="space-y-3">
               <p className="text-xs text-slate-500 leading-relaxed">
-                If the calendar appears empty or you wish to revert custom tests, trigger a full index re-seeding operation. This restores the 8 default litigant dockets listed on June 12-13, 2026.
+                Deletes every case and message log in this account and gives you an empty diary. This cannot be undone, so download a backup first (Backup & Export).
               </p>
 
               <button
@@ -291,7 +291,7 @@ export default function SettingsView({
                 className="w-full bg-rose-50/50 hover:bg-rose-50 text-rose-700 hover:text-rose-800 border border-rose-200/50 hover:border-rose-300 font-bold text-xs py-2.5 px-4 rounded-lg flex items-center justify-center gap-1.5 transition-all"
               >
                 <RefreshCw size={14} />
-                <span>Re-seed demo Database</span>
+                <span>Delete all data and start fresh</span>
               </button>
             </div>
           </div>
@@ -452,12 +452,12 @@ export default function SettingsView({
                 <div className="bg-rose-50 p-2 rounded-full">
                   <Database size={20} className="text-rose-500" />
                 </div>
-                <h3 className="text-sm font-bold text-slate-900">Reset Local Diary</h3>
+                <h3 className="text-sm font-bold text-slate-900">Delete all data?</h3>
               </div>
               
               <div className="space-y-1.5">
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Are you absolutely sure you want to reset your local diary? All customized case histories, log registers, files will be restored back to pristine June 2026 demo data files.
+                  Are you absolutely sure you want to reset your local diary? Every case, hearing history and message log in this account will be permanently deleted and you will start with an empty diary.
                 </p>
                 <p className="text-[11px] text-amber-600 bg-amber-50 p-2 rounded border border-amber-100">
                   ⚠️ This action cannot be undone.
@@ -478,12 +478,12 @@ export default function SettingsView({
                     onResetDatabase();
                     setShowResetConfirm(false);
                     if (typeof window !== 'undefined' && (window as any).showAppToast) {
-                      (window as any).showAppToast('Database re-seeded successfully', 'success');
+                      (window as any).showAppToast('All data deleted — your diary is now empty', 'success');
                     }
                   }}
                   className="px-4 py-1.5 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-500 rounded-lg cursor-pointer transition-all shadow-sm"
                 >
-                  Re-seed Database
+                  Delete everything
                 </button>
               </div>
             </div>

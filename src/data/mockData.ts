@@ -430,7 +430,7 @@ export const DEFAULT_SETTINGS: NotificationSettings = {
     email: true
   },
   advocateName: 'Advocate Workspace',
-  advocateEmail: 'advocate@example.com',
-  advocateMobile: '9820098200',
+  advocateEmail: '',
+  advocateMobile: '',
   emailRemindersEnabled: false
 };
