@@ -40,8 +40,13 @@ jobs:
         env:
           APP_ENV: ${{ secrets.APP_ENV }}
         run: |
-          if [ -z "$APP_ENV" ]; then echo "::error::Add the APP_ENV secret (see README: Android build)"; exit 1; fi
-          printf '%s\n' "$APP_ENV" > .env.local
+          if [ -z "$APP_ENV" ]; then
+            echo "::warning::APP_ENV secret not set: test build only (nothing is published)."
+            echo "HAS_SECRETS=false" >> "$GITHUB_ENV"
+          else
+            printf '%s\n' "$APP_ENV" > .env.local
+            echo "HAS_SECRETS=true" >> "$GITHUB_ENV"
+          fi
 
       - name: Build web app
         run: |
@@ -56,16 +61,20 @@ jobs:
         run: |
           export ANDROID_KEY_ALIAS=courtdiarypro
           export ANDROID_KEY_PASSWORD="$ANDROID_KEYSTORE_PASSWORD"
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
-          export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
+          fi
           cd android
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon --stacktrace
           VERSION=$(node -p "require('../package.json').version")
-          cp app/build/outputs/apk/release/app-release.apk "../Court-Diary-Pro-$VERSION.apk"
+          ls app/build/outputs/apk/release/
+          cp app/build/outputs/apk/release/app-release*.apk "../Court-Diary-Pro-$VERSION.apk"
           rm -f "$RUNNER_TEMP/release.jks"
 
       - name: Attach APK to a private draft release
+        if: env.HAS_SECRETS == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
